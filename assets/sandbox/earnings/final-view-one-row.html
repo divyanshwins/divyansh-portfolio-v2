@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's final view (mock)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#171717;font:14px/20px Geist,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #eaeaea;padding:14px 24px 0}
+header b{display:block;margin-bottom:12px}
+nav{display:flex;gap:24px;color:#666;font-weight:500}
+nav span{padding-bottom:10px;border-bottom:2px solid transparent}
+nav .on{color:#171717;border-color:#171717}
+main{padding:28px 24px 48px}
+h1{margin:0 0 8px;font-size:32px;line-height:40px;letter-spacing:-.04em;font-weight:600}
+p{margin:0;color:#666}
+.count{display:inline-block;margin:16px 0;padding:4px 12px;border-radius:999px;background:#cdeed5;color:#0b3d1a;font-size:13px;font-weight:600}
+.wrap{overflow:auto;max-height:calc(100vh - 120px);background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1560px;font-size:12px;line-height:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #eaeaea}
+thead th{position:sticky;z-index:2;background:#fafafa;font-weight:500;color:#666;white-space:nowrap}
+thead tr:first-child th{top:0;height:34px;color:#171717;font-weight:600;border-bottom:0}
+thead tr:last-child th{top:34px;border-bottom:1px solid #c9c9c9}
+tbody th{position:sticky;left:0;z-index:1;background:#fff;font-weight:400;min-width:130px}
+thead .first{left:0;z-index:3}
+.edge{border-left:1px solid #eaeaea}
+tbody td:nth-of-type(2),tbody td:nth-of-type(7),tbody td:nth-of-type(9){border-left:1px solid #eaeaea}
+td{min-width:118px}
+td:nth-of-type(1){min-width:70px}
+.gd{min-width:150px}
+tbody tr:hover th,tbody tr:hover td{background:#fbfbfb}
+.co{font-size:14px;line-height:20px;font-weight:600}
+.sub{color:#666;font-weight:500;margin-bottom:2px}
+.act{font-weight:600;font-size:13px}
+.exp{color:#4d4d4d;margin-bottom:2px}
+.k{color:#8f8f8f}
+a,.fake{color:#0059d1;text-decoration:underline;text-underline-offset:2px}
+.fake{font-weight:400;font-size:11px;cursor:default}
+.chip{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.g{background:#cdeed5;color:#0b3d1a}.r{background:#ffd6d8;color:#7a0b10}.a{background:#ffdd99;color:#3d2200}.n{background:#f2f2f2;color:#4d4d4d}
+.view{font-weight:600;min-width:110px}
+td:last-child{min-width:80px}
+button{height:32px;padding:0 10px;border:1px solid #c9c9c9;border-radius:6px;background:#fff;font:600 12px Geist,Arial,sans-serif;color:#171717}
+.foot{margin-top:12px;font-size:12px}
+</style>
+</head>
+<body>
+<header><b>Earnings Season Desk</b><nav><span>Overview</span><span>Team board</span><span>Review queue</span><span class="on">Today’s final view</span><span>History</span></nav></header>
+<main>
+<h1>Today’s final view</h1>
+<p>What the whole team can rely on. One row per company, biggest surprise first. Underlined figures open their source.</p>
+<span class="count">8 companies approved</span>
+<div class="wrap">
+<table>
+<thead>
+<tr><th class="first"></th><th></th><th class="edge" colspan="5">Results: actual, expected, beat or miss</th><th class="edge" colspan="2">Guidance: new, previous, change</th><th class="edge" colspan="3">Conclusion</th></tr>
+<tr><th class="first">Company</th><th>Analyst</th><th class="edge">Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Net profit</th><th>Business driver</th><th class="edge">Growth / volume</th><th>Margin / spend</th><th class="edge">Verdict</th><th>Our view</th><th>Record</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><div class="co">Cipla</div><div class="exp">Call 12:30</div><div class="exp">Approved 14:05</div></th>
+<td>Geeta</td>
+<td><div class="act"><span>₹7,420 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹7,500 to 7,650 cr</span> <span class="fake">Source</span></div><span class="chip r">Miss -1.1%</span></td>
+<td><div class="act"><span>₹1,410 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹1,450 to 1,540 cr</span> <span class="fake">Source</span></div><span class="chip r">Miss -2.8%</span></td>
+<td><div class="act"><span>19.0%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>19.5% to 20.1%</span> <span class="fake">Source</span></div><span class="chip r">Miss -0.5 points</span></td>
+<td><div class="act"><span>₹940 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹960 to 1,040 cr</span> <span class="fake">Source</span></div><span class="chip r">Miss -2.1%</span></td>
+<td><div class="sub">Key market sales</div><div class="act"><span>US$178 mn*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>US$185 to 200 mn</span> <span class="fake">Source</span></div><span class="chip r">Miss -3.8%</span></td>
+<td class="gd"><div class="sub">FY27 US launches</div><div class="act"><span>Three major launches</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>Four major launches</span> <span class="fake">Source</span></div><span class="chip r">Cut</span></td><td class="gd"><div class="sub">FY27 EBITDA margin</div><div class="act"><span>18.5% to 20%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>18.5% to 20%</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip r">Miss</span></td>
+<td class="view">View changed</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">Infosys</div><div class="exp">Call 18:00</div><div class="exp">Approved 19:20</div></th>
+<td>Ram</td>
+<td><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w04.htm" target="_blank" rel="noopener noreferrer" title="Source: Fact sheet">₹49,244 cr</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/" target="_blank" rel="noopener noreferrer" title="Source: Upstox preview, 23 October">₹48,900 to 49,300 cr</a></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w04.htm" target="_blank" rel="noopener noreferrer" title="Source: Fact sheet">₹10,330 cr</a></div><div class="exp"><span class="k">Exp.</span> <span>₹10,250 to 10,400 cr*</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w04.htm" target="_blank" rel="noopener noreferrer" title="Source: Fact sheet">21.0%</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/" target="_blank" rel="noopener noreferrer" title="Source: Upstox preview, 23 October">20.9% to 21.3%</a></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w04.htm" target="_blank" rel="noopener noreferrer" title="Source: Fact sheet">₹7,823 cr</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/" target="_blank" rel="noopener noreferrer" title="Source: Upstox preview, 23 October">₹7,950 to 8,070 cr</a></div><span class="chip r">Miss -1.6%</span></td>
+<td><div class="sub">Large deal wins</div><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm" target="_blank" rel="noopener noreferrer" title="Source: Results release">US$5.2 bn</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/" target="_blank" rel="noopener noreferrer" title="Source: Upstox preview, 23 October">US$2.5 to 3 bn</a></div><span class="chip g">Beat +73.3%</span></td>
+<td class="gd"><div class="sub">FY27 revenue growth, constant currency</div><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm" target="_blank" rel="noopener noreferrer" title="Source: Results release">1% to 2%</a></div><div class="exp"><span class="k">Was</span> <a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000038/exv99w02.htm" target="_blank" rel="noopener noreferrer" title="Source: Earlier document">1.5% to 3.0%</a></div><span class="chip r">Cut</span></td><td class="gd"><div class="sub">FY27 operating margin</div><div class="act"><a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm" target="_blank" rel="noopener noreferrer" title="Source: Results release">20% to 22%</a></div><div class="exp"><span class="k">Was</span> <a href="https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000038/exv99w02.htm" target="_blank" rel="noopener noreferrer" title="Source: Earlier document">20% to 22%</a></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">Under review</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">Dixon Technologies</div><div class="exp">Call 14:00</div><div class="exp">Approved 15:35</div></th>
+<td>Ram</td>
+<td><div class="act"><span>₹21,806 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹19,296 cr, average of 13 brokers</span> <span class="fake">Source</span></div><span class="chip g">Beat +13.0%</span></td>
+<td><div class="act"><span>₹609 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹569 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +7.0%</span></td>
+<td><div class="act"><span>2.8%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>2.8% to 3.1%</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><span>₹293 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹306 cr</span> <span class="fake">Source</span></div><span class="chip r">Miss -4.2%</span></td>
+<td><div class="sub">Units shipped</div><div class="act"><span>9.4 mn*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>8.5 to 9.0 mn</span> <span class="fake">Source</span></div><span class="chip g">Beat +4.4%</span></td>
+<td class="gd"><div class="sub">FY27 mobile volume, excluding Vivo</div><div class="act"><span>33 to 34 mn units</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>32 to 33 mn units</span> <span class="fake">Source</span></div><span class="chip g">Raised</span></td><td class="gd"><div class="sub">FY27 capex</div><div class="act"><span>About ₹1,200 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>About ₹1,200 cr</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View strengthened</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">Asian Paints</div><div class="exp">Call 10:30</div><div class="exp">Approved 11:50</div></th>
+<td>Geeta</td>
+<td><div class="act"><span>₹9,954 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹9,500 to 9,700 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +2.6%</span></td>
+<td><div class="act"><span>₹1,553 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹1,560 to 1,640 cr</span> <span class="fake">Source</span></div><span class="chip r">Miss -0.4%</span></td>
+<td><div class="act"><span>15.6%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>16.0% to 17.0%</span> <span class="fake">Source</span></div><span class="chip r">Miss -0.4 points</span></td>
+<td><div class="act"><span>₹1,068 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹1,040 to 1,090 cr</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="sub">Volume growth</div><div class="act"><span>11%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>8% to 9%</span> <span class="fake">Source</span></div><span class="chip g">Beat +22.2%</span></td>
+<td class="gd"><div class="sub">Volume growth outlook</div><div class="act"><span>About 8% to 9%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>About 8% to 10%</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td><td class="gd"><div class="sub">FY27 EBITDA margin</div><div class="act"><span>18% to 20%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>18% to 20%</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View unchanged</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">HCLTech</div><div class="exp">Call 17:00</div><div class="exp">Approved 18:25</div></th>
+<td>Sita</td>
+<td><div class="act"><span>₹33,150 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹32,700 to 33,000 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +0.5%</span></td>
+<td><div class="act"><span>₹5,830 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹5,650 to 5,800 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +0.5%</span></td>
+<td><div class="act"><span>17.6%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>17.2% to 17.6%</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><span>₹4,420 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹4,250 to 4,380 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +0.9%</span></td>
+<td><div class="sub">Large deal wins</div><div class="act"><span>US$2.6 bn*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>US$2.0 to 2.4 bn</span> <span class="fake">Source</span></div><span class="chip g">Beat +8.3%</span></td>
+<td class="gd"><div class="sub">FY27 revenue growth, constant currency</div><div class="act"><span>3.5% to 4.5%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>2.5% to 4%</span> <span class="fake">Source</span></div><span class="chip g">Raised</span></td><td class="gd"><div class="sub">FY27 EBIT margin</div><div class="act"><span>17.5% to 18.5%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>17.5% to 18.5%</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View strengthened</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">Marico</div><div class="exp">Call 09:30</div><div class="exp">Approved 10:55</div></th>
+<td>Shyam</td>
+<td><div class="act"><a href="https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf#page=23" target="_blank" rel="noopener noreferrer" title="Source: Presentation, page 23">₹3,897 cr</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://tradebrains.in/indian-markets/itc-vs-marico-q2-expectations-which-fmcg-stock-could-deliver-a-bigger-earnings-surprise-12768669" target="_blank" rel="noopener noreferrer" title="Source: TradeBrains preview, 2 November">PL Capital ₹3,986.9 cr, Motilal Oswal ₹4,073.5 cr</a></div><span class="chip r">Miss -2.3%</span></td>
+<td><div class="act"><a href="https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf#page=23" target="_blank" rel="noopener noreferrer" title="Source: Presentation, page 23">₹709 cr</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://tradebrains.in/indian-markets/itc-vs-marico-q2-expectations-which-fmcg-stock-could-deliver-a-bigger-earnings-surprise-12768669" target="_blank" rel="noopener noreferrer" title="Source: TradeBrains preview, 2 November">Motilal Oswal ₹709.1 cr, PL Capital ₹757.5 cr</a></div><span class="chip a">Split Brokers differ</span></td>
+<td><div class="act"><a href="https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf#page=23" target="_blank" rel="noopener noreferrer" title="Source: Presentation, page 23">18.2%</a></div><div class="exp"><span class="k">Exp.</span> <span>17.6% to 18.4%*</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf#page=23" target="_blank" rel="noopener noreferrer" title="Source: Presentation, page 23">₹550 cr</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://tradebrains.in/indian-markets/itc-vs-marico-q2-expectations-which-fmcg-stock-could-deliver-a-bigger-earnings-surprise-12768669" target="_blank" rel="noopener noreferrer" title="Source: TradeBrains preview, 2 November">Motilal Oswal ₹535.8 cr, PL Capital ₹588.4 cr</a></div><span class="chip a">Split Brokers differ</span></td>
+<td><div class="sub">Volume growth</div><div class="act"><span>9%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>Growth of about 8%*</span> <span class="fake">Source</span></div><span class="chip g">Beat +1.0 points</span></td>
+<td class="gd"><div class="sub">FY27 EBITDA growth</div><div class="act"><a href="https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf#page=14" target="_blank" rel="noopener noreferrer" title="Source: Presentation, page 14">Mid-twenties</a></div><div class="exp"><span class="k">Was</span> <a href="https://marico.com/investorspdf/Marico%20Limited%20Q2FY27%20Earnings%20Call%20Transcript.pdf" target="_blank" rel="noopener noreferrer" title="Source: Earlier document">About 20%</a></div><span class="chip g">Raised</span></td><td class="gd"><div class="sub">FY27 EBITDA margin</div><div class="act"><span>Gradual improvement</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>Gradual improvement</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View strengthened</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">JSW Steel</div><div class="exp">Call 11:30</div><div class="exp">Approved 12:55</div></th>
+<td>Sita</td>
+<td><div class="act"><span>₹54,486 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>Bloomberg ₹52,767.8 cr, Kotak ₹54,888.4 cr</span> <span class="fake">Source</span></div><span class="chip a">Split Brokers differ</span></td>
+<td><div class="act"><span>₹9,941 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹9,300 to 9,800 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +1.4%</span></td>
+<td><div class="act"><span>18.2%*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>17.4% to 18.0%</span> <span class="fake">Source</span></div><span class="chip g">Beat +0.2 points</span></td>
+<td><div class="act"><span>₹5,359 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹3,900 to 4,700 cr</span> <span class="fake">Source</span></div><span class="chip g">Beat +14.0%</span></td>
+<td><div class="sub">Sales volume</div><div class="act"><span>7.46 mt</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>7.2 to 7.4 mt</span> <span class="fake">Source</span></div><span class="chip g">Beat +0.8%</span></td>
+<td class="gd"><div class="sub">FY27 sales volume</div><div class="act"><span>28.6 mt</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>28.6 mt</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td><td class="gd"><div class="sub">FY27 capex</div><div class="act"><span>₹22,000 to 24,000 cr</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>₹22,000 to 24,000 cr</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View unchanged</td>
+<td><button type="button">Details</button></td>
+</tr>
+<tr>
+<th scope="row"><div class="co">Wipro</div><div class="exp">Call 15:30</div><div class="exp">Approved 16:50</div></th>
+<td>Shyam</td>
+<td><div class="act"><a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/press-release-q2fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Results release">9.1%</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://www.kotakneo.com/news/stocks/wipro-q2-fy27-results-preview/" target="_blank" rel="noopener noreferrer" title="Source: Kotak Neo preview, 14 October">Growth of about 9%</a></div><span class="chip n">In line</span></td>
+<td><div class="act"><span>₹3,640 cr*</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Exp.</span> <span>₹3,550 to 3,700 cr*</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/press-release-q2fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Results release">16.5%</a></div><div class="exp"><span class="k">Exp.</span> <span>16.2% to 16.8%*</span> <span class="fake">Source</span></div><span class="chip n">In line</span></td>
+<td><div class="act"><a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/press-release-q2fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Results release">-1.9%</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://www.kotakneo.com/news/stocks/wipro-q2-fy27-results-preview/" target="_blank" rel="noopener noreferrer" title="Source: Kotak Neo preview, 14 October">Growth of about 2%</a></div><span class="chip r">Miss -3.9 points</span></td>
+<td><div class="sub">IT services growth</div><div class="act"><a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/press-release-q2fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Results release">0.0%</a></div><div class="exp"><span class="k">Exp.</span> <a href="https://www.kotakneo.com/news/stocks/wipro-q2-fy27-results-preview/" target="_blank" rel="noopener noreferrer" title="Source: Kotak Neo preview, 14 October">-1.4% to -0.5%</a></div><span class="chip g">Beat +0.5 points</span></td>
+<td class="gd"><div class="sub">Next quarter revenue growth, constant currency</div><div class="act"><a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/press-release-q2fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Results release">-1.5% to +0.5%</a></div><div class="exp"><span class="k">Was</span> <a href="https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q1fy27/press-release-q1fy27.pdf" target="_blank" rel="noopener noreferrer" title="Source: Earlier document">-1.5% to +0.5%</a></div><span class="chip n">Held</span></td><td class="gd"><div class="sub">IT services operating margin, next quarter</div><div class="act"><span>A narrow band around 16.5%</span> <span class="fake">Source</span></div><div class="exp"><span class="k">Was</span> <span>A narrow band around 16.5%</span> <span class="fake">Source</span></div><span class="chip n">Held</span></td>
+<td><span class="chip a">Mixed</span></td>
+<td class="view">View unchanged</td>
+<td><button type="button">Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="foot">* marks a figure made up for this prototype.</p>
+</main>
+</body>
+</html>

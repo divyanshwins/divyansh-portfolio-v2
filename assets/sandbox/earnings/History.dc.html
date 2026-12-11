@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#fafafa}
+.btn-secondary:hover{background:#f2f2f2 !important}
+.btn-row:hover{background:#f7f7f7 !important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+</style>
+</helmet>
+
+<div style="box-sizing: border-box; min-height: 100%; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+  <main style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">History</h1>
+      <p style="margin: 0; color: #666666">Every submission, question and decision. Records from earlier days are sample data.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+      <label style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 4px"><span style="color: #666666; font-size: 12px">Search</span>
+        <input type="search" placeholder="Company, analyst, or words in a note or reply" value="{{ query }}" onChange="{{ setQuery }}" style="height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+      </label>
+      <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px"><span style="color: #666666; font-size: 12px">Analyst</span>
+        <select value="{{ analyst }}" onChange="{{ setAnalyst }}" style="height: 36px; padding: 0 8px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+          <option value="">Everyone</option><option value="Ram">Ram</option><option value="Shyam">Shyam</option><option value="Sita">Sita</option><option value="Geeta">Geeta</option><option value="Abhishek">Abhishek</option>
+        </select>
+      </label>
+      <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px"><span style="color: #666666; font-size: 12px">When</span>
+        <select value="{{ when }}" onChange="{{ setWhen }}" style="height: 36px; padding: 0 8px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+          <option value="">Any time</option><option value="Today">Today</option><option value="Yesterday">Yesterday</option><option value="Earlier this week">Earlier this week</option><option value="Last quarter">Last quarter</option>
+        </select>
+      </label>
+      <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px"><span style="color: #666666; font-size: 12px">Verdict</span>
+        <select value="{{ verdict }}" onChange="{{ setVerdict }}" style="height: 36px; padding: 0 8px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+          <option value="">Any verdict</option><option value="Beat">Beat</option><option value="Miss">Miss</option><option value="In line">In line</option><option value="Mixed">Mixed</option><option value="No verdict">No verdict</option>
+        </select>
+      </label>
+      <label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px"><span style="color: #666666; font-size: 12px">Status</span>
+        <select value="{{ status }}" onChange="{{ setStatus }}" style="height: 36px; padding: 0 8px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+          <option value="">Any status</option><option value="Waiting for review">Waiting for review</option><option value="Question open">Question open</option><option value="Sent back">Sent back</option><option value="Approved">Approved</option><option value="Approved with open item">Approved with open item</option>
+        </select>
+      </label>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span style="color: #666666">{{ count }}</span>
+      <sc-if value="{{ filtered }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn-secondary" onClick="{{ clear }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Clear filters</button>
+      </sc-if>
+    </div>
+
+    <div style="overflow: hidden; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+      <div style="display: flex; gap: 16px; padding: 10px 20px; background: #fafafa; border-bottom: 1px solid #eaeaea; color: #666666; font-size: 12px; font-weight: 500">
+        <span style="flex: 0 0 120px">When</span><span style="flex: 2 1 160px">Company</span><span style="flex: 1 1 90px">Analyst</span><span style="flex: 1 1 80px">Verdict</span><span style="flex: 2 1 130px">View</span><span style="flex: 0 0 180px">Status</span>
+      </div>
+      <sc-for list="{{ records }}" as="r" hint-placeholder-count="8">
+        <div style="border-bottom: 1px solid #f2f2f2">
+          <button type="button" class="btn-row" aria-expanded="{{ r.open }}" onClick="{{ r.toggle }}" style="display: flex; align-items: center; gap: 16px; width: 100%; box-sizing: border-box; min-height: 52px; padding: 8px 20px; border: 0; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+            <span style="flex: 0 0 120px; color: #4d4d4d">{{ r.when }}</span><span style="flex: 2 1 160px; font-weight: 600">{{ r.company }}</span><span style="flex: 1 1 90px">{{ r.analyst }}</span><span style="flex: 1 1 80px">{{ r.verdict }}</span><span style="flex: 2 1 130px">{{ r.view }}</span>
+            <span style="flex: 0 0 180px"><span style="padding: 2px 10px; border-radius: 999px; background: {{ r.fill }}; color: {{ r.ink }}; font-size: 12px; font-weight: 600">{{ r.status }}</span></span>
+          </button>
+          <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 4px 20px 20px 156px">
+              <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 6px"><span style="color: #666666; font-size: 12px">Note</span><p style="margin: 0; white-space: pre-wrap">{{ r.note }}</p><sc-if value="{{ r.hasFigures }}" hint-placeholder-val="{{ false }}"><span style="margin-top: 8px; color: #666666; font-size: 12px">Numbers and guidance</span></sc-if><sc-for list="{{ r.figures }}" as="n" hint-placeholder-count="0"><span style="font-size: 13px">{{ n }}</span></sc-for></div>
+              <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
+                <span style="color: #666666; font-size: 12px">Log</span>
+                <sc-for list="{{ r.log }}" as="l" hint-placeholder-count="2"><span style="font-size: 13px">{{ l }}</span></sc-for>
+                <sc-if value="{{ r.canReview }}" hint-placeholder-val="{{ false }}"><div><button type="button" class="btn-secondary" onClick="{{ r.review }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Open in Review queue</button></div></sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 40px 24px; text-align: center; color: #666666">No records match these filters.</p>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"work":{"editor":null},"onReview":{"editor":null},"focus":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: '', analyst: '', when: '', verdict: '', status: '', openKey: props.focus || '' };
+  }
+
+  // sample records for earlier days; no real figures or real analyst views
+  past() {
+    const r = (when, company, analyst, verdict, view, status, note, log) => ({ key: when + company, when: when, group: when, company: company, analyst: analyst, verdict: verdict, view: view, status: status, note: note, log: log });
+    const clean = (analyst) => [analyst + ' submitted the note.', 'Ved approved and logged it.'];
+    return [
+      r('Yesterday', 'TCS', 'Ram', 'In line', 'View unchanged', 'Approved', 'Sample record. Results matched expectations; no change to the view.', clean('Ram')),
+      r('Yesterday', 'HDFC Bank', 'Geeta', 'Beat', 'View strengthened', 'Approved with open item', 'Sample record. Ahead of expectations. One point to confirm after the call.', ['Geeta submitted the note.', 'Ved approved with an open item for Geeta.']),
+      r('Yesterday', 'Tata Steel', 'Sita', 'Miss', 'Under review', 'Approved', 'Sample record. Margin pressure; view put under review.', ['Sita submitted the note.', 'Ved asked: Is the cost pressure temporary?', 'Sita answered: Not clear yet, keeping it under review.', 'Ved approved and logged it.']),
+      r('Earlier this week', 'Titan', 'Shyam', 'Beat', 'View strengthened', 'Approved', 'Sample record. Demand stronger than expected.', clean('Shyam')),
+      r('Earlier this week', 'Sun Pharma', 'Geeta', 'Mixed', 'View unchanged', 'Approved', 'Sample record. Mixed quarter; reasons for the view still hold.', ['Geeta submitted the note.', 'Ved sent it back: redo beat or miss on the same basis as the estimate.', 'Geeta resubmitted the note.', 'Ved approved and logged it.']),
+      r('Earlier this week', 'Tata Motors', 'Abhishek', 'No verdict', 'Under review', 'Approved', 'Sample record. No usable estimates before the call.', clean('Abhishek')),
+      r('Earlier this week', 'Bajaj Auto', 'Sita', 'In line', 'View unchanged', 'Approved', 'Sample record. Nothing new on guidance.', clean('Sita')),
+      r('Last quarter', 'Infosys', 'Ram', 'In line', 'View unchanged', 'Approved', 'Sample record. Previous quarter note on Infosys.', clean('Ram')),
+      r('Last quarter', 'Wipro', 'Ram', 'Miss', 'Under review', 'Approved', 'Sample record. Previous quarter note on Wipro.', clean('Ram')),
+      r('Last quarter', 'Marico', 'Shyam', 'Beat', 'View strengthened', 'Approved', 'Sample record. Previous quarter note on Marico.', clean('Shyam')),
+      r('Last quarter', 'Asian Paints', 'Shyam', 'Miss', 'View changed', 'Approved', 'Sample record. Previous quarter note on Asian Paints.', ['Shyam submitted the note.', 'Ved asked: What changed your view?', 'Shyam answered: Competition is no longer temporary.', 'Ved approved and logged it.']),
+      r('Last quarter', 'Dixon Technologies', 'Abhishek', 'Beat', 'View strengthened', 'Approved', 'Sample record. Previous quarter note on Dixon.', clean('Abhishek'))
+    ];
+  }
+
+  clock(seconds) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return pad(Math.floor(seconds / 3600) % 24) + ':' + pad(Math.floor(seconds % 3600 / 60));
+  }
+
+  today() {
+    const work = this.props.work || {};
+    const names = { submitted: 'Waiting for review', question: 'Question open', sentback: 'Sent back', approved: 'Approved' };
+    const heads = { submitted: '{who} sent it.', resubmitted: '{who} sent a new version.', question: 'Ved asked:', answer: '{who} answered:', sentback: 'Ved sent it back.', approved: 'Ved approved.' };
+    const out = [];
+    Object.keys(work).forEach((id) => {
+      ['first', 'final'].forEach((part) => {
+        const x = (work[id] || {})[part];
+        if (!x || !x.report || !x.status) return;
+        const log = (work[id].log || []).filter((l) => (l.part || 'first') === part);
+        const last = log[log.length - 1];
+        const who = x.report.analyst || 'Ram';
+        out.push({
+          id: id + ':' + part,
+          key: 'today' + id + part,
+          when: 'Today' + (last ? ' ' + this.clock(last.at) : ''),
+          group: 'Today',
+          at: last ? last.at : 0,
+          company: x.report.company + (part === 'first' ? ' · First take' : ''),
+          analyst: who,
+          figures: (x.report.rows || []).map((y) => y.label + ': ' + y.actual + ' vs ' + y.expected + ' · ' + y.call + (y.gap ? ' ' + y.gap : '')).concat((x.report.guidance || []).map((g) => g.item + ': ' + g.before + ' → ' + g.now + ' · ' + g.change)),
+          verdict: x.report.verdict,
+          view: x.report.outcome,
+          status: x.status === 'approved' && x.approval && x.approval.openItem ? 'Approved with open item' : names[x.status],
+          note: x.report.note,
+          log: log.map((l) => this.clock(l.at) + ' ' + heads[l.kind].replace('{who}', who) + (l.text ? ' ' + l.text : ''))
+        });
+      });
+    });
+    return out.sort((a, b) => b.at - a.at);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const all = this.today().concat(this.past());
+    const query = s.query.trim().toLowerCase();
+    const shown = all.filter((r) => (!s.analyst || r.analyst === s.analyst)
+      && (!s.when || r.group === s.when)
+      && (!s.verdict || r.verdict === s.verdict)
+      && (!s.status || r.status === s.status)
+      && (!query || [r.company, r.analyst, r.view, r.note].concat(r.log).join(' ').toLowerCase().indexOf(query) !== -1));
+    const tone = (status) => status === 'Approved' ? ['#cdeed5', '#0b3d1a'] : status === 'Waiting for review' || status === 'Approved with open item' ? ['#ffdd99', '#3d2200'] : ['#cfe1ff', '#0a2f6b'];
+    const filtered = !!(s.query || s.analyst || s.when || s.verdict || s.status);
+    const set = (key) => (e) => this.setState({ [key]: e.target.value, openKey: '' });
+
+    return {
+      query: s.query,
+      analyst: s.analyst,
+      when: s.when,
+      verdict: s.verdict,
+      status: s.status,
+      setQuery: set('query'),
+      setAnalyst: set('analyst'),
+      setWhen: set('when'),
+      setVerdict: set('verdict'),
+      setStatus: set('status'),
+      filtered: filtered,
+      clear: () => this.setState({ query: '', analyst: '', when: '', verdict: '', status: '', openKey: '' }),
+      count: filtered ? shown.length + ' of ' + all.length + ' records' : all.length + ' records',
+      none: shown.length === 0,
+      records: shown.map((r) => Object.assign({}, r, {
+        figures: r.figures || [],
+        hasFigures: !!(r.figures || []).length,
+        fill: tone(r.status)[0],
+        ink: tone(r.status)[1],
+        open: s.openKey === r.key,
+        toggle: () => this.setState({ openKey: this.state.openKey === r.key ? '' : r.key }),
+        canReview: !!r.id && r.status === 'Waiting for review' && !!this.props.onReview,
+        review: () => this.props.onReview(r.id)
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

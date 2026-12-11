@@ -1,0 +1,2223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: analyst</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+html{scrollbar-gutter:stable}
+.btn-primary:hover:not(:disabled){background:#383838 !important}
+.btn-secondary:hover{background:#f2f2f2 !important}
+.btn-item:hover{background:#f2f2f2 !important}
+.btn-tone:hover{filter:brightness(1.2)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+@keyframes deskLive{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none !important}}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; height: {{ rootHeight }}; display: flex; flex-direction: column; box-sizing: border-box; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+
+  <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" aria-label="Close menu" tabindex="-1" onClick="{{ toggleProfile }}" style="position: fixed; inset: 0; z-index: 10; border: 0; padding: 0; background: transparent; cursor: default"></button>
+  </sc-if>
+
+  <header style="background: #ffffff; border-bottom: 1px solid #eaeaea">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px">
+      <button type="button" class="btn-secondary" aria-label="Earnings Season Desk, back to login" onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 12px; min-height: 40px; margin-left: -6px; padding: 0 8px 0 6px; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">
+        <span style="width: 28px; height: 28px; border-radius: 6px; background: #171717; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
+        </span>
+        <span style="font-weight: 600">Earnings Season Desk</span>
+      </button>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn-secondary" title="Prototype only: moves the demo clock forward" onClick="{{ skip }}" style="height: 32px; padding: 0 10px; border: 1px dashed #8f8f8f; border-radius: 6px; background: #ffffff; color: #4d4d4d; font-family: inherit; font-size: 12px; cursor: pointer">{{ skipLabel }}</button></sc-if>
+        <span style="color: #666666; font-size: 13px">Now <span style="font-family: inherit; font-variant-numeric: tabular-nums; color: #171717; font-weight: 500">{{ clock }}</span> IST</span>
+        <button type="button" class="btn-secondary" aria-label="{{ chatLabel }}" title="Messages" onClick="{{ openChat }}" style="position: relative; width: 40px; height: 40px; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.8A8 8 0 1 1 21 12z"></path></svg>
+          <sc-if value="{{ hasChatUnread }}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600">{{ chatUnread }}</span>
+          </sc-if>
+        </button>
+        <div style="position: relative">
+          <button type="button" class="btn-secondary" aria-label="Your account" aria-expanded="{{ profileOpen }}" onClick="{{ toggleProfile }}" style="height: 40px; padding: 0 10px 0 4px; display: flex; align-items: center; gap: 8px; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">
+            <img src="avatars/8764eec63e41b602a9571936e6eb4dc3.svg" alt="" width="30" height="30" style="display: block; border-radius: 999px">
+            <span>Ram</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: 48px; right: 0; z-index: 20; width: 248px; box-sizing: border-box; padding: 8px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 16px 24px -8px rgba(0,0,0,0.12); display: flex; flex-direction: column">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 12px; margin-bottom: 8px; border-bottom: 1px solid #eaeaea">
+                <img src="avatars/8764eec63e41b602a9571936e6eb4dc3.svg" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+                <div style="display: flex; flex-direction: column"><span style="font-weight: 600">Ram</span><span style="color: #666666; font-size: 12px">Analyst, reports to Ved</span></div>
+              </div>
+              <button type="button" class="btn-item" onClick="{{ goHome }}" style="min-height: 40px; padding: 0 8px; text-align: left; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">Log out</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    <nav aria-label="Sections" style="display: flex; align-items: center; gap: 24px; padding: 0 24px; overflow-x: auto">
+      <button type="button" aria-current="{{ overviewCurrent }}" onClick="{{ showOverview }}" style="flex: 0 0 auto; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ overviewLine }}; background: transparent; color: {{ overviewInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><span>Overview</span><sc-if value="{{ hasFromVed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 6px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600">{{ fromCount }}</span></sc-if></button>
+      <button type="button" aria-current="{{ tasksCurrent }}" onClick="{{ showTasks }}" style="flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ tasksLine }}; background: transparent; color: {{ tasksInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><span>My tasks</span><span style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #ebebeb; color: #171717; font-size: 11px; line-height: 18px; font-weight: 600">{{ taskCount }}</span></button>
+      <button type="button" aria-current="{{ boardCurrent }}" onClick="{{ showBoard }}" style="flex: 0 0 auto; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ boardLine }}; background: transparent; color: {{ boardInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Team today</button>
+      <button type="button" aria-current="{{ dataCurrent }}" onClick="{{ showData }}" style="flex: 0 0 auto; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ dataLine }}; background: transparent; color: {{ dataInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Company data</button>
+      <button type="button" aria-current="{{ finalCurrent }}" onClick="{{ showFinal }}" style="flex: 0 0 auto; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ finalLine }}; background: transparent; color: {{ finalInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Today’s final view</button>
+      <sc-if value="{{ isTask }}" hint-placeholder-val="{{ false }}">
+        <span aria-hidden="true" style="flex: 0 0 1px; height: 20px; background: #eaeaea"></span>
+        <span style="flex: 0 0 auto; padding: 2px 10px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 12px; font-weight: 600">{{ taskName }}</span>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+          <button type="button" aria-current="{{ s.current }}" disabled="{{ s.locked }}" onClick="{{ s.go }}" style="flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ s.line }}; background: transparent; color: {{ s.ink }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: {{ s.cursor }}">
+            <span style="width: 18px; height: 18px; border-radius: 999px; background: {{ s.dotBg }}; color: {{ s.dotInk }}; font-size: 11px; line-height: 18px; font-weight: 600; text-align: center">{{ s.mark }}</span>
+            <span>{{ s.label }}</span>
+          </button>
+        </sc-for>
+      </sc-if>
+    </nav>
+  </header>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Good morning, Ram</h1>
+        <sc-if value="{{ isAbsent }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 16px; border-radius: 8px; background: #ffebec; color: #7a0b10; font-weight: 600">Ved marked you absent today. Your open calls were handed to colleagues, with your notes.</p></sc-if>
+        <sc-if value="{{ hasCoverDuty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4d4d4d">{{ coverDuty }}</p></sc-if>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 12px; background: #171717; color: #ffffff">
+          <img src="avatars/4c2221962f5bda25c4b3c678b9831c0b.svg" alt="" width="44" height="44" style="display: block; border-radius: 999px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 18px; line-height: 26px; font-weight: 600">{{ headline }}</span>
+            <span style="color: #d4d4d4">{{ subline }}</span>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ hasFromVed }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Needs you now" style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Needs you now</h2>
+          <sc-for list="{{ fromVed }}" as="f" hint-placeholder-count="1">
+            <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-radius: 12px; background: #ffdd99; color: #3d2200; box-shadow: 0 0 0 1px rgba(0,0,0,0.1)">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+                <span style="font-size: 16px; font-weight: 600">{{ f.name }}</span>
+                <span style="padding: 2px 10px; border-radius: 999px; background: #ffffff; font-size: 12px; font-weight: 600">{{ f.kind }}</span>
+              </div>
+              <p style="margin: 0; font-size: 16px; line-height: 24px">“{{ f.text }}”</p>
+              <sc-if value="{{ f.isQuestion }}" hint-placeholder-val="{{ true }}">
+                <textarea rows="2" aria-label="Your answer on {{ f.name }}" placeholder="Type your answer" value="{{ f.value }}" onChange="{{ f.set }}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #3d2200; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; line-height: 20px; resize: vertical"></textarea>
+              </sc-if>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+                <button type="button" class="btn-tone" onClick="{{ f.open }}" style="height: 36px; padding: 0 14px; border: 1px solid #3d2200; border-radius: 6px; background: #ffffff; color: #3d2200; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ f.openLabel }}</button>
+                <sc-if value="{{ f.isQuestion }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" disabled="{{ f.sendDisabled }}" onClick="{{ f.send }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 600; opacity: {{ f.sendOpacity }}; cursor: pointer">Send answer to Ved</button>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <section aria-label="Requests from Ved" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Requests from Ved</h2>
+        <div style="overflow: hidden; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: #eaeaea; border-bottom: 1px solid #eaeaea">
+            <sc-for list="{{ requestStats }}" as="n" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 20px; background: {{ n.bg }}; color: {{ n.ink }}">
+                <dt style="font-size: 12px">{{ n.label }}</dt>
+                <dd style="margin: 0; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 34px; font-weight: 600">{{ n.value }}</dd>
+              </div>
+            </sc-for>
+          </dl>
+          <sc-if value="{{ noRequests }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 24px; text-align: center">
+              <span style="font-weight: 600">No requests waiting</span>
+              <span style="color: #666666">{{ emptyRequests }}</span>
+              <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="btn-secondary" onClick="{{ showTasks }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Open My tasks</button>
+              </sc-if>
+            </div>
+          </sc-if>
+            <sc-for list="{{ requests }}" as="q" hint-placeholder-count="3">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #f2f2f2">
+                <div style="flex: 0 0 112px; display: flex; flex-direction: column">
+                  <span style="font-family: inherit; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600">{{ q.count }}</span>
+                  <span style="color: #666666; font-size: 12px">{{ q.countLabel }}</span>
+                </div>
+                <div style="flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px">
+                  <span style="font-weight: 600">{{ q.name }}</span>
+                  <span style="color: #666666; font-size: 12px">{{ q.why }}</span>
+                  <span style="font-size: 12px; font-weight: 500">{{ q.phase }}</span>
+                  <sc-if value="{{ q.hasClash }}" hint-placeholder-val="{{ false }}">
+                    <span style="margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: #ffdd99; color: #3d2200; font-size: 12px; font-weight: 500">{{ q.clash }}</span>
+                  </sc-if>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <button type="button" class="btn-secondary" onClick="{{ q.reject }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Reject</button>
+                  <button type="button" class="btn-primary" onClick="{{ q.accept }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Accept</button>
+                </div>
+              </div>
+            </sc-for>
+        </div>
+      </section>
+
+      <sc-if value="{{ hasDone }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Completed today" style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Completed today</h2>
+          <sc-for list="{{ completed }}" as="d" hint-placeholder-count="1">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 20px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+              <span style="flex: 0 0 56px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13px">{{ d.time }}</span>
+              <span style="flex: 1 1 160px; display: flex; flex-direction: column"><span style="font-weight: 600">{{ d.name }}</span><span style="color: #4d4d4d; font-size: 12px">{{ d.extra }}</span></span>
+              <span style="padding: 2px 10px; border-radius: 999px; background: {{ d.fill }}; color: {{ d.ink }}; font-size: 12px; font-weight: 600">{{ d.status }}</span>
+              <button type="button" class="btn-secondary" onClick="{{ d.open }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">View note</button>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ hasDeclined }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Declined today" style="display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #666666">You declined today</h2>
+          <sc-for list="{{ declinedList }}" as="d" hint-placeholder-count="1">
+            <p style="margin: 0; color: #4d4d4d">{{ d.text }}</p>
+          </sc-for>
+        </section>
+      </sc-if>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+    <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+      <section aria-label="My tasks" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px">
+          <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">My tasks</h1>
+          <p style="margin: 0; color: #666666">Calls you accepted, soonest first.</p>
+        </div>
+        <sc-if value="{{ noTasks }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 32px 24px; border: 1px dashed #c9c9c9; border-radius: 12px; color: #666666; text-align: center">Calls you accept appear here.</p>
+        </sc-if>
+        <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="2">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; background: {{ t.fill }}; color: {{ t.ink }}; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+            <div style="flex: 0 0 140px; display: flex; flex-direction: column; gap: 2px">
+              <sc-if value="{{ t.live }}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600"><span class="pulse" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 999px; background: #ffffff; animation: deskLive 1.2s ease-in-out infinite"></span>Live now</span>
+              </sc-if>
+              <sc-if value="{{ t.notLive }}" hint-placeholder-val="{{ true }}">
+                <span style="font-family: inherit; font-variant-numeric: tabular-nums; font-size: 18px; line-height: 24px; font-weight: 600">{{ t.count }}</span>
+              </sc-if>
+              <span style="color: {{ t.sub }}; font-size: 12px">{{ t.countLabel }}</span>
+            </div>
+            <div style="flex: 1 1 150px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{ t.name }}</span><span style="color: {{ t.sub }}; font-size: 12px">{{ t.sector }}</span><span style="font-size: 12px; font-weight: 500">{{ t.phase }}</span></div>
+            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 500">{{ t.stage }}</span>
+              <div aria-hidden="true" style="height: 6px; border-radius: 999px; overflow: hidden; background: {{ t.track }}"><div style="height: 6px; width: {{ t.width }}; background: {{ t.bar }}"></div></div>
+            </div>
+            <button type="button" class="btn-tone" onClick="{{ t.open }}" style="height: 36px; min-width: 96px; padding: 0 16px; border: 0; border-radius: 6px; background: {{ t.btnBg }}; color: {{ t.btnInk }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ t.cta }}</button>
+          </div>
+        </sc-for>
+      </section>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
+    <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 16px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Team today</h1>
+      <p style="margin: 0; color: #666666">Who is reporting, who covers each, where it stands. Ved’s priority first, then biggest surprise. Updates as things happen.</p>
+      <div style="background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 20px; background: #fafafa; border-bottom: 1px solid #eaeaea; color: #666666; font-size: 12px; font-weight: 500"><span style="flex: 0 0 52px">Time</span><span style="flex: 0 0 180px">Company</span><span style="flex: 0 0 150px">Analyst</span><span style="flex: 1 1 320px">Signals</span><span style="flex: 0 0 170px">Status</span></div>
+        <sc-for list="{{ boardRows }}" as="b" hint-placeholder-count="8">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #f2f2f2">
+            <span style="flex: 0 0 52px; font-variant-numeric: tabular-nums">{{ b.time }}</span>
+            <span style="flex: 0 0 180px; font-weight: 600">{{ b.name }}</span>
+            <span style="flex: 0 0 150px; display: flex; flex-direction: column"><span>{{ b.analyst }}</span><span style="color: #666666; font-size: 12px">{{ b.coverText }}</span></span>
+            <div style="flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+              <sc-if value="{{ b.hasPriority }}" hint-placeholder-val="{{ false }}"><span style="padding: 1px 8px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 12px; font-weight: 600">Priority {{ b.priority }}</span></sc-if>
+              <sc-for list="{{ b.signals }}" as="g" hint-placeholder-count="2"><span style="padding: 1px 8px; border-radius: 999px; background: {{ g.fill }}; color: {{ g.ink }}; font-size: 12px; font-weight: 500">{{ g.label }}</span></sc-for>
+              <span style="color: #666666; font-size: 12px">{{ b.signalNote }}</span>
+            </div>
+            <span style="flex: 0 0 170px; font-size: 13px; color: #4d4d4d">{{ b.status }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isData }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="CompanyData" work="{{ workMap }}" priority="{{ priorityMap }}" hint-size="100%,760px"></dc-import>
+  </sc-if>
+
+  <sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="FinalView" priority="{{ priorityMap }}" work="{{ workMap }}" hint-size="100%,760px"></dc-import>
+  </sc-if>
+
+  <sc-if value="{{ isTask }}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; gap: {{ splitGap }}; padding: {{ splitPad }}; box-sizing: border-box">
+    <main style="flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; max-width: {{ formMax }}; margin: 0 auto; box-sizing: border-box; padding: {{ formPad }}; overflow-y: {{ formScroll }}; border-radius: 20px; box-shadow: {{ formShadow }}; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <button type="button" class="btn-secondary" aria-label="{{ backTitle }}" title="{{ backTitle }}" onClick="{{ closeTask }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+          </button>
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em">{{ task.name }}</h1>
+          <span style="padding: 2px 10px; border-radius: 999px; background: {{ task.resultsFill }}; color: {{ task.resultsInk }}; font-size: 12px; font-weight: 600">{{ task.results }}</span>
+          <span style="color: #171717; font-size: 16px; font-variant-numeric: tabular-nums">{{ task.when }}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px"><sc-if value="{{ canReturn }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn-secondary" onClick="{{ returnTask }}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #c4161c; font-family: inherit; font-size: 14px; cursor: pointer">Return to Ved</button></sc-if></div>
+      </div>
+
+      <sc-if value="{{ madeUp }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 8px 14px; border: 1px dashed #c9a227; border-radius: 8px; color: #8a4b00; font-size: 12px">{{ madeUpText }}</div>
+      </sc-if>
+
+      <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 12px 16px; border-radius: 10px; background: {{ banner.fill }}; color: {{ banner.ink }}; font-weight: 500">{{ banner.text }}</div>
+      </sc-if>
+
+      <div style="flex: 0 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 0">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">{{ screenTitle }}</h2>
+            <span style="color: #666666; font-size: 13px">{{ screenCount }}</span>
+          </div>
+          <div aria-hidden="true" style="display: flex; gap: 4px"><sc-for list="{{ dots }}" as="o" hint-placeholder-count="8"><span title="{{ o.label }}" style="flex: 1 1 0; height: 4px; border-radius: 999px; background: {{ o.bg }}"></span></sc-for></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px; padding: 20px 24px 24px">
+
+          <sc-if value="{{ partBlocked }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 24px; border: 1px dashed #c9c9c9; border-radius: 8px; color: #4d4d4d; text-align: center">
+              <span>{{ blockedText }}</span>
+              <sc-if value="{{ canMarkNoCall }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn-secondary" onClick="{{ markNoCall }}" style="height: 32px; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">This company holds no call</button></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ noCall }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #f2f2f2"><span style="flex: 1 1 auto">No call. Part 2 rests on the written documents and says so.</span><button type="button" onClick="{{ undoNoCall }}" style="border: 0; background: transparent; color: #0059d1; font-family: inherit; font-size: 13px; cursor: pointer">Undo</button></div>
+          </sc-if>
+
+          <sc-if value="{{ showResultsWait }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 32px 24px; border: 1px dashed #c9c9c9; border-radius: 8px; color: #4d4d4d; text-align: center">{{ resultsWaitText }}</p>
+          </sc-if>
+
+          <sc-if value="{{ showPreview }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <sc-if value="{{ showWaiting }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: #f2f2f2; color: #4d4d4d">
+                  <span style="flex: 1 1 320px">{{ waitingText }}</span>
+                  <sc-for list="{{ problemChips }}" as="k" hint-placeholder-count="2"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 30px; padding: 2px 10px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ k.label }}</button></sc-for>
+                  <span style="flex: 1 1 100%; color: #8a4b00; font-size: 13px">{{ problemNote }}</span>
+                </div>
+              </sc-if>
+              <div style="padding: 16px; border-radius: 8px; background: #f2f2f2">
+                <span style="color: #4d4d4d; font-size: 12px">Our view · sample</span>
+                <p style="margin: 4px 0 8px; font-size: 16px; font-weight: 600">{{ task.view }}</p>
+                <sc-for list="{{ task.reasons }}" as="r" hint-placeholder-count="3">
+                  <div style="line-height: 24px">• <sc-for list="{{ r.parts }}" as="h" hint-placeholder-count="1"><span style="background: {{ h.bg }}; padding: {{ h.pad }}; font-weight: {{ h.weight }}; border-radius: 3px">{{ h.t }}</span></sc-for></div>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column">
+                <div style="display: grid; grid-template-columns: 1.2fr 2fr 1.4fr 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid #eaeaea; color: #666666; font-size: 12px"><span>Number</span><span>Expected</span><span>Compared on</span><span>Last quarter</span></div>
+                <sc-for list="{{ expectedRows }}" as="x" hint-placeholder-count="5">
+                  <div style="display: grid; grid-template-columns: 1.2fr 2fr 1.4fr 1fr; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f2f2f2; line-height: 24px">
+                    <span style="font-weight: 500">{{ x.label }}</span>
+                    <span><sc-for list="{{ x.parts }}" as="h" hint-placeholder-count="1"><span style="background: {{ h.bg }}; padding: {{ h.pad }}; font-weight: {{ h.weight }}; border-radius: 3px">{{ h.t }}</span></sc-for></span>
+                    <span style="color: #666666; font-size: 12px">{{ x.basis }}</span>
+                    <span style="color: #4d4d4d">{{ x.last }}</span>
+                  </div>
+                </sc-for>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; font-size: 13px"><span style="color: #666666">Estimates from:</span><sc-if value="{{ task.hasPreview }}" hint-placeholder-val="{{ true }}"><a href="{{ task.previewUrl }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1">{{ task.previewLabel }} ↗</a></sc-if><span style="color: #8a4b00">{{ task.quality }}</span></div>
+              </div>
+              <div style="display: flex; flex-direction: column">
+                <span style="padding-bottom: 6px; border-bottom: 1px solid #eaeaea; font-weight: 600">Company said last time</span>
+                <sc-for list="{{ lastRows }}" as="g" hint-placeholder-count="2">
+                  <div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f2f2f2; line-height: 24px">
+                    <span style="flex: 0 0 280px; color: #4d4d4d">{{ g.item }}</span>
+                    <span style="flex: 1 1 240px"><sc-for list="{{ g.parts }}" as="h" hint-placeholder-count="1"><span style="background: {{ h.bg }}; padding: {{ h.pad }}; font-weight: {{ h.weight }}; border-radius: 3px">{{ h.t }}</span></sc-for></span>
+                    <sc-if value="{{ g.hasSource }}" hint-placeholder-val="{{ true }}"><a href="{{ g.url }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1; font-size: 13px">Source ↗</a></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showArrived }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <p style="margin: 0; color: #4d4d4d">Before reading any number, check what {{ taskName }} has actually published and whether anything in it should stop you.</p>
+              <div role="table" aria-label="Documents" style="border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; background: #ffffff">
+                <div role="row" style="display: grid; grid-template-columns: 1.2fr 0.9fr 1.8fr 0.7fr; gap: 12px; padding: 8px 14px; background: #f2f2f2; color: #4d4d4d; font-size: 12px; font-weight: 600"><span>Document</span><span>Status</span><span>What is in it</span><span>Open</span></div>
+                <sc-for list="{{ docs }}" as="o" hint-placeholder-count="4">
+                  <div role="row" style="display: grid; grid-template-columns: 1.2fr 0.9fr 1.8fr 0.7fr; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid #ececec">
+                    <span style="font-weight: 600">{{ o.name }}</span>
+                    <span><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: {{ o.fill }}; color: {{ o.ink }}; font-size: 12px; font-weight: 600">{{ o.status }}</span></span>
+                    <span style="color: #4d4d4d; font-size: 13px">{{ o.holds }}</span>
+                    <span style="font-size: 13px"><sc-if value="{{ o.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ o.url }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1">Open ↗</a></sc-if><sc-if value="{{ o.isScript }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openScript }}" style="border: 0; background: transparent; padding: 0; color: #0059d1; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">Open demo</button></sc-if><sc-if value="{{ o.none }}" hint-placeholder-val="{{ false }}"><span style="color: #8f8f8f">—</span></sc-if></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-weight: 600">Headline figures the AI read from the release</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{ headlines }}" as="h" hint-placeholder-count="5"><div style="flex: 1 1 110px; display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #f2f2f2"><span style="color: #666666; font-size: 12px">{{ h.label }}</span><span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{ h.value }}</span></div></sc-for>
+                </div>
+                <span style="color: #666666; font-size: 12px">Not checked yet. You check each one on the next screen.</span>
+              </div>
+            </div>
+          </sc-if>
+
+
+          <sc-if value="{{ showNumbers }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <p style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #f2f2f2; color: #4d4d4d; font-size: 13px">Confirming means: right document, statement, row, column, unit and footnote. Highlighted numbers carry the reason to look twice.</p>
+              <sc-if value="{{ notLoaded }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #ffdd99; color: #3d2200">The AI has not loaded this company’s release. Add each number yourself, or mark it not disclosed.</p>
+              </sc-if>
+              <div style="overflow-x: auto"><div role="table" aria-label="Key numbers" style="min-width: 560px; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; background: #ffffff">
+                <div role="row" style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.4fr 1.5fr; gap: 12px; padding: 8px 14px; background: #f2f2f2; color: #4d4d4d; font-size: 12px; font-weight: 600"><span>Number</span><span>AI read</span><span>Check and source</span><span>Your decision</span></div>
+                <sc-for list="{{ keyCards }}" as="c" hint-placeholder-count="3">
+                  <div role="row" style="border-top: 1px solid #e0e0e0; background: {{ c.fill }}; color: {{ c.ink }}">
+                    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.4fr 1.5fr; gap: 12px; align-items: center; padding: 10px 14px">
+                      <div style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ c.label }}</span><span style="font-size: 12px">{{ c.sub }}</span></div>
+                      <span><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: {{ c.hl }}; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{ c.value }}</span></span>
+                      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 12px">
+                        <span style="font-weight: 600">{{ c.flag }}</span>
+                        <span>{{ c.checks }}</span>
+                        <sc-if value="{{ c.hasSource }}" hint-placeholder-val="{{ true }}"><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" style="color: {{ c.ink }}; text-decoration: underline">{{ c.source }} ↗</a></sc-if><sc-if value="{{ c.noLink }}" hint-placeholder-val="{{ false }}"><span>Source: {{ c.source }}</span></sc-if>
+                        <sc-if value="{{ c.hasAlt }}" hint-placeholder-val="{{ false }}"><a href="{{ c.altUrl }}" target="_blank" rel="noopener noreferrer" style="color: {{ c.ink }}; text-decoration: underline">{{ c.altLabel }} ↗</a></sc-if>
+                        <span>{{ c.wasNote }}</span>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 6px">
+                        <span style="font-size: 13px; font-weight: 600">{{ c.status }}</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ c.buttons }}" as="b" hint-placeholder-count="3"><button type="button" class="btn-tone" onClick="{{ b.run }}" style="height: 30px; padding: 0 10px; border: 1px solid {{ b.border }}; border-radius: 6px; background: {{ b.bg }}; color: {{ b.ink }}; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">{{ b.label }}</button></sc-for></div>
+                      </div>
+                    </div>
+                    <sc-if value="{{ c.showInput }}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 14px 12px">
+                        <input type="text" aria-label="{{ c.inputLabel }}" placeholder="{{ c.inputLabel }}" value="{{ c.input }}" onChange="{{ c.setInput }}" style="width: 320px; max-width: 100%; height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px">
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ c.whys }}" as="k" hint-placeholder-count="0"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 30px; padding: 2px 10px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ k.label }}</button></sc-for></div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div></div>
+              <sc-if value="{{ hasExtras }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px">
+                  <span style="font-weight: 600">Other numbers the AI pulled</span>
+                  <sc-if value="{{ canAcceptRest }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn-secondary" onClick="{{ acceptRest }}" style="height: 32px; padding: 0 12px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Accept the rest</button></sc-if>
+                </div>
+                <div style="overflow-x: auto"><div role="table" aria-label="Other numbers" style="min-width: 560px; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; background: #ffffff">
+                <div role="row" style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.4fr 1.5fr; gap: 12px; padding: 8px 14px; background: #f2f2f2; color: #4d4d4d; font-size: 12px; font-weight: 600"><span>Number</span><span>AI read</span><span>Check and source</span><span>Your decision</span></div>
+                <sc-for list="{{ extraCards }}" as="c" hint-placeholder-count="3">
+                  <div role="row" style="border-top: 1px solid #e0e0e0; background: {{ c.fill }}; color: {{ c.ink }}">
+                    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.4fr 1.5fr; gap: 12px; align-items: center; padding: 10px 14px">
+                      <div style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ c.label }}</span><span style="font-size: 12px">{{ c.sub }}</span></div>
+                      <span><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: {{ c.hl }}; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{ c.value }}</span></span>
+                      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 12px">
+                        <span style="font-weight: 600">{{ c.flag }}</span>
+                        <span>{{ c.checks }}</span>
+                        <sc-if value="{{ c.hasSource }}" hint-placeholder-val="{{ true }}"><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" style="color: {{ c.ink }}; text-decoration: underline">{{ c.source }} ↗</a></sc-if><sc-if value="{{ c.noLink }}" hint-placeholder-val="{{ false }}"><span>Source: {{ c.source }}</span></sc-if>
+                        <sc-if value="{{ c.hasAlt }}" hint-placeholder-val="{{ false }}"><a href="{{ c.altUrl }}" target="_blank" rel="noopener noreferrer" style="color: {{ c.ink }}; text-decoration: underline">{{ c.altLabel }} ↗</a></sc-if>
+                        <span>{{ c.wasNote }}</span>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 6px">
+                        <span style="font-size: 13px; font-weight: 600">{{ c.status }}</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ c.buttons }}" as="b" hint-placeholder-count="3"><button type="button" class="btn-tone" onClick="{{ b.run }}" style="height: 30px; padding: 0 10px; border: 1px solid {{ b.border }}; border-radius: 6px; background: {{ b.bg }}; color: {{ b.ink }}; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">{{ b.label }}</button></sc-for></div>
+                      </div>
+                    </div>
+                    <sc-if value="{{ c.showInput }}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 14px 12px">
+                        <input type="text" aria-label="{{ c.inputLabel }}" placeholder="{{ c.inputLabel }}" value="{{ c.input }}" onChange="{{ c.setInput }}" style="width: 320px; max-width: 100%; height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px">
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ c.whys }}" as="k" hint-placeholder-count="0"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 30px; padding: 2px 10px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ k.label }}</button></sc-for></div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                </div></div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 13px">
+                <span style="color: #666666">Expected from</span>
+                <sc-if value="{{ task.hasPreview }}" hint-placeholder-val="{{ true }}"><a href="{{ task.previewUrl }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1">{{ task.previewLabel }} ↗</a></sc-if>
+                <span style="color: #8a4b00">{{ task.quality }}</span>
+              </div>
+              <div style="overflow-x: auto">
+                <div role="table" aria-label="Actual against expected" style="min-width: 560px; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; background: #ffffff">
+                  <div role="row" style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.7fr 1fr 0.8fr 0.8fr; gap: 10px; padding: 8px 14px; background: #f2f2f2; color: #4d4d4d; font-size: 12px; font-weight: 600"><span>Number</span><span>Actual</span><span>Expected</span><span>Call</span><span>Last quarter</span><span>Year ago</span></div>
+                  <sc-for list="{{ compareRows }}" as="m" hint-placeholder-count="5">
+                    <div role="row" style="display: grid; grid-template-columns: 1.1fr 0.9fr 1.7fr 1fr 0.8fr 0.8fr; gap: 10px; align-items: center; padding: 12px 14px; border-top: 1px solid #ececec">
+                      <span style="font-weight: 600">{{ m.label }}</span>
+                      <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{ m.actual }}</span>
+                      <span style="color: #4d4d4d; font-size: 13px; line-height: 20px">{{ m.expected }}</span>
+                      <span><span style="display: inline-flex; flex-direction: column; padding: 3px 10px; border-radius: 8px; background: {{ m.pill }}; color: {{ m.ink }}"><span style="font-size: 13px; font-weight: 600">{{ m.call }}</span><span style="font-size: 11px">{{ m.gap }}</span></span></span>
+                      <span style="color: #4d4d4d; font-size: 13px">{{ m.last }}</span>
+                      <span style="color: #4d4d4d; font-size: 13px">{{ m.year }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showGuidance }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ guidanceRows }}" as="g" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: {{ g.fill }}; box-shadow: 0 0 0 1px rgba(0,0,0,0.1)">
+                  <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+                    <span style="font-weight: 600">{{ g.item }}</span>
+                    <span style="line-height: 26px"><span style="color: #4d4d4d">{{ g.before }}</span> <span aria-hidden="true">→</span> <span style="padding: 2px 6px; border-radius: 4px; background: {{ g.hl }}; font-weight: 600">{{ g.now }}</span></span>
+                    <span style="display: flex; gap: 12px; font-size: 12px"><sc-if value="{{ g.hasSource }}" hint-placeholder-val="{{ true }}"><a href="{{ g.url }}" target="_blank" rel="noopener noreferrer" style="color: #171717">{{ g.source }} ↗</a></sc-if><sc-if value="{{ g.hasBefore }}" hint-placeholder-val="{{ true }}"><a href="{{ g.beforeUrl }}" target="_blank" rel="noopener noreferrer" style="color: #171717">Last time ↗</a></sc-if></span>
+                  </div>
+                  <span style="color: {{ g.ink }}; font-size: 16px; font-weight: 600">{{ g.change }}</span>
+                  <span style="font-size: 13px; font-weight: 600">{{ g.status }}</span>
+                  <div style="display: flex; gap: 6px"><sc-for list="{{ g.buttons }}" as="b" hint-placeholder-count="2"><button type="button" class="btn-secondary" onClick="{{ b.run }}" style="height: 32px; padding: 0 12px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">{{ b.label }}</button></sc-for></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showCallScript }}" hint-placeholder-val="{{ false }}"><div><button type="button" class="btn-secondary" onClick="{{ openScript }}" style="height: 32px; padding: 0 12px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Open transcript (demo)</button></div></sc-if>
+
+          <sc-if value="{{ showRemarks }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px"><span style="color: #4d4d4d; font-size: 13px">AI drafts from the call recording. Check each against it.</span><sc-if value="{{ hasTranscript }}" hint-placeholder-val="{{ true }}"><a href="{{ transcriptUrl }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1; font-size: 13px">Transcript ↗</a></sc-if><sc-if value="{{ hasScript }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openScript }}" style="border: 0; background: transparent; padding: 0; color: #0059d1; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">Open transcript (demo)</button></sc-if></div>
+              <sc-for list="{{ remarkRows }}" as="r" hint-placeholder-count="5">
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: 10px; background: {{ r.fill }}; color: {{ r.ink }}; box-shadow: 0 0 0 1px rgba(0,0,0,0.1)">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                    <span style="flex: 0 0 130px; font-size: 12px; font-weight: 600">{{ r.topic }}</span>
+                    <span style="flex: 1 1 320px; line-height: 24px; color: #171717"><sc-for list="{{ r.parts }}" as="h" hint-placeholder-count="1"><span style="background: {{ h.bg }}; padding: {{ h.pad }}; font-weight: {{ h.weight }}; border-radius: 3px">{{ h.t }}</span></sc-for> <span style="color: #666666; font-size: 12px">{{ r.who }}</span> <sc-if value="{{ r.canTrace }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ r.trace }}" style="border: 0; background: transparent; padding: 0; color: #0059d1; font-family: inherit; font-size: 12px; text-decoration: underline; cursor: pointer">Show in transcript</button></sc-if></span>
+                    <span style="font-size: 12px; font-weight: 600">{{ r.status }}</span>
+                    <div style="display: flex; gap: 6px"><sc-for list="{{ r.buttons }}" as="b" hint-placeholder-count="2"><button type="button" class="btn-secondary" onClick="{{ b.run }}" style="height: 32px; padding: 0 12px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">{{ b.label }}</button></sc-for></div>
+                  </div>
+                  <sc-if value="{{ r.showInput }}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="What was said on {{ r.topic }}" placeholder="Their words, and who said them" value="{{ r.input }}" onChange="{{ r.setInput }}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px"></sc-if>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ r.whys }}" as="k" hint-placeholder-count="0"><button type="button" onClick="{{ k.pick }}" style="min-height: 30px; padding: 2px 10px; border: 1px solid #8f8f8f; border-radius: 999px; background: #ffffff; color: #171717; font-family: inherit; font-size: 12px; cursor: pointer">{{ k.label }}</button></sc-for></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showPillarsHead }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 12px 16px; background: #f2f2f2; border-radius: 8px"><span style="color: #4d4d4d; font-size: 12px">Our view: {{ task.view }} Would change my mind:</span><p style="margin: 4px 0 0; line-height: 26px"><sc-for list="{{ mindParts }}" as="h" hint-placeholder-count="1"><span style="background: {{ h.bg }}; padding: {{ h.pad }}; font-weight: {{ h.weight }}; border-radius: 3px">{{ h.t }}</span></sc-for></p></div>
+          </sc-if>
+
+          <sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-weight: 600">Note, drafted from your answers</span>
+                <textarea rows="13" value="{{ note }}" onChange="{{ setNote }}" disabled="{{ sent }}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; line-height: 22px; color: #171717; resize: vertical"></textarea>
+              </label>
+              <sc-if value="{{ hasRoute }}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; border-radius: 8px; background: {{ routeBg }}; color: {{ routeInk }}; font-weight: 500">{{ routeText }}</div></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasGroups }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column">
+              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f2f2f2">
+                  <div style="flex: 0 0 240px; display: flex; flex-direction: column"><span style="font-weight: 600">{{ g.label }}</span><span style="color: #666666; font-size: 12px">{{ g.hint }}</span></div>
+                  <sc-if value="{{ g.isChips }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="{{ g.label }}" style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ g.chips }}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 34px; padding: 4px 14px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 13px; cursor: pointer">{{ k.label }}</button></sc-for></div></sc-if><sc-if value="{{ g.isCards }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{ g.label }}" style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px"><sc-for list="{{ g.chips }}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; border: 1px solid {{ k.border }}; border-radius: 10px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; text-align: left; cursor: pointer"><span style="font-size: 14px; font-weight: 600">{{ k.label }}</span><span style="font-size: 12px; line-height: 17px; opacity: 0.8">{{ k.desc }}</span></button></sc-for></div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasAlarm }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #ffd6d8; color: #8f0e13"><span style="flex: 1 1 300px; font-weight: 500">Tell Ved now, before working the numbers. It is also flagged in your note.</span><button type="button" onClick="{{ messageVed }}" style="height: 32px; padding: 0 12px; border: 1px solid #8f0e13; border-radius: 6px; background: #ffffff; color: #8f0e13; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Message Ved</button></div>
+          </sc-if>
+
+          <sc-for list="{{ texts }}" as="x" hint-placeholder-count="1">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-weight: 600">{{ x.label }}</span>
+              <textarea rows="{{ x.rows }}" value="{{ x.value }}" onChange="{{ x.set }}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; line-height: 20px; color: #171717; resize: vertical"></textarea>
+            </label>
+          </sc-for>
+
+          <sc-if value="{{ showOutcome }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="padding: 12px 16px; border-radius: 10px; background: #171717; color: #ffffff; font-size: 16px"><strong style="font-weight: 600">{{ outcome }}</strong></div>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; background: #fafafa; border-top: 1px solid #eaeaea; border-radius: 0 0 12px 12px">
+          <button type="button" class="btn-secondary" onClick="{{ back }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">{{ backLabel }}</button>
+          <span style="flex: 1 1 160px; text-align: right; color: #666666; font-size: 13px">{{ missing }}</span>
+          <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn-primary" disabled="{{ nextDisabled }}" onClick="{{ next }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; opacity: {{ nextOpacity }}; cursor: {{ nextCursor }}">{{ nextLabel }}</button>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+  <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+    <aside aria-label="AI assistant" style="flex: 1 1 0; min-width: 0; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #eaeaea">
+        <div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">AI assistant · {{ taskName }}</span><span style="color: #666666; font-size: 12px">Demo: replies are scripted from this company’s data. Check before you use them.</span></div>
+        <button type="button" class="btn-secondary" onClick="{{ aiClose }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Close</button>
+      </div>
+      <div role="log" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; gap: 12px; padding: 20px">
+        <sc-for list="{{ aiThread }}" as="m" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; align-items: {{ m.align }}; gap: 6px">
+            <span style="max-width: 90%; padding: 10px 14px; border-radius: 12px; background: {{ m.bg }}; color: {{ m.ink }}; white-space: pre-wrap; overflow-wrap: anywhere">{{ m.text }}</span>
+            <sc-if value="{{ m.canApply }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn-secondary" onClick="{{ m.apply }}" style="min-height: 32px; padding: 4px 12px; border: 1px solid #8f8f8f; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">{{ m.applyLabel }}</button></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid #eaeaea">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ aiQuick }}" as="k" hint-placeholder-count="4"><button type="button" class="btn-secondary" onClick="{{ k.ask }}" style="min-height: 30px; padding: 2px 10px; border: 1px solid #c9c9c9; border-radius: 999px; background: #ffffff; color: #171717; font-family: inherit; font-size: 12px; cursor: pointer">{{ k.label }}</button></sc-for></div>
+        <div style="display: flex; gap: 8px">
+          <input type="text" aria-label="Ask the assistant" placeholder="Ask anything about this company or screen" value="{{ aiDraft }}" onChange="{{ aiSetDraft }}" onKeyDown="{{ aiKey }}" style="flex: 1 1 auto; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; color: #171717">
+          <button type="button" onClick="{{ aiSend }}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Send</button>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ ownChat }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 40; background: #fafafa">
+      <dc-import name="Messenger" me="Ram" on-back="{{ closeChat }}" hint-size="100%,900px"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ rejectOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 30; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4)">
+      <section role="dialog" aria-modal="true" aria-label="{{ rejectTitle }}" style="width: 100%; max-width: 460px; max-height: 100%; overflow: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 24px 32px -8px rgba(0,0,0,0.16)">
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <img src="avatars/4c2221962f5bda25c4b3c678b9831c0b.svg" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+            <div style="display: flex; flex-direction: column">
+              <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">{{ rejectTitle }}</h2>
+              <p style="margin: 0; color: #666666">Ved will see your reason.</p>
+            </div>
+          </div>
+          <div role="group" aria-label="Quick reasons" style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ reasonChips }}" as="k" hint-placeholder-count="6"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 36px; padding: 4px 14px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 13px; cursor: pointer">{{ k.label }}</button></sc-for>
+          </div>
+          <sc-if value="{{ hasRejectNote }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 10px 12px; border-radius: 6px; background: #ffdd99; color: #3d2200">{{ rejectNote }}</p>
+          </sc-if>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-weight: 500">{{ textLabel }}</span>
+            <textarea rows="3" value="{{ rejectText }}" onChange="{{ setRejectText }}" placeholder="Type your reason" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; line-height: 20px; color: #171717; resize: vertical"></textarea>
+          </label>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 24px; background: #fafafa; border-top: 1px solid #eaeaea">
+          <button type="button" class="btn-secondary" onClick="{{ cancelReject }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">Cancel</button>
+          <button type="button" disabled="{{ rejectDisabled }}" onClick="{{ sendReject }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #c4161c; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; opacity: {{ rejectOpacity }}; cursor: {{ rejectCursor }}">{{ rejectCta }}</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ scriptOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,0.4)">
+      <section role="dialog" aria-label="Call transcript" style="width: 100%; max-width: 720px; max-height: 80vh; display: flex; flex-direction: column; background: #ffffff; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #eaeaea">
+          <div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{ taskName }}: call transcript</span><span style="color: #8a4b00; font-size: 12px">Made up for this demo. Not what the company or anyone said.</span></div>
+          <button type="button" class="btn-secondary" onClick="{{ closeScript }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Close</button>
+        </div>
+        <div style="overflow-y: auto; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ scriptLines }}" as="l" hint-placeholder-count="8">
+            <div style="display: flex; gap: 12px; padding: 6px 8px; border-radius: 6px; background: {{ l.bg }}"><span style="flex: 0 0 80px; color: #666666; font-size: 12px; font-weight: 600">{{ l.who }}</span><span style="flex: 1 1 auto">{{ l.text }}</span></div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ padButton }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="btn-secondary" aria-label="{{ padLabel }}" aria-expanded="{{ padOpen }}" title="Notepad" onClick="{{ togglePad }}" style="position: fixed; left: 24px; bottom: 24px; z-index: 31; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid #c9c9c9; border-radius: 999px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; box-shadow: 0 8px 16px -8px rgba(0,0,0,0.25); cursor: pointer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"></path></svg>
+      <span>{{ padLabel }}</span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ padOpen }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Notepad for {{ taskName }}" style="position: fixed; left: 24px; bottom: 72px; z-index: 31; width: 216px; box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #fffbe6; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12), 0 16px 24px -8px rgba(0,0,0,0.2)">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 13px">{{ taskName }} notepad</span><button type="button" aria-label="Close notepad" onClick="{{ togglePad }}" style="border: 0; background: transparent; cursor: pointer; font-size: 16px">×</button></div>
+      <textarea rows="6" aria-label="Notes on {{ taskName }}" placeholder="Anything you want to remember" value="{{ pad }}" onChange="{{ setPad }}" style="box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid #e0d49a; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; resize: vertical"></textarea>
+      <span style="color: #6b5d1e; font-size: 11px; line-height: 15px">{{ padStatus }} Goes with the company on handover and shows in its record.</span>
+    </section>
+  </sc-if>
+  <sc-if value="{{ aiButton }}" hint-placeholder-val="{{ false }}">
+    <button type="button" aria-label="Ask AI" onClick="{{ aiShow }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border: 0; border-radius: 999px; background: #171717; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 500; box-shadow: 0 12px 24px -8px rgba(0,0,0,0.35); cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path></svg>
+      <span>Ask AI</span>
+    </button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"assignments":{"editor":null},"work":{"editor":null},"onRespond":{"editor":null},"onWork":{"editor":null},"onHome":{"editor":null},"clockStart":{"editor":null},"unread":{"editor":null},"onMessages":{"editor":null},"onSkip":{"editor":null},"scene":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.started = Date.now();
+    this.state = { answers: {}, edit: null, tab: 'overview', chat: false, openId: null, reject: null, profileOpen: false, assignments: this.sample(), work: {} };
+  }
+
+  componentDidMount() {
+    if (this.props.scene) return;
+    this.timer = setInterval(() => this.forceUpdate(), 1000);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  companies() {
+    return [
+      { id: 'marico', time: '09:30', name: 'Marico', sector: 'Consumer goods' },
+      { id: 'asian', time: '10:30', name: 'Asian Paints', sector: 'Paints' },
+      { id: 'jsw', time: '11:30', name: 'JSW Steel', sector: 'Metals' },
+      { id: 'cipla', time: '12:30', name: 'Cipla', sector: 'Pharma' },
+      { id: 'dixon', time: '14:00', name: 'Dixon Technologies', sector: 'Electronics manufacturing' },
+      { id: 'wipro', time: '15:30', name: 'Wipro', sector: 'IT services' },
+      { id: 'hcl', time: '17:00', name: 'HCLTech', sector: 'IT services' },
+      { id: 'infy', time: '18:00', name: 'Infosys', sector: 'IT services' }
+    ];
+  }
+
+  sample() {
+    const out = { marico: { analyst: 'Ram', status: 'accepted', reason: '' } };
+    ['wipro', 'hcl', 'infy'].forEach((id) => { out[id] = { analyst: 'Ram', status: 'pending', reason: '' }; });
+    return out;
+  }
+
+  links() {
+    const sec = 'https://www.sec.gov/Archives/edgar/data/0001067491/';
+    const wip = 'https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/';
+    return {
+      infyRelease: sec + '000106749126000044/exv99w02.htm',
+      infyFacts: sec + '000106749126000044/exv99w04.htm',
+      infyCall: sec + '000106749126000044/exv99w05.htm',
+      infyLast: sec + '000106749126000038/exv99w02.htm',
+      infyPreview: 'https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/',
+      wiproRelease: wip + 'q2fy27/press-release-q2fy27.pdf',
+      wiproLast: wip + 'q1fy27/press-release-q1fy27.pdf',
+      wiproPreview: 'https://www.kotakneo.com/news/stocks/wipro-q2-fy27-results-preview/',
+      maricoDeck: 'https://marico.com/investorspdf/Earnings%20Presentation%20-%20Q2FY27.pdf',
+      maricoCall: 'https://marico.com/investorspdf/Marico%20Limited%20Q2FY27%20Earnings%20Call%20Transcript.pdf',
+      maricoPreview: 'https://tradebrains.in/indian-markets/itc-vs-marico-q2-expectations-which-fmcg-stock-could-deliver-a-bigger-earnings-surprise-12768669'
+    };
+  }
+
+  // ---------- one structure for every company ----------
+  // Five numbers, two guidance lines and five call topics, always in this order.
+  // A company only fills the slots. Anything missing stays in place as "not loaded".
+  topics() {
+    return ['Result', 'Reason', 'Outlook assumption', 'Demand and pricing', 'Orders or volume'];
+  }
+
+  slots(sector) {
+    const driver = { 'IT services': 'Large deal wins', 'Consumer goods': 'Volume growth', 'Paints': 'Volume growth', 'Metals': 'Sales volume', 'Pharma': 'Key market sales', 'Electronics manufacturing': 'Units shipped' };
+    return [['rev', 'Revenue'], ['op', 'Operating profit'], ['margin', 'Operating margin'], ['np', 'Net profit'], ['driver', driver[sector] || 'Business driver']];
+  }
+
+  // sample schedule: when each release lands and when each call starts
+  resultsAt(id) {
+    return { marico: '08:00', asian: '08:30', wipro: '08:45', jsw: '09:00', infy: '09:15', cipla: '10:15', dixon: '10:30', hcl: '11:00' }[id];
+  }
+
+  filings(id) {
+    const l = this.links();
+    const all = {
+      infy: {
+        view: 'Positive. Large deals turn into growth and the margin holds.',
+        reasons: ['Large deal wins convert into revenue', 'Operating margin stays within 20% to 22%', 'Client spending recovers in the second half'],
+        mind: 'Revenue guidance is cut, or operating margin falls below 20%.',
+        questions: 'How fast do large deals become revenue? Where is pricing heading?',
+        unsaid: 'When will the large deals start adding to revenue?',
+        estimates: { label: 'Upstox preview, 23 October', url: l.infyPreview, quality: 'News, brokers not named', kind: 'One or unnamed' },
+        metrics: {
+          rev: { actual: '₹49,244 cr', expected: '₹48,900 to 49,300 cr', lo: 48900, hi: 49300, last: '₹48,211 cr', year: '₹44,490 cr', source: 'Fact sheet', url: l.infyFacts },
+          op: { actual: '₹10,330 cr', last: '₹10,163 cr', year: '₹9,353 cr', source: 'Fact sheet', url: l.infyFacts },
+          margin: { actual: '21.0%', expected: '20.9% to 21.3%', lo: 20.9, hi: 21.3, tol: 0.25, last: '21.1%', year: '21.0%', source: 'Fact sheet', url: l.infyFacts },
+          np: { actual: '₹7,823 cr', expected: '₹7,950 to 8,070 cr', lo: 7950, hi: 8070, last: '₹7,769 cr', year: '₹7,364 cr', source: 'Fact sheet', url: l.infyFacts, risk: 'Close to the expected range, so it decides beat or miss' },
+          driver: { actual: 'US$5.2 bn', expected: 'US$2.5 to 3 bn', lo: 2.5, hi: 3, last: 'US$3.6 bn', source: 'Results release', url: l.infyRelease }
+        },
+        extras: [
+          { key: 'util', label: 'Utilisation including trainees', actual: '85.4%', source: 'Fact sheet', url: l.infyFacts, altLabel: 'Call transcript', altUrl: l.infyCall, risk: 'AI read this from the call; the two documents disagree', second: 'differs' },
+          { key: 'emp', label: 'Employees', actual: '332,542', source: 'Fact sheet', url: l.infyFacts },
+          { key: 'attr', label: 'Attrition', actual: '12.7%', source: 'Fact sheet', url: l.infyFacts }
+        ],
+        guidance: {
+          growth: { item: 'FY27 revenue growth, constant currency', before: '1.5% to 3.0%', now: '1% to 2%', change: 'Cut', source: 'Results release', url: l.infyRelease, beforeUrl: l.infyLast },
+          margin: { item: 'FY27 operating margin', before: '20% to 22%', now: '20% to 22%', change: 'Held', source: 'Results release', url: l.infyRelease, beforeUrl: l.infyLast }
+        },
+        remarks: {
+          'Result': { text: 'Revenue growth was below our expectations', who: 'CFO' },
+          'Reason': { text: 'volumes were softer and price increases were lower than anticipated amidst high competitive intensity', who: 'CFO' },
+          'Outlook assumption': { text: 'The lower end assumes further deterioration in macro while the upper end assumes improvement.', who: 'CFO' },
+          'Demand and pricing': { text: 'Client spending remains cautious', who: 'CFO' },
+          'Orders or volume': { text: 'Our large deals were another standout at $5.2 bn for the quarter.', who: 'CEO' }
+        },
+        transcriptUrl: l.infyCall
+      },
+      wipro: {
+        view: 'Neutral. Waiting for IT services revenue to grow again.',
+        reasons: ['IT services revenue stops shrinking', 'Operating margin holds'],
+        mind: 'Another quarter of falling guidance, or margin drops sharply.',
+        questions: 'What brings growth back next quarter?',
+        unsaid: 'What would bring growth back next quarter?',
+        estimates: { label: 'Kotak Neo preview, 14 October', url: l.wiproPreview, quality: 'News, number of brokerages not given', kind: 'One or unnamed' },
+        metrics: {
+          rev: { actual: '9.1%', sub: 'Growth on a year ago. Gross revenue ₹247.5 bn', expected: 'Growth of about 9%', lo: 9, hi: 9, tol: 1, source: 'Results release', url: l.wiproRelease },
+          margin: { actual: '16.5%', sub: 'IT services', source: 'Results release', url: l.wiproRelease },
+          np: { actual: '-1.9%', sub: 'Growth on a year ago. Net income ₹32.0 bn', expected: 'Growth of about 2%', lo: 2, hi: 2, tol: 1, source: 'Results release', url: l.wiproRelease, risk: 'Falls where growth was expected' },
+          driver: { label: 'IT services growth', actual: '0.0%', sub: 'On the previous quarter, constant currency', expected: '-1.4% to -0.5%', lo: -1.4, hi: -0.5, tol: 1, source: 'Results release', url: l.wiproRelease }
+        },
+        guidance: {
+          growth: { item: 'Next quarter revenue growth, constant currency', before: '-1.5% to +0.5%', now: '-1.5% to +0.5%', change: 'Held', source: 'Results release', url: l.wiproRelease, beforeUrl: l.wiproLast }
+        }
+      },
+      marico: {
+        view: 'Positive. Volume-led growth with recovering margins.',
+        reasons: ['India volume growth stays high', 'EBITDA growth speeds up'],
+        mind: 'Volume growth slows, or the EBITDA outlook is lowered.',
+        questions: 'Do price increases hold if input costs rise?',
+        unsaid: 'Will price increases hold if input costs rise?',
+        estimates: { label: 'TradeBrains preview, 2 November', url: l.maricoPreview, quality: 'Two brokers, no consensus', kind: 'Named brokers' },
+        metrics: {
+          rev: { actual: '₹3,897 cr', expected: 'PL Capital ₹3,986.9 cr, Motilal Oswal ₹4,073.5 cr', ests: [3986.9, 4073.5], year: '+13%', source: 'Presentation, page 23', url: l.maricoDeck },
+          op: { actual: '₹709 cr', sub: 'EBITDA', expected: 'Motilal Oswal ₹709.1 cr, PL Capital ₹757.5 cr', ests: [709.1, 757.5], year: '+27%', source: 'Presentation, page 23', url: l.maricoDeck },
+          margin: { actual: '18.2%', sub: 'EBITDA margin', source: 'Presentation, page 23', url: l.maricoDeck },
+          np: { actual: '₹550 cr', expected: 'Motilal Oswal ₹535.8 cr, PL Capital ₹588.4 cr', ests: [535.8, 588.4], year: '+31%', source: 'Presentation, page 23', url: l.maricoDeck, risk: 'Estimates are adjusted, the actual is as reported' }
+        },
+        guidance: {
+          growth: { item: 'FY27 EBITDA growth', before: 'About 20%', now: 'Mid-twenties', change: 'Raised', source: 'Presentation, page 14', url: l.maricoDeck, beforeUrl: l.maricoCall }
+        },
+        transcriptUrl: l.maricoCall
+      },
+      hcl: {
+        view: 'Neutral. Watching growth against the full-year outlook.',
+        reasons: ['Revenue growth stays within the outlook', 'EBIT margin holds'],
+        mind: 'The revenue or margin outlook is cut.',
+        lastNote: { growth: 'FY27 revenue growth 2.5% to 4% (from news, unchecked)', margin: 'FY27 EBIT margin 17.5% to 18.5% (from news, unchecked)' }
+      }
+    };
+    return this.complete(id, all[id] || {});
+  }
+
+  // ---------- demo fill ----------
+  // Whatever a company's own documents did not give us is made up here so every
+  // company can be run end to end. Made-up figures carry a * on screen.
+  gaps() {
+    const m = (actual, expected, lo, hi, last, year, extra) => Object.assign({ actual: actual, expected: expected, lo: lo, hi: hi, last: last, year: year }, extra || {});
+    const g = (item, before, now, change) => ({ item: item, before: before, now: now, change: change });
+    return {
+      infy: {
+        metrics: { op: { expected: '₹10,250 to 10,400 cr', lo: 10250, hi: 10400 }, driver: { year: 'US$3.1 bn' } }
+      },
+      wipro: {
+        metrics: {
+          rev: { last: '6.2%', year: '-1.0%' },
+          op: m('₹3,640 cr', '₹3,550 to 3,700 cr', 3550, 3700, '₹3,610 cr', '₹3,510 cr', { sub: 'IT services' }),
+          margin: { expected: '16.2% to 16.8%', lo: 16.2, hi: 16.8, tol: 0.25, last: '16.4%', year: '16.8%' },
+          np: { last: '3.4%', year: '1.2%' },
+          driver: { last: '-1.6%', year: '0.6%' }
+        },
+        guidance: { margin: g('IT services operating margin, next quarter', 'A narrow band around 16.5%', 'A narrow band around 16.5%', 'Held') },
+        quotes: ['IT services revenue was flat in constant currency, inside the range we gave', 'Healthcare and consumer grew while Europe stayed soft', 'The range assumes furloughs are similar to last year', 'Clients are funding cost take-out before new programmes', 'Large deal bookings were US$1.4 bn for the quarter']
+      },
+      marico: {
+        metrics: {
+          rev: { last: '₹3,610 cr' },
+          op: { last: '₹680 cr' },
+          margin: { expected: '17.6% to 18.4%', lo: 17.6, hi: 18.4, tol: 0.25, last: '18.8%', year: '16.2%' },
+          np: { last: '₹525 cr' },
+          driver: m('9%', 'Growth of about 8%', 8, 8, '8%', '7%', { tol: 0.5, sub: 'India volume growth' })
+        },
+        guidance: { margin: g('FY27 EBITDA margin', 'Gradual improvement', 'Gradual improvement', 'Held') },
+        quotes: ['EBITDA grew faster than revenue as input costs eased', 'Copra prices have come off their peak and the benefit is starting to show', 'We now expect EBITDA growth in the mid-twenties for the full year', 'Urban demand is steady and rural is ahead of urban', 'India volume growth was 9% for the quarter']
+      },
+      asian: {
+        view: 'Neutral. Waiting to see margin hold while volumes recover.',
+        reasons: ['Volume growth stays near 8% to 9%', 'EBITDA margin stays within 18% to 20%'],
+        mind: 'Volume growth falls below 6%, or the margin guidance is cut.',
+        questions: 'Is discounting by new competitors easing? Can the margin hold if crude rises?',
+        unsaid: 'How much market share has moved to new entrants?',
+        metrics: {
+          rev: m('₹9,954 cr', '₹9,500 to 9,700 cr', 9500, 9700, '₹9,620 cr*', '₹8,515 cr', { sub: 'Net sales' }),
+          op: m('₹1,553 cr*', '₹1,560 to 1,640 cr', 1560, 1640, '₹1,700 cr*', '₹1,508 cr*', { sub: 'PBDIT' }),
+          margin: m('15.6%', '16.0% to 17.0%', 16, 17, '17.9%*', '17.7%', { tol: 0.25 }),
+          np: m('₹1,068 cr', '₹1,040 to 1,090 cr', 1040, 1090, '₹1,150 cr*', '₹993 cr'),
+          driver: m('11%*', '8% to 9%', 8, 9, '9%*', '4%*', { sub: 'Decorative volume growth' })
+        },
+        guidance: {
+          growth: g('Volume growth outlook', 'About 8% to 10%', 'About 8% to 9%', 'Held'),
+          margin: g('FY27 EBITDA margin', '18% to 20%', '18% to 20%', 'Held')
+        },
+        quotes: ['Volumes grew ahead of value as we passed on little price', 'Competitive intensity and trade spends held the margin back', 'We should be able to maintain an EBITDA margin of 18% to 20%', 'The festive season started well in smaller towns', 'Decorative volume grew 11% for the quarter']
+      },
+      jsw: {
+        view: 'Positive. New capacity lifts volumes and costs stay in check.',
+        reasons: ['Sales volume tracks the full-year target', 'Margin per tonne holds'],
+        mind: 'The volume target is missed, or steel prices fall sharply.',
+        questions: 'Is the full-year volume target still safe? Where are coking coal costs heading?',
+        unsaid: 'How much of the price benefit is already reversing?',
+        metrics: {
+          rev: m('₹54,486 cr', 'Bloomberg ₹52,767.8 cr, Kotak ₹54,888.4 cr', undefined, undefined, '₹52,900 cr*', '₹41,469 cr', { ests: [52767.8, 54888.4] }),
+          op: m('₹9,941 cr', '₹9,300 to 9,800 cr', 9300, 9800, '₹9,100 cr*', '₹7,100 cr*', { sub: 'Adjusted EBITDA' }),
+          margin: m('18.2%*', '17.4% to 18.0%', 17.4, 18, '17.2%*', '17.1%*', { tol: 0.25 }),
+          np: m('₹5,359 cr', '₹3,900 to 4,700 cr', 3900, 4700, '₹4,300 cr*', '₹1,640 cr*'),
+          driver: m('7.46 mt', '7.2 to 7.4 mt', 7.2, 7.4, '6.69 mt*', '6.34 mt*', { sub: 'Sales' })
+        },
+        guidance: {
+          growth: g('FY27 sales volume', '28.6 mt', '28.6 mt', 'Held'),
+          margin: g('FY27 capex', '₹22,000 to 24,000 cr', '₹22,000 to 24,000 cr', 'Held')
+        },
+        quotes: ['Sales were the highest we have had in a second quarter', 'Better realisations more than covered higher coking coal cost', 'We remain on track for 29.75 mt of production this year', 'Domestic demand from infrastructure and autos stayed firm', 'Sales volume was 7.46 mt for the quarter']
+      },
+      cipla: {
+        view: 'Neutral. Watching the US pipeline replace older products.',
+        reasons: ['US launches arrive on time', 'India business grows faster than the market'],
+        mind: 'A key US launch slips, or the margin guidance is cut.',
+        questions: 'Are the US launch dates unchanged? How is the India business growing against the market?',
+        unsaid: 'What is the revenue gap if the next US launch slips a quarter?',
+        metrics: {
+          rev: m('₹7,420 cr*', '₹7,500 to 7,650 cr', 7500, 7650, '₹7,180 cr*', '₹7,590 cr*'),
+          op: m('₹1,410 cr*', '₹1,450 to 1,540 cr', 1450, 1540, '₹1,380 cr*', '₹1,900 cr*', { sub: 'EBITDA' }),
+          margin: m('19.0%*', '19.5% to 20.1%', 19.5, 20.1, '19.2%*', '25.0%*', { tol: 0.25 }),
+          np: m('₹940 cr*', '₹960 to 1,040 cr', 960, 1040, '₹905 cr*', '₹1,350 cr*'),
+          driver: m('US$178 mn*', 'US$185 to 200 mn', 185, 200, 'US$182 mn*', 'US$233 mn*', { sub: 'North America sales' })
+        },
+        guidance: {
+          growth: g('FY27 US launches', 'Four major launches', 'Three major launches', 'Cut'),
+          margin: g('FY27 EBITDA margin', '18.5% to 20%', '18.5% to 20%', 'Held')
+        },
+        quotes: ['US sales were lower as one product faced more competition', 'The India business grew double digits led by chronic therapies', 'We hold the margin range but one US launch moves to next year', 'Respiratory demand in India stayed strong', 'North America sales were US$178 mn']
+      },
+      dixon: {
+        view: 'Positive. Mobile volumes scale up and new component lines add margin.',
+        reasons: ['Mobile volume reaches the full-year outlook', 'Component businesses lift the margin'],
+        mind: 'The volume outlook is cut, or a large customer leaves.',
+        questions: 'What is in the 33 to 34 million unit outlook? When do component margins show up?',
+        unsaid: 'How much of the outlook depends on one customer?',
+        metrics: {
+          rev: m('₹21,806 cr', '₹19,296 cr, average of 13 brokers', 19296, 19296, '₹19,900 cr*', '₹14,855 cr*'),
+          op: m('₹609 cr', '₹569 cr', 569, 569, '₹540 cr*', '₹561 cr*', { sub: 'EBITDA, excluding fair value gain' }),
+          margin: m('2.8%*', '2.8% to 3.1%', 2.8, 3.1, '2.7%*', '3.8%*', { tol: 0.1 }),
+          np: m('₹293 cr', '₹306 cr', 306, 306, '₹270 cr*', '₹750 cr*', { sub: 'Excluding fair value gain. Reported ₹411 cr' }),
+          driver: m('9.4 mn*', '8.5 to 9.0 mn', 8.5, 9, '8.1 mn*', '10.6 mn*', { sub: 'Mobile phones' })
+        },
+        guidance: {
+          growth: g('FY27 mobile volume, excluding Vivo', '32 to 33 mn units', '33 to 34 mn units', 'Raised'),
+          margin: g('FY27 capex', 'About ₹1,200 cr', 'About ₹1,200 cr', 'Held')
+        },
+        quotes: ['Revenue grew strongly on higher mobile volumes', 'Memory prices raised selling prices but not our profit per unit', 'We see mobile volumes of 33 to 34 million units this year', 'Demand from our anchor customers remains healthy', 'We shipped about 9.4 million mobile phones in the quarter']
+      },
+      hcl: {
+        reasons: ['Revenue growth stays within the outlook', 'EBIT margin holds'],
+        questions: 'What is in the upper end of the revenue range? How fast are AI deals converting?',
+        unsaid: 'Is AI work adding revenue or replacing older work?',
+        metrics: {
+          rev: m('₹33,150 cr*', '₹32,700 to 33,000 cr', 32700, 33000, '₹31,900 cr*', '₹31,940 cr*'),
+          op: m('₹5,830 cr*', '₹5,650 to 5,800 cr', 5650, 5800, '₹5,200 cr*', '₹5,550 cr*', { sub: 'EBIT' }),
+          margin: m('17.6%*', '17.2% to 17.6%', 17.2, 17.6, '16.3%*', '17.4%*', { tol: 0.25 }),
+          np: m('₹4,420 cr*', '₹4,250 to 4,380 cr', 4250, 4380, '₹3,840 cr*', '₹4,235 cr*'),
+          driver: m('US$2.6 bn*', 'US$2.0 to 2.4 bn', 2, 2.4, 'US$1.8 bn*', 'US$2.2 bn*', { sub: 'New deal bookings' })
+        },
+        guidance: {
+          growth: g('FY27 revenue growth, constant currency', '2.5% to 4%', '3.5% to 4.5%', 'Raised'),
+          margin: g('FY27 EBIT margin', '17.5% to 18.5%', '17.5% to 18.5%', 'Held')
+        },
+        quotes: ['Growth was broad based across services and software', 'Ramp-up of large deals and a seasonal software quarter drove it', 'The upper end assumes discretionary spend holds where it is', 'Clients are spending on cost and AI programmes', 'New deal bookings were US$2.6 bn']
+      }
+    };
+  }
+
+  complete(id, f) {
+    const x = this.gaps()[id];
+    if (!x) return f;
+    const out = Object.assign({}, f);
+    const star = (v) => (v && v.indexOf('*') === -1 ? v + '*' : v);
+    const real = f.metrics || {};
+    const metrics = {};
+    ['rev', 'op', 'margin', 'np', 'driver'].forEach((k) => {
+      const have = real[k] || {};
+      const add = (x.metrics || {})[k] || {};
+      const merged = Object.assign({}, have);
+      Object.keys(add).forEach((key) => {
+        if (merged[key] !== undefined && merged[key] !== '') return;
+        // anything patched into a company that already had figures is made up
+        merged[key] = f.metrics && ['actual', 'expected', 'last', 'year'].indexOf(key) !== -1 ? star(add[key]) : add[key];
+      });
+      if (!merged.source) merged.source = 'Demo data';
+      metrics[k] = merged;
+    });
+    out.metrics = metrics;
+    const guidance = {};
+    ['growth', 'margin'].forEach((k) => {
+      guidance[k] = (f.guidance || {})[k] || Object.assign({ source: 'Demo data', url: '', beforeUrl: '' }, (x.guidance || {})[k] || {});
+    });
+    out.guidance = guidance;
+    ['view', 'reasons', 'mind', 'questions', 'unsaid'].forEach((k) => { if (!out[k] && x[k]) out[k] = x[k]; });
+    if (!out.estimates) out.estimates = { label: 'Demo estimates', url: '', quality: 'Made up for the demo', kind: 'Demo' };
+    if (!out.remarks) {
+      const speakers = ['CFO', 'CEO', 'CFO', 'CEO', 'CEO'];
+      const remarks = {};
+      this.topics().forEach((topic, i) => { remarks[topic] = { text: x.quotes[i], who: speakers[i] }; });
+      out.remarks = remarks;
+      out.transcriptUrl = '';
+      out.transcript = this.script(out, x.quotes);
+      out.madeUp = true;
+    }
+    return out;
+  }
+
+  // an invented call, built around the five remarks so each one can be traced to a line
+  script(f, q) {
+    const line = (who, text, topic) => ({ who: who, text: text, topic: topic || '' });
+    const asks = String(f.questions || '').split('?').map((v) => v.trim()).filter((v) => v);
+    const out = [
+      line('Operator', 'Welcome to the results call for the quarter ended September. This call is being recorded.'),
+      line('CEO', 'Thank you. I will start with how the quarter went, then our CFO will take you through the numbers.'),
+      line('CFO', q[0] + '.', 'Result'),
+      line('CFO', q[1] + '.', 'Reason'),
+      line('CEO', q[3] + '.', 'Demand and pricing'),
+      line('CEO', q[4] + '.', 'Orders or volume'),
+      line('CFO', q[2] + '.', 'Outlook assumption'),
+      line('Operator', 'We will now take questions.')
+    ];
+    const replies = ['That is the plan today. We will update you if the picture changes.', 'It is too early to put a number on that. We would rather come back next quarter.'];
+    asks.forEach((a, i) => {
+      out.push(line('Analyst ' + (i + 1), a + '?'));
+      out.push(line(i % 2 ? 'CFO' : 'CEO', replies[i % 2]));
+    });
+    out.push(line('Operator', 'That ends the call. Thank you.'));
+    return out;
+  }
+  // scripted stand-in for the assistant: it only reads what is loaded for this company
+  assist(question, c) {
+    const q = question.toLowerCase();
+    const d = c.d;
+    const has = (re) => re.test(q);
+    const numbers = c.rows.map((r) => r.label + ': ' + r.actual + ' against ' + r.expected + ' → ' + r.call + (r.gap ? ' ' + r.gap : '')).join('\n');
+    const guide = d.guidance.map((g) => g.item + ': ' + (g.before || 'nothing earlier') + ' → ' + (g.now || 'not given') + ' (' + g.change + ')').join('\n');
+    const said = d.remarks.filter((r) => r.text).map((r) => r.topic + ' (' + r.who + '): ' + r.text).join('\n');
+    const demo = d.madeUp ? '\n(From a made-up demo transcript.)' : '';
+    const say = (text, fill) => ({ text: text, fill: fill || null, screen: c.key });
+    if (has(/\b(fill|draft|write|suggest|help me)\b/)) return this.fillFor(c);
+    if (has(/left|missing|pending|why can.?t|stuck|next/)) return say(c.blocked || c.missing || 'Nothing is open on ' + c.title + '. You can continue.');
+    if (has(/guidance|outlook|forecast/)) return say(guide);
+    if (has(/call|said|management|ceo|cfo|transcript|quote/)) {
+      if (!c.phase.call) return say('The call has not started. It opens at ' + c.company.time + '.');
+      return say((said || 'Nothing is loaded from the call.') + demo);
+    }
+    if (has(/surprise|biggest|why|reason/)) {
+      const top = c.rows.slice().sort((x, y) => y.size - x.size)[0];
+      const why = d.remarks.filter((r) => r.topic === 'Reason')[0] || {};
+      return say((top && top.size ? 'Largest gap: ' + top.label + ' ' + top.call.toLowerCase() + ' ' + top.gap + '.' : 'No large gap against expectations.') + (c.phase.call && why.text ? '\nManagement’s reason: ' + why.text + demo : '\nManagement’s reason comes with the call.'));
+    }
+    if (has(/number|summar|beat|miss|revenue|profit|margin|ebit|verdict/)) {
+      if (!c.phase.out) return say('Results are not out yet, so there are no actuals to read.');
+      return say(numbers + '\nSuggested verdict: ' + c.suggestion + '.');
+    }
+    if (has(/view|thesis|change my mind|risk|counter|wrong/)) return say('Our view: ' + d.view + '\nReasons: ' + d.reasons.join('; ') + '.\nWould change it: ' + (d.mind || 'not written yet') + '\nBest counter to test: whether this quarter’s result repeats, or came from something one-off.');
+    if (has(/question|ask/)) return say('Worth asking on the call:\n' + (d.questions || 'No questions drafted yet.') + (d.unsaid ? '\n' + d.unsaid : ''));
+    if (has(/ebitda|ebit\b/)) return say('EBIT is profit before interest and tax. EBITDA also adds back depreciation and amortisation, so it is usually higher. Check which one the estimate uses.');
+    if (has(/constant currency/)) return say('Constant currency removes exchange-rate movement, so growth shows the business rather than the currency.');
+    if (has(/basis|like for like/)) return say('Like for like means the actual and the estimate cover the same period, currency, group boundary, and the same reported or adjusted definition.');
+    return say('I can’t answer that in this demo. I can summarise the numbers, guidance, call, our view, or fill the screen you are on.');
+  }
+
+  fillFor(c) {
+    const d = c.d;
+    const say = (text, fill) => ({ text: text, fill: fill || null, screen: c.key });
+    if (c.readOnly) return say('This part is already with Ved, so it is read only.');
+    if (c.blocked) return say(c.blocked);
+    const change = (d.guidance[0] || {}).change;
+    const marks = (prefix) => {
+      const out = {};
+      d.reasons.forEach((r, i) => { out[prefix + i] = i === 0 && change === 'Raised' ? 'Stronger' : i === 0 && change === 'Cut' ? 'Weaker' : 'Unchanged'; });
+      return out;
+    };
+    const listMarks = (m) => d.reasons.map((r, i) => r + ': ' + Object.values(m)[i]).join('\n');
+    const big = c.rows.filter((r) => r.size > 5)[0];
+    const counter = 'This quarter may not repeat: ' + (big ? 'the ' + big.label.toLowerCase() + ' gap could be one-off.' : 'results close to expectations say little about the next two quarters.');
+    switch (c.key) {
+      case 'preview': return say('Draft from our view file:\nWould change my mind: ' + d.mind + '\nQuestions: ' + d.questions, { t: { mind: d.mind, questions: d.questions } });
+      case 'arrived': return say('The demo release is complete and I see no warning signs. Open the document to confirm.', { a: { results: 'Full', alarm: 'None' } });
+      case 'numbers': return say('I won’t tick numbers for you: the point of this screen is that you check each one against its source. Start with the highlighted ones.');
+      case 'basis': return say('Check period, currency and reported against adjusted. Where a card note says the bases differ, choose No. Otherwise:', { a: { basis: 'Yes' } });
+      case 'basisWhy': return say('Reported and adjusted profit are the usual difference here.', { a: { basisWhy: 'One-off item' } });
+      case 'verdict': return say('The numbers point to ' + c.suggestion + '.', { a: { verdict: c.suggestion } });
+      case 'gap': return say('A starting guess only: volume and price. Change it to what you can defend.', { a: { whys: ['Volume or demand', 'Price'] } });
+      case 'guidance': return say('Confirm each line against its source yourself. For the two questions I would start with:', { a: { gcompare: 'Yes', gexpect: 'As expected' } });
+      case 'pillars': { const m = marks('p'); return say('First read, from the guidance change:\n' + listMarks(m), { a: m }); }
+      case 'call': {
+        const notes = d.remarks.filter((r) => r.text).map((r) => r.who + ': ' + r.text).join('\n');
+        return say('Notes drafted from the transcript' + (d.madeUp ? ' (made up for the demo)' : '') + ':\n' + notes + '\nMark each question yourself.', { t: { callNotes: notes } });
+      }
+      case 'remarks': return say('Judge each remark yourself. Use “Show in transcript” to see the line it came from.');
+      case 'belief': return say('If their reason matches the numbers you checked:', { a: { reasonFit: 'Fits the numbers', outlook: 'With doubt' } });
+      case 'view': { const m = marks('f'); return say('Suggested marks:\n' + listMarks(m), { a: Object.assign({ newItem: 'Nothing new' }, m) }); }
+      case 'lasting': return say('One quarter is not enough to call it lasting.', { a: { lasting: 'Temporary', history: 'First time' } });
+      case 'conclusion': return say('Suggested: fairly sure, estimates unchanged.\nBest argument against: ' + counter, { a: { confidence: 'Fairly sure', estimates: 'Unchanged' }, t: { counter: counter } });
+      default: return say('The note is already drafted from your answers. Read it and edit anything you would not put your name to.');
+    }
+  }
+
+  dossier(c) {
+    const f = this.filings(c.id);
+    const metrics = this.slots(c.sector).map((slot) => Object.assign({ key: slot[0], label: slot[1], actual: '', sub: '', expected: '', last: '', year: '', source: '', url: '', risk: '' }, (f.metrics || {})[slot[0]] || {}));
+    const guidance = [['growth', 'Growth outlook'], ['margin', 'Margin outlook']].map((slot) => {
+      const g = (f.guidance || {})[slot[0]];
+      const earlier = (f.lastNote || {})[slot[0]] || '';
+      return Object.assign({ key: slot[0], item: slot[1], before: earlier, now: '', change: 'Not given', source: '', url: '', beforeUrl: '' }, g || {});
+    });
+    const remarks = this.topics().map((topic) => Object.assign({ topic: topic, text: '', who: '' }, (f.remarks || {})[topic] || {}));
+    return {
+      view: f.view || 'No view recorded yet.',
+      reasons: f.reasons || ['The business earns money the way we think', 'The last four quarters show a steady trend'],
+      mind: f.mind || '',
+      questions: f.questions || '',
+      unsaid: f.unsaid || '',
+      estimates: f.estimates || { label: '', url: '', quality: 'No estimate collected', kind: 'Nothing' },
+      metrics: metrics,
+      extras: f.extras || [],
+      guidance: guidance,
+      remarks: remarks,
+      transcriptUrl: f.transcriptUrl || '',
+      transcript: f.transcript || [],
+      madeUp: !!f.madeUp,
+      loaded: !!f.metrics
+    };
+  }
+
+  highlight(text, color) {
+    const num = '(?:US\\$|₹|\\$)?[+-]?\\d+(?:,\\d+)*(?:\\.\\d+)?(?:%| cr\\b| bn\\b| mn\\b)?';
+    const re = new RegExp(num + '(?: (?:to|/) ' + num + ')?', 'g');
+    const str = String(text || '');
+    const out = [];
+    const push = (t, on) => {
+      if (t) out.push({ t: t, bg: on ? color || '#fef08a' : 'transparent', pad: on ? '1px 4px' : '0', weight: on ? '600' : 'inherit' });
+    };
+    let last = 0;
+    let m = re.exec(str);
+    while (m) {
+      if (/[₹$%]|\b(cr|bn|mn)\b|\d,\d{3}/.test(m[0])) {
+        push(str.slice(last, m.index), false);
+        push(m[0], true);
+        last = m.index + m[0].length;
+      }
+      m = re.exec(str);
+    }
+    push(str.slice(last), false);
+    return out;
+  }
+
+  minutes(time) {
+    const parts = time.split(':');
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+
+  nowSeconds() {
+    const base = (this.props.scene ? 9 * 60 + 45 : 8 * 60) * 60;
+    if (this.props.scene) return this.props.scene === 'view' || this.props.scene === 'share' ? (18 * 60 + 10) * 60 : base;
+    return base + Math.floor((Date.now() - (this.props.clockStart || this.started)) / 1000);
+  }
+
+  pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  hhmm(seconds) {
+    return this.pad(Math.floor(seconds / 3600) % 24) + ':' + this.pad(Math.floor(seconds % 3600 / 60));
+  }
+
+  // what can be done on a company right now
+  phase(c) {
+    const now = this.nowSeconds();
+    const out = now >= this.minutes(this.resultsAt(c.id)) * 60;
+    const call = now >= this.minutes(c.time) * 60;
+    let text = 'Results due ' + this.resultsAt(c.id) + '. Only preparation is possible';
+    if (out) text = 'Results out ' + this.resultsAt(c.id) + '. Check numbers now, call part opens ' + c.time;
+    if (call) text = 'Results out and call started. Everything is open';
+    return { out: out, call: call, text: text };
+  }
+
+  timing(c) {
+    const now = this.nowSeconds();
+    const start = this.minutes(c.time) * 60;
+    const end = start + 3600;
+    if (now >= end) return { rank: 2, live: false, count: c.time, countLabel: 'Call has ended', plain: 'Call ended' };
+    if (now >= start) {
+      const left = Math.ceil((end - now) / 60);
+      const into = Math.floor((now - start) / 60);
+      const secs = end - now;
+      return { rank: 0, live: true, count: 'Live now', countLabel: into + ' min in, ' + left + ' min left', plain: 'Call live, ends in ' + this.pad(Math.floor(secs / 60)) + ':' + this.pad(secs % 60) };
+    }
+    const wait = start - now;
+    const count = Math.floor(wait / 3600) + 'h ' + this.pad(Math.floor(wait % 3600 / 60)) + 'm ' + this.pad(wait % 60) + 's';
+    return { rank: 1, live: false, count: count, countLabel: 'until the ' + c.time + ' call', plain: 'Call in ' + count };
+  }
+
+  number(text) {
+    const m = String(text).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+
+  sceneData(scene) {
+    const assignments = this.sample();
+    const rowsAll = () => {
+      const o = {};
+      ['rev', 'op', 'margin', 'np', 'driver', 'emp', 'attr', 'g:growth', 'g:margin'].forEach((k) => { o[k] = { s: 'match' }; });
+      o.util = { s: 'fixed', value: '81.9%', why: 'Sources disagree' };
+      return o;
+    };
+    const answers = { results: 'Full', alarm: 'None', basis: 'Yes', verdict: 'Mixed', whys: ['Price', 'Volume or demand'], gcompare: 'Yes', gexpect: 'As expected', p0: 'Stronger', p1: 'Unchanged', p2: 'Too early' };
+    const out = { assignments: assignments, work: {}, openId: null, reject: null, tab: scene === 'tasks' ? 'tasks' : 'overview' };
+    if (scene === 'reject') out.reject = { id: 'hcl', chip: 'Time clash', text: '' };
+    if (scene === 'answered') {
+      ['wipro', 'infy'].forEach((id) => { assignments[id] = { analyst: 'Ram', status: 'accepted', reason: '' }; });
+      assignments.hcl = { analyst: 'Ram', status: 'rejected', reason: 'Time clash with Infosys at 18:00' };
+    }
+    if (scene !== 'overview' && scene !== 'reject' && scene !== 'answered') {
+      assignments.infy = { analyst: 'Ram', status: 'accepted', reason: '' };
+      assignments.wipro = { analyst: 'Ram', status: 'accepted', reason: '' };
+      assignments.hcl = { analyst: 'Ram', status: 'rejected', reason: 'Time clash with Infosys at 18:00' };
+    }
+    if (scene === 'tasks') out.work = { infy: { pos: { first: 'verdict' } }, wipro: { done1: true }, marico: { done1: true, done2: true, final: { status: 'submitted', round: 1 } } };
+    if (scene === 'fromved') out.work = {
+      infy: { done1: true, done2: true, final: { status: 'question', round: 1, question: 'How much of the deal wins is renewal and how much is new business?' } },
+      wipro: { done2: true, final: { status: 'sentback', round: 1, sendback: { label: 'Beat or miss', screen: 'basis', reason: 'Check that the estimate and the actual use the same basis.' } } }
+    };
+    const map = { prepare: ['first', 'preview'], verify: ['first', 'numbers'], verdict: ['first', 'verdict'], guidance: ['first', 'send1'], view: ['final', 'call'], share: ['final', 'conclusion'] };
+    if (map[scene]) {
+      const part = map[scene][0];
+      const w = { a: Object.assign({}, answers), rows: rowsAll(), t: {}, part: part, pos: { [part]: map[scene][1] } };
+      if (scene === 'verify') w.rows = { rev: { s: 'match' }, util: { s: 'fixed', value: '81.9%', why: 'Sources disagree' } };
+      if (part === 'final') {
+        w.done1 = true;
+        Object.assign(w.a, { q0: 'Answered', q1: 'Side-stepped', reasonFit: 'Fits the numbers', outlook: 'With doubt', newItem: 'Nothing new', confidence: 'Fairly sure', estimates: 'Unchanged' });
+        w.t = { callNotes: 'CEO: deal pipeline strong. CFO: pricing pressure across industries; second-half margin hit from wage hikes.', counter: 'Record deal wins could lift growth sooner than we expect.' };
+      }
+      out.work = { infy: w };
+      out.openId = 'infy';
+    }
+    return out;
+  }
+
+  // the same five rows for every company, with a call wherever one can be made
+  compareFor(d, states) {
+    return d.metrics.map((m) => {
+      const state = states[m.key] || {};
+      const gone = state.s === 'nodisclose' || state.s === 'stopped';
+      const shown = state.s === 'fixed' || state.s === 'added' ? state.value : gone ? '' : m.actual;
+      const n = this.number(shown);
+      const base = { key: m.key, label: m.label, actual: shown || '—', expected: m.expected || 'No estimate', last: m.last || '—', year: m.year || '—', gap: '', size: 0 };
+      const done = (call, gap, size) => Object.assign(base, { call: call, gap: gap || '', size: size || 0 });
+      if (gone) return done(state.s === 'stopped' ? 'Stopped' : 'Not disclosed');
+      if (!shown) return done('Not loaded');
+      if (state.s === 'unverified') return done('Not verified');
+      if (m.lo === undefined && !m.ests) return done('No estimate');
+      const one = (low, high) => {
+        const tol = low === high ? (m.tol ? m.tol : Math.abs(low) * 0.01) : 0;
+        if (n > high + tol) return { call: 'Beat', bound: high };
+        if (n < low - tol) return { call: 'Miss', bound: low };
+        return { call: 'In line', bound: n };
+      };
+      let r;
+      if (m.ests) {
+        const each = m.ests.map((e) => one(e, e));
+        r = each[0].call === each[1].call ? each[0] : { call: 'Split', bound: n };
+      } else {
+        r = one(m.lo, m.hi);
+      }
+      if (r.call === 'Split') return done('Split', 'Brokers differ');
+      if (r.call === 'In line') return done('In line');
+      const diff = n - r.bound;
+      if (m.tol) return done(r.call, (diff > 0 ? '+' : '') + diff.toFixed(1) + ' points');
+      // percentages mislead near zero or when the sign flips
+      if (r.bound === 0 || (n < 0) !== (r.bound < 0)) return done(r.call, n < 0 ? 'Swung to a loss' : 'Swung to a profit');
+      const size = Math.abs(diff / r.bound * 100);
+      return done(r.call, (diff > 0 ? '+' : '-') + size.toFixed(1) + '%', size);
+    });
+  }
+
+  suggested(rows) {
+    const called = rows.filter((r) => ['Beat', 'Miss', 'In line', 'Split'].indexOf(r.call) !== -1);
+    if (!called.length) return 'No verdict';
+    const first = called[0].call;
+    return called.every((r) => r.call === first) ? first : 'Mixed';
+  }
+
+  chips(list, isOn, pick, suggestion) {
+    return list.map((item) => {
+      const value = Array.isArray(item) ? item[0] : item;
+      const label = Array.isArray(item) ? item[1] : item;
+      const on = isOn(value);
+      return { label: suggestion === value ? label + ' (suggested)' : label, on: on, border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => pick(value) };
+    });
+  }
+
+  tone(kind) {
+    const tones = {
+      flag: { fill: '#ffdd99', ink: '#3d2200', hl: '#ffffff' },
+      plain: { fill: '#ffffff', ink: '#171717', hl: '#fef08a' },
+      ok: { fill: '#cdeed5', ink: '#0b3d1a', hl: '#ffffff' },
+      fixed: { fill: '#cfe1ff', ink: '#0a2f6b', hl: '#ffffff' },
+      off: { fill: '#f2f2f2', ink: '#4d4d4d', hl: '#ffffff' }
+    };
+    return tones[kind];
+  }
+
+  renderVals() {
+    const scene = this.props.scene;
+    const linked = !!this.props.onRespond;
+    const sd = scene ? this.sceneData(scene) : null;
+    const assignments = sd ? sd.assignments : linked ? this.props.assignments : this.state.assignments;
+    const work = sd ? sd.work : linked ? this.props.work : this.state.work;
+    const openId = sd ? sd.openId : this.state.openId;
+    const reject = sd ? sd.reject : this.state.reject;
+    const companies = this.companies();
+    const desk = (!sd && this.props.desk) || { absent: false, priority: {}, board: [] };
+    const priority = desk.priority || {};
+    // a live call comes first, then Ved's priority, then the soonest
+    const bySoonest = (a, b) => this.timing(a).rank - this.timing(b).rank || (priority[a.id] || 99) - (priority[b.id] || 99) || this.minutes(a.time) - this.minutes(b.time);
+    const context = (c) => {
+      const a = assignments[c.id] || {};
+      return [priority[c.id] ? 'Priority ' + priority[c.id] : '', a.from ? 'Handed over from ' + a.from + ', with their progress and notes' : '', a.backup ? 'Covering colleague: ' + a.backup : ''].filter((x) => x).join(' · ');
+    };
+    const mine = companies.filter((c) => assignments[c.id] && assignments[c.id].analyst === 'Ram').sort(bySoonest);
+    const pending = mine.filter((c) => assignments[c.id].status === 'pending');
+    const accepted = mine.filter((c) => assignments[c.id].status === 'accepted');
+    const declined = mine.filter((c) => assignments[c.id].status === 'rejected');
+    const names = ['Prepare', 'Verify', 'Beat or miss', 'Guidance and call', 'Our view', 'Send'];
+    const covered = { marico: 0, infy: 6, wipro: 4, hcl: 3 };
+    const now = this.nowSeconds();
+
+    const respond = (id, ok, reason) => {
+      if (linked) {
+        this.props.onRespond(id, ok, reason);
+      } else {
+        const next = Object.assign({}, this.state.assignments);
+        next[id] = { analyst: 'Ram', status: ok ? 'accepted' : 'rejected', reason: reason };
+        this.setState({ assignments: next });
+      }
+    };
+    const save = (id, patch) => {
+      if (linked) {
+        this.props.onWork(id, patch);
+      } else {
+        const next = Object.assign({}, this.state.work);
+        next[id] = Object.assign({}, next[id] || {}, patch);
+        this.setState({ work: next });
+      }
+    };
+    const clashesFor = (c) => mine.filter((o) => o.id !== c.id && assignments[o.id].status !== 'rejected' && Math.abs(this.minutes(o.time) - this.minutes(c.time)) < 120);
+    const clashLabel = (list) => list.map((o) => o.name + ' at ' + o.time).join(' and ');
+
+    const requests = pending.map((c) => {
+      const clash = clashesFor(c);
+      const t = this.timing(c);
+      return {
+        name: c.name,
+        count: t.count,
+        countLabel: t.countLabel,
+        phase: this.phase(c).text,
+        why: (c.sector === 'IT services' ? c.sector + ' · you have covered ' + c.name + ' for ' + (covered[c.id] || 0) + ' quarters' : c.sector + ' · outside your usual sector') + (context(c) ? ' · ' + context(c) : ''),
+        hasClash: clash.length > 0,
+        clash: 'Time clash with ' + clashLabel(clash),
+        accept: () => respond(c.id, true, ''),
+        reject: () => this.setState({ reject: { id: c.id, chip: clash.length ? 'Time clash' : '', text: '' } })
+      };
+    });
+
+    // one submission per company (kept under 'final'); part 1 and part 2 are only progress marks
+    const stepNames = { preview: 'starting point', arrived: 'what arrived', numbers: 'key numbers', basis: 'beat or miss', basisWhy: 'beat or miss', verdict: 'verdict', gap: 'why the gap', guidance: 'guidance', pillars: 'first read', send1: 'wrap up' };
+    const partStatus = { submitted: 'with Ved', question: 'Ved asked a question', sentback: 'sent back to you', approved: 'approved' };
+    const partOf = (c, k) => (work[c.id] || {})[k] || {};
+    const isDone = (c) => !!partOf(c, 'final').status;
+    const done = accepted.filter(isDone);
+    const active = accepted.filter((c) => !isDone(c));
+    const back = [];
+    accepted.forEach((c) => {
+      const w = work[c.id] || {};
+      ['first', 'final'].forEach((k) => {
+        const x = w[k] || {};
+        if (x.status === 'question' || x.status === 'sentback') back.push({ c: c, part: k, kind: x.status });
+      });
+      if (w.done1 && !partOf(c, 'final').status && !(w.pos && w.pos.final) && (this.phase(c).call || (w.a || {}).noCall)) back.push({ c: c, part: 'final', kind: 'call' });
+    });
+
+    const tasks = active.map((c) => {
+      const w = work[c.id] || {};
+      const ph = this.phase(c);
+      const open2 = ph.call || !!(w.a || {}).noCall;
+      let stage = 'Not started';
+      let width = '0%';
+      let cta = 'Start';
+      if (w.done1) {
+        const sent1 = { submitted: 'First take with Ved', question: 'Ved asked about your first take', sentback: 'First take sent back', approved: 'First take approved' }[(w.first || {}).status] || 'First take done';
+        stage = w.done2 ? 'Both done · final view not submitted' : sent1 + ' · ' + (w.pos && w.pos.final ? 'final view in progress' : open2 ? 'final view open' : 'final view opens at ' + c.time);
+        width = w.done2 ? '90%' : w.pos && w.pos.final ? '75%' : '50%';
+        cta = open2 ? 'Final view' : 'Open';
+      } else if (w.pos && w.pos.first) {
+        stage = 'First take: ' + stepNames[w.pos.first];
+        width = '25%';
+        cta = 'Continue';
+      }
+      const t = this.timing(c);
+      return {
+        name: c.name,
+        sector: c.sector + (context(c) ? ' · ' + context(c) : ''),
+        stage: stage,
+        width: width,
+        cta: cta,
+        phase: ph.out ? 'Results out' : 'Results due ' + this.resultsAt(c.id),
+        live: t.live,
+        notLive: !t.live,
+        count: t.count,
+        countLabel: t.countLabel,
+        fill: t.live ? '#b3141a' : '#ffffff',
+        ink: t.live ? '#ffffff' : '#171717',
+        sub: t.live ? '#ffe1e2' : '#666666',
+        track: t.live ? 'rgba(255,255,255,0.35)' : '#ebebeb',
+        bar: t.live ? '#ffffff' : '#297a3a',
+        btnBg: t.live ? '#ffffff' : '#171717',
+        btnInk: t.live ? '#b3141a' : '#ffffff',
+        open: () => {
+          this.setState({ openId: c.id, edit: null });
+          const pos = Object.assign({}, w.pos || {});
+          const second = !!w.done1 && open2;
+          if (!pos.first) pos.first = 'preview';
+          if (second && !pos.final) pos.final = 'call';
+          save(c.id, { part: second ? 'final' : 'first', pos: pos });
+        }
+      };
+    });
+
+    const company = openId ? companies.filter((c) => c.id === openId)[0] : null;
+    const isTask = !!company && !!assignments[openId] && assignments[openId].analyst === 'Ram' && assignments[openId].status === 'accepted';
+
+    const tab = sd ? sd.tab : this.state.tab;
+    const showTab = (name) => () => this.setState({ tab: name, openId: null, edit: null, profileOpen: false });
+    const unread = linked ? this.props.unread || 0 : 2;
+
+    let headline = 'Ved has not sent you any calls yet.';
+    let subline = 'They will appear here as soon as Ved assigns them.';
+    if (mine.length) {
+      headline = 'Ved assigned you ' + mine.length + (mine.length === 1 ? ' call' : ' calls') + ' today.';
+      const parts = [];
+      const live = active.concat(pending).filter((c) => this.timing(c).live)[0];
+      const next = active.concat(pending).filter((c) => this.timing(c).rank === 1).sort(bySoonest)[0];
+      if (back.length) parts.push(back.length + (back.length === 1 ? ' note needs' : ' notes need') + ' you now.');
+      if (live) parts.push(live.name + ' is live right now.');
+      if (next) parts.push('Next up is ' + next.name + ' at ' + next.time + '.');
+      parts.push(pending.length ? 'Ved is waiting on ' + pending.length + (pending.length === 1 ? ' answer' : ' answers') + ' from you.' : 'You have answered everything.');
+      subline = parts.join(' ');
+    }
+
+    // next results release or call start among Ram's calls, for the demo control
+    const events = [];
+    mine.filter((c) => assignments[c.id].status !== 'rejected').forEach((c) => {
+      [this.minutes(this.resultsAt(c.id)) * 60, this.minutes(c.time) * 60].forEach((at) => { if (at > now) events.push(at); });
+    });
+    const nextEvent = events.length ? Math.min.apply(null, events) : null;
+
+    const vals = {
+      clock: this.pad(Math.floor(now / 3600) % 24) + ':' + this.pad(Math.floor(now % 3600 / 60)),
+      profileOpen: this.state.profileOpen,
+      toggleProfile: () => this.setState({ profileOpen: !this.state.profileOpen }),
+      goHome: () => {
+        this.setState({ profileOpen: false, openId: null, reject: null });
+        if (this.props.onHome) this.props.onHome();
+      },
+      closeTask: () => this.setState({ openId: null, edit: null }),
+      aiOpen: false,
+      aiButton: false,
+      rootHeight: 'auto',
+      scriptOpen: false,
+      canSkip: !scene && nextEvent !== null,
+      skipLabel: nextEvent === null ? '' : 'Demo: skip to ' + this.hhmm(nextEvent),
+      skip: () => {
+        const delta = nextEvent - this.nowSeconds() + 5;
+        if (linked && this.props.onSkip) this.props.onSkip(delta);
+        else { this.started -= delta * 1000; this.forceUpdate(); }
+      },
+      backTitle: tab === 'tasks' ? 'Back to My tasks' : 'Back to Overview',
+      isHome: !isTask && tab === 'overview',
+      isTasks: !isTask && tab === 'tasks',
+      isTask: isTask,
+      showOverview: showTab('overview'),
+      showTasks: showTab('tasks'),
+      showFinal: showTab('final'),
+      showData: showTab('data'),
+      isData: !isTask && tab === 'data',
+      dataCurrent: !isTask && tab === 'data' ? 'page' : 'false',
+      dataLine: !isTask && tab === 'data' ? '#171717' : 'transparent',
+      dataInk: !isTask && tab === 'data' ? '#171717' : '#666666',
+      showBoard: showTab('board'),
+      isBoard: !isTask && tab === 'board',
+      boardCurrent: !isTask && tab === 'board' ? 'page' : 'false',
+      boardLine: !isTask && tab === 'board' ? '#171717' : 'transparent',
+      boardInk: !isTask && tab === 'board' ? '#171717' : '#666666',
+      boardRows: (desk.board || []).map((r) => Object.assign({}, r, { hasPriority: r.priority > 0, coverText: r.cover ? 'Cover: ' + r.cover : '' })),
+      priorityMap: priority,
+      isAbsent: !!desk.absent,
+      hasCoverDuty: (desk.board || []).some((r) => r.cover === 'Ram'),
+      coverDuty: 'You are the covering colleague for ' + (desk.board || []).filter((r) => r.cover === 'Ram').map((r) => r.name + ' (' + r.analyst + ')').join(', ') + '.',
+      padButton: false,
+      padOpen: false,
+      workMap: work,
+      isFinal: !isTask && tab === 'final',
+      finalCurrent: !isTask && tab === 'final' ? 'page' : 'false',
+      finalLine: !isTask && tab === 'final' ? '#171717' : 'transparent',
+      finalInk: !isTask && tab === 'final' ? '#171717' : '#666666',
+      overviewCurrent: !isTask && tab === 'overview' ? 'page' : 'false',
+      overviewLine: !isTask && tab === 'overview' ? '#171717' : 'transparent',
+      overviewInk: !isTask && tab === 'overview' ? '#171717' : '#666666',
+      tasksCurrent: !isTask && tab === 'tasks' ? 'page' : 'false',
+      tasksLine: !isTask && tab === 'tasks' ? '#171717' : 'transparent',
+      tasksInk: !isTask && tab === 'tasks' ? '#171717' : '#666666',
+      taskCount: tasks.length,
+      hasActive: tasks.length > 0,
+      chatUnread: unread,
+      hasChatUnread: unread > 0,
+      chatLabel: unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages',
+      openChat: () => {
+        this.setState({ profileOpen: false, chat: !this.props.onMessages });
+        if (this.props.onMessages) this.props.onMessages();
+      },
+      closeChat: () => this.setState({ chat: false }),
+      ownChat: !!this.state.chat,
+      requestStats: [
+        { label: 'Requested today', value: mine.length, bg: '#ffffff', ink: '#171717' },
+        { label: 'Waiting for you', value: pending.length, bg: pending.length ? '#ffdd99' : '#ffffff', ink: pending.length ? '#3d2200' : '#171717' },
+        { label: 'Accepted', value: accepted.length, bg: '#ffffff', ink: '#171717' },
+        { label: 'Rejected', value: declined.length, bg: '#ffffff', ink: '#171717' }
+      ],
+      noRequests: pending.length === 0,
+      emptyRequests: !mine.length ? 'New requests from Ved appear here.' : mine.length === 1 ? 'You have answered the 1 request from Ved.' : 'You have answered all ' + mine.length + ' requests from Ved.',
+      headline: headline,
+      subline: subline,
+      requests: requests,
+      tasks: tasks,
+      noTasks: tasks.length === 0,
+      hasDone: done.length > 0,
+      completed: done.map((c) => {
+        const w = work[c.id];
+        const g = w.final;
+        const ap = g.approval || {};
+        const status = { submitted: 'With Ved for review', question: 'Ved asked a question', sentback: 'Sent back to you', approved: ap.openItem ? 'Approved with an open item' : 'Approved by Ved' }[g.status];
+        const ok = g.status === 'approved';
+        const extra = [];
+        if (ap.openItem) extra.push('Open item for ' + (ap.owner === 'Ram' ? 'you' : ap.owner) + ', ' + ap.due.toLowerCase() + ': ' + ap.openItem);
+        if (ap.differs) extra.push('Ved recorded a different view: ' + ap.differs);
+        return { name: c.name, time: c.time, status: status, extra: extra.join(' · '), fill: ok ? '#cdeed5' : '#ffdd99', ink: ok ? '#0b3d1a' : '#3d2200', open: () => { this.setState({ openId: c.id, edit: null }); save(c.id, { part: 'final' }); } };
+      }),
+      hasFromVed: back.length > 0,
+      fromCount: back.length,
+      fromVed: back.map((n) => {
+        const c = n.c;
+        const w = work[c.id] || {};
+        const x = w[n.part] || {};
+        const asked = n.kind === 'question';
+        const redo = n.kind === 'sentback';
+        const partName = n.part === 'first' ? 'first take' : 'final view';
+        const answerKey = c.id + ':' + n.part;
+        const value = this.state.answers[answerKey] || '';
+        const ready = !!value.trim();
+        return {
+          name: c.name,
+          kind: asked ? 'Question on your ' + partName : redo ? 'Redo ' + x.sendback.label.toLowerCase() : 'Call has started',
+          text: asked ? x.question : redo ? x.sendback.reason : 'The call has started. Take notes, then submit the final view.',
+          isQuestion: asked,
+          value: value,
+          set: (e) => this.setState({ answers: Object.assign({}, this.state.answers, { [answerKey]: e.target.value }) }),
+          sendDisabled: !ready,
+          sendOpacity: ready ? '1' : '0.4',
+          send: () => {
+            const text = (this.state.answers[answerKey] || '').trim();
+            if (!text) return;
+            save(c.id, { [n.part]: Object.assign({}, x, { status: 'submitted' }), event: { kind: 'answer', part: n.part, text: text } });
+            this.setState({ answers: Object.assign({}, this.state.answers, { [answerKey]: '' }) });
+          },
+          openLabel: asked ? 'Open my note' : redo ? 'Redo now' : 'Start final view',
+          open: () => {
+            this.setState({ openId: c.id, edit: null });
+            const pos = Object.assign({}, w.pos || {});
+            let target = n.part;
+            if (redo) {
+              target = ['call', 'remarks', 'belief', 'view', 'lasting', 'conclusion'].indexOf(x.sendback.screen) !== -1 ? 'final' : 'first';
+              pos[target] = x.sendback.screen;
+            }
+            if (n.kind === 'call') pos.final = 'call';
+            save(c.id, { part: target, pos: pos });
+          }
+        };
+      }),
+      hasDeclined: declined.length > 0,
+      declinedList: declined.map((c) => ({ text: c.name + ' (' + c.time + '): ' + assignments[c.id].reason })),
+      rejectOpen: false
+    };
+
+    if (reject) {
+      const c = companies.filter((x) => x.id === reject.id)[0];
+      const returning = !!assignments[reject.id] && assignments[reject.id].status === 'accepted';
+      const clash = clashesFor(c);
+      const text = reject.text.trim();
+      const needsText = !reject.chip || reject.chip === 'Other';
+      const valid = needsText ? !!text : true;
+      const setReject = (patch) => this.setState({ reject: Object.assign({}, this.state.reject, patch) });
+      let note = '';
+      if (reject.chip === 'Conflict of interest') note = 'Also tell compliance. Do not work on this company.';
+      if (reject.chip === 'Time clash' && clash.length) note = 'Will be added: clashes with ' + clashLabel(clash) + '.';
+      Object.assign(vals, {
+        rejectOpen: true,
+        rejectTitle: (returning ? 'Return ' : 'Reject ') + c.name + '?',
+        reasonChips: this.chips(['Time clash', 'Outside my sector', 'Too many calls today', 'Cannot prepare in time', 'Do not know this business well', 'Conflict of interest', 'Other'], (v) => reject.chip === v, (v) => setReject({ chip: reject.chip === v ? '' : v })),
+        hasRejectNote: !!note,
+        rejectNote: note,
+        textLabel: needsText ? 'Your reason' : 'Add detail (optional)',
+        rejectText: reject.text,
+        setRejectText: (e) => setReject({ text: e.target.value }),
+        rejectDisabled: !valid,
+        rejectOpacity: valid ? '1' : '0.4',
+        rejectCursor: valid ? 'pointer' : 'default',
+        rejectCta: returning ? 'Return to Ved' : 'Reject call',
+        cancelReject: () => this.setState({ reject: null }),
+        sendReject: () => {
+          let reason = text;
+          if (!needsText) {
+            reason = reject.chip;
+            if (reject.chip === 'Time clash' && clash.length) reason += ' with ' + clashLabel(clash);
+            if (text) reason += '. ' + text;
+          }
+          if (returning) reason = 'Returned after accepting. ' + reason;
+          respond(c.id, false, reason);
+          this.setState({ reject: null, openId: null });
+        }
+      });
+    }
+
+    if (!isTask) return vals;
+
+    // ---------- one company, two parts, one submission ----------
+    // Part 1 uses the release and can be finished before the call.
+    // Part 2 needs the call. Each screen holds questions that do not
+    // depend on each other; a follow-up question gets its own screen.
+    const d = this.dossier(company);
+    const w = work[openId] || {};
+    const a = w.a || {};
+    const t = w.t || {};
+    const st = w.rows || {};
+    const rem = w.remarks || {};
+    const phase = this.phase(company);
+    const noCall = !!a.noCall;
+    const parts = { first: w.first || {}, final: w.final || {} };
+    const part = w.part === 'final' ? 'final' : 'first';
+    const p = parts[part];
+    const isFirst = part === 'first';
+    const lockedOf = (x) => ['submitted', 'question', 'approved'].indexOf(x.status) !== -1;
+    const readOnly = lockedOf(p);
+    const noteKey = isFirst ? 'note1' : 'note2';
+    // changing an answer takes back that part's "done" mark and rebuilds the final note
+    const set = (patch) => {
+      if (readOnly && !patch.pos && !patch.part) return;
+      const next = Object.assign({}, patch);
+      if (next.a || next.rows || next.t || next.remarks) {
+        next[isFirst ? 'done1' : 'done2'] = false;
+        next.note2 = null;
+      }
+      save(openId, next);
+    };
+    const answer = (key, value) => set({ a: Object.assign({}, a, { [key]: value }), [noteKey]: null });
+    const textOf = (key, fallback) => (t[key] !== undefined ? t[key] : fallback || '');
+    const textBox = (key, label, fallback, rows) => ({ label: label, rows: rows || 2, value: textOf(key, fallback), set: (e) => set({ t: Object.assign({}, t, { [key]: e.target.value }), [noteKey]: null }) });
+    const one = (key, label, options, hint) => ({
+      key: key,
+      label: label,
+      hint: hint || '',
+      done: !!a[key],
+      chips: this.chips(options, (v) => a[key] === v, (v) => answer(key, v))
+    });
+    const many = (key, label, options) => {
+      const picked = a[key] || [];
+      return {
+        key: key,
+        label: label,
+        hint: 'Pick all that apply',
+        done: picked.length > 0,
+        chips: this.chips(options, (v) => picked.indexOf(v) !== -1, (v) => answer(key, picked.indexOf(v) === -1 ? picked.concat([v]) : picked.filter((x) => x !== v)))
+      };
+    };
+    const say = (v) => (Array.isArray(v) ? v.join(', ') : v) || '—';
+
+    // ----- numbers -----
+    const edit = this.state.edit && this.state.edit.id === openId ? this.state.edit : null;
+    const setEdit = (x) => this.setState({ edit: x ? Object.assign({ id: openId }, x) : null });
+    const setRow = (key, value) => {
+      const next = Object.assign({}, st);
+      if (value) next[key] = value;
+      else delete next[key];
+      const patch = { rows: next, note1: null };
+      if (value && (value.s === 'fixed' || value.s === 'added') && key.indexOf('g:') !== 0) patch.a = Object.assign({}, a, { verdict: '' });
+      set(patch);
+      if (this.state.edit && this.state.edit.key === key) setEdit(null);
+    };
+    const whyList = ['Wrong document', 'Wrong statement', 'Wrong row or column', 'Wrong unit or sign', 'Footnote', 'Maths', 'Sources disagree'];
+    const card = (m) => {
+      const state = st[m.key];
+      const editing = !!edit && edit.key === m.key;
+      const missing = !m.actual;
+      const names = { match: 'Confirmed', fixed: 'Corrected', unverified: 'Cannot verify', nodisclose: 'Not disclosed', added: 'Added by you' };
+      const kinds = { match: 'ok', fixed: 'fixed', unverified: 'off', nodisclose: 'off', added: 'fixed' };
+      const tone = this.tone(state ? kinds[state.s] : !missing && m.risk ? 'flag' : 'plain');
+      const value = state && (state.s === 'fixed' || state.s === 'added') ? state.value : missing ? 'Not loaded' : m.actual;
+      const ready = editing && !!String(edit.value).trim() && (edit.mode === 'add' || !!edit.why);
+      const btn = (label, run, strong) => ({ label: label, run: run, bg: strong ? '#171717' : '#ffffff', ink: strong ? '#ffffff' : '#171717', border: strong ? '#171717' : '#8f8f8f' });
+      let buttons = [];
+      if (!readOnly) {
+        if (editing) {
+          buttons = [btn('Save', () => {
+            if (!ready) return;
+            setRow(m.key, edit.mode === 'add' ? { s: 'added', value: String(edit.value).trim() } : { s: 'fixed', value: String(edit.value).trim(), why: edit.why });
+          }, true), btn('Cancel', () => setEdit(null))];
+        } else if (state) {
+          buttons = [btn('Undo', () => setRow(m.key, null))];
+        } else if (missing) {
+          buttons = [btn('Add the number', () => setEdit({ key: m.key, mode: 'add', value: '' })), btn('Not disclosed', () => setRow(m.key, { s: 'nodisclose' }))];
+        } else {
+          buttons = [btn('Matches source', () => setRow(m.key, { s: 'match' }), true), btn('Correct', () => setEdit({ key: m.key, mode: 'fix', value: m.actual, why: m.second === 'differs' ? 'Sources disagree' : '' })), btn('Can’t verify', () => setRow(m.key, { s: 'unverified' }))];
+        }
+      }
+      return {
+        label: m.label,
+        sub: m.sub || '',
+        value: value,
+        hl: missing && !state ? 'transparent' : tone.hl,
+        fill: tone.fill,
+        ink: tone.ink,
+        status: state ? names[state.s] : '',
+        flag: !state && m.risk ? m.risk : '',
+        checks: missing ? 'The AI found no figure.' : 'AI checked: unit and sign ✓  maths ✓  second source ' + (m.second === 'differs' ? '✗ differs' : '✓'),
+        source: m.source,
+        url: m.url,
+        hasSource: !!m.url,
+        noLink: !m.url && !!m.source,
+        altLabel: m.altLabel || '',
+        altUrl: m.altUrl || '',
+        hasAlt: !!m.altUrl,
+        wasNote: state && state.s === 'fixed' ? state.why + ': the AI read ' + m.actual : '',
+        showInput: editing,
+        inputLabel: editing && edit.mode === 'add' ? 'Number and where you found it' : 'Correct value',
+        input: editing ? edit.value : '',
+        setInput: (e) => setEdit(Object.assign({}, edit, { value: e.target.value })),
+        whys: editing && edit.mode === 'fix' ? this.chips(whyList, (v) => edit.why === v, (v) => setEdit(Object.assign({}, edit, { why: v }))) : [],
+        buttons: buttons
+      };
+    };
+    const keysOpen = d.metrics.filter((m) => !st[m.key]).length;
+    const extrasOpen = d.extras.filter((m) => !st[m.key]).length;
+    const unverified = d.metrics.filter((m) => st[m.key] && st[m.key].s === 'unverified');
+    const fixedList = d.metrics.concat(d.extras).filter((m) => st[m.key] && st[m.key].s === 'fixed').map((m) => m.label + ' ' + m.actual + ' → ' + st[m.key].value + ' (' + st[m.key].why + ')');
+
+    // ----- beat or miss -----
+    const rows = this.compareFor(d, st);
+    const original = this.compareFor(d, {});
+    const flipped = rows.some((r, i) => st[r.key] && st[r.key].s === 'fixed' && r.call !== original[i].call);
+    const basisOff = a.basis === 'No';
+    const noCompare = basisOff && (a.basisWhy === 'One-off item' || a.basisWhy === 'Acquisition');
+    let suggestion = noCompare ? 'No verdict' : this.suggested(rows);
+    if (suggestion === 'Split') suggestion = 'Mixed';
+    const overridden = !!a.verdict && a.verdict !== suggestion;
+    const gapAsked = ['Beat', 'Miss', 'Mixed'].indexOf(a.verdict) !== -1;
+    const surprise = rows.filter((r) => r.size > 5);
+
+    // ----- guidance -----
+    const hasGuide = d.guidance.some((g) => !!g.now);
+    const guideOpen = d.guidance.filter((g) => g.now && !st['g:' + g.key]).length;
+
+    // ----- our view: the same pillars in both parts -----
+    const pillarOptions = ['Stronger', 'Unchanged', 'Weaker', 'Too early'];
+    const firstMark = (i) => a['p' + i];
+    const finalMark = (i) => a['f' + i] || a['p' + i];
+    const firstMarks = d.reasons.map((r, i) => firstMark(i));
+    const finalMarks = d.reasons.map((r, i) => finalMark(i));
+    let firstRead = 'Not decided';
+    if (firstMarks.every((m) => !!m)) {
+      if (firstMarks.indexOf('Weaker') !== -1) firstRead = 'View may weaken';
+      else if (firstMarks.indexOf('Stronger') !== -1) firstRead = 'View may strengthen';
+      else if (firstMarks.indexOf('Too early') !== -1) firstRead = 'Too early to say';
+      else firstRead = 'View holds so far';
+    }
+    const weakFinal = finalMarks.indexOf('Weaker') !== -1 || a.newItem === 'New risk';
+    let outcome = 'Not decided';
+    if (finalMarks.every((m) => !!m) && a.newItem && a.confidence) {
+      if (a.confidence === 'Not sure') outcome = 'Under review';
+      else if (weakFinal) outcome = a.history === 'Repeated' || a.lasting === 'Lasting' ? 'View changed' : a.lasting === 'Temporary' ? 'View unchanged' : 'Under review';
+      else if (finalMarks.indexOf('Too early') !== -1) outcome = 'Under review';
+      else if (finalMarks.indexOf('Stronger') !== -1 || a.newItem === 'New opportunity') outcome = 'View strengthened';
+      else outcome = 'View unchanged';
+    }
+
+    // ----- questions for the call, carried from part 1 to part 2 -----
+    const questions = textOf('questions', d.questions).split('?').map((q) => q.trim()).filter((q) => q).map((q) => q + '?');
+    if ((a.whys || []).indexOf('Can’t explain yet') !== -1) questions.push('What explains the gap against expectations?');
+
+    // ----- the screens -----
+    const titles = {
+      preview: 'Starting point', arrived: 'What arrived', numbers: 'Key numbers', basis: 'Beat or miss', basisWhy: 'What is different', verdict: 'Verdict', gap: 'Why the gap', guidance: 'Guidance', pillars: 'First read on our view', send1: 'First take wrap-up',
+      call: 'During the call', remarks: 'What management said', belief: 'Do we believe them', view: 'Our view after the call', lasting: 'Temporary or lasting', conclusion: 'Conclusion', send2: 'Submit to Ved'
+    };
+    const firstList = ['preview', 'arrived', 'numbers', 'basis'].concat(basisOff ? ['basisWhy'] : [], ['verdict'], gapAsked ? ['gap'] : [], ['guidance', 'pillars', 'send1']);
+    const finalList = (noCall ? [] : ['call', 'remarks', 'belief']).concat(['view'], weakFinal ? ['lasting'] : [], ['conclusion', 'send2']);
+    const list = isFirst ? firstList : finalList;
+    const pos = w.pos || {};
+    const key = list.indexOf(pos[part]) !== -1 ? pos[part] : list[0];
+    const index = list.indexOf(key);
+    const go = (k) => { this.setState({ edit: null }); set({ pos: Object.assign({}, pos, { [part]: k }) }); };
+
+    // part 2 opens once part 1 is done and the call has started (or there is no call)
+    const finalBlocked = !isFirst && !w.done1 && !readOnly ? 'Send the first take before starting the final view.' : !isFirst && !phase.call && !noCall ? 'The call starts at ' + company.time + '. The final view opens then.' : '';
+    const resultsWait = !phase.out && key !== 'preview' ? 'Results are due at ' + this.resultsAt(company.id) + '.' : '';
+
+    const remarksOpen = d.remarks.filter((r) => !rem[r.topic]).length;
+    const qOpen = questions.filter((q, i) => !a['q' + i]).length;
+    const estimateDetail = a.estimates === 'Raise' || a.estimates === 'Cut';
+
+    const openOf = (k) => {
+      if (k === 'preview') return !phase.out ? 'Results due ' + this.resultsAt(company.id) + '. The rest opens then' : !textOf('mind', d.mind).trim() ? 'Open: What would change my mind' : '';
+      if (k === 'arrived') return !a.results ? 'Open: What arrived' : !a.alarm ? 'Open: Warning signs' : '';
+      if (k === 'numbers') return keysOpen ? keysOpen + (keysOpen === 1 ? ' key number' : ' key numbers') + ' to decide' : extrasOpen ? 'Other numbers to accept' : '';
+      if (k === 'basis') return a.basis ? '' : 'Open: Same basis as the estimates?';
+      if (k === 'basisWhy') return a.basisWhy ? '' : 'Open: What is different';
+      if (k === 'verdict') return !a.verdict ? 'Open: Verdict' : overridden && !textOf('override').trim() ? 'Say why you differ from the suggestion' : '';
+      if (k === 'gap') return (a.whys || []).length ? '' : 'Open: Why the gap';
+      if (k === 'guidance') return guideOpen ? guideOpen + ' guidance ' + (guideOpen === 1 ? 'line' : 'lines') + ' to confirm' : hasGuide ? (!a.gcompare ? 'Open: Comparable with last time?' : !a.gexpect ? 'Open: Against what was expected' : '') : !a.gnone ? 'Open: Why no guidance' : '';
+      if (k === 'pillars') return firstMarks.every((m) => !!m) ? '' : 'Mark each reason';
+      if (k === 'call') return qOpen ? qOpen + (qOpen === 1 ? ' question' : ' questions') + ' to mark' : '';
+      if (k === 'remarks') return remarksOpen ? remarksOpen + (remarksOpen === 1 ? ' topic' : ' topics') + ' left' : '';
+      if (k === 'belief') return !a.reasonFit ? 'Open: Their reason' : !a.outlook ? 'Open: Their outlook' : '';
+      if (k === 'view') return !finalMarks.every((m) => !!m) ? 'Mark each reason' : !a.newItem ? 'Open: Anything new' : '';
+      if (k === 'lasting') return !a.lasting ? 'Open: Temporary or lasting' : !a.history ? 'Open: Seen before?' : '';
+      if (k === 'conclusion') {
+        if (!a.confidence) return 'Open: How sure';
+        if (!a.estimates) return 'Open: Our estimates';
+        if (estimateDetail && !textOf('estChange').trim()) return 'Say what changes in the estimates';
+        if (!textOf('counter').trim()) return 'Open: Best argument that I am wrong';
+        if (outcome === 'Under review' && !textOf('settle').trim()) return 'Open: What would settle it';
+        return '';
+      }
+      return '';
+    };
+    const allBefore = list.slice(0, index).map(openOf).filter((x) => x)[0];
+    const partOneOpen = firstList.map(openOf).filter((x) => x)[0];
+    const missingHere = readOnly ? '' : finalBlocked || resultsWait || openOf(key) || (key === 'send1' || key === 'send2' ? (allBefore ? 'An earlier screen is open' : key === 'send2' && partOneOpen ? 'The first take still has an open item: ' + partOneOpen : '') : '');
+
+    // ----- what Ved is told to look at -----
+    const flags = [];
+    {
+      if (a.alarm && a.alarm !== 'None') flags.push(a.alarm.toLowerCase());
+      if (a.results === 'Headline only') flags.push('headline figures only');
+      if (surprise.length) flags.push('big surprise in ' + surprise[0].label.toLowerCase());
+      if (flipped) flags.push('a correction changed a call');
+      if (unverified.length) flags.push(unverified[0].label.toLowerCase() + ' could not be verified');
+      if (overridden) flags.push('verdict differs from the numbers');
+      if (!d.metrics.some((m) => st[m.key] && ['match', 'fixed', 'added'].indexOf(st[m.key].s) !== -1)) flags.push('no key number confirmed');
+    }
+    {
+      if (outcome === 'View changed') flags.push('view changed');
+      if (d.remarks.some((r) => rem[r.topic] && rem[r.topic].s === 'bad')) flags.push('a management remark does not hold up');
+      if (questions.some((q, i) => a['q' + i] === 'Side-stepped')) flags.push('a question was side-stepped');
+      if (estimateDetail) flags.push('estimates ' + (a.estimates === 'Raise' ? 'raised' : 'cut'));
+      if (a.reasonFit === 'Doesn’t fit') flags.push('management’s reason does not fit');
+    }
+
+    const callLine = rows.map((r) => r.label + ' ' + r.call.toLowerCase() + (r.gap ? ' (' + r.gap + ')' : '')).join('; ');
+    const guideLine = hasGuide ? d.guidance.filter((g) => g.now).map((g) => g.item + ' ' + g.change.toLowerCase() + ' (' + (g.before || 'first time') + ' → ' + g.now + ')').join('; ') : 'none given (' + say(a.gnone).toLowerCase() + ')';
+    const draft1 = [
+      company.name + ', before the call. Verdict: ' + say(a.verdict) + '.' + (a.results === 'Headline only' ? ' Headline figures only.' : ''),
+      '',
+      'Numbers: ' + callLine + '.',
+      'Basis: ' + (basisOff ? 'not like for like (' + say(a.basisWhy).toLowerCase() + ')' : 'like for like') + (gapAsked ? '. Why: ' + say(a.whys) : '') + '.',
+      overridden ? 'Verdict differs from the numbers: ' + textOf('override') : '',
+      'Guidance: ' + guideLine + '.' + (hasGuide ? ' Against expectations: ' + say(a.gexpect).toLowerCase() + '.' : ''),
+      'First read: ' + firstRead + '. ' + d.reasons.map((r, i) => r + ': ' + say(firstMark(i)).toLowerCase()).join('; ') + '.',
+      fixedList.length ? 'Corrections: ' + fixedList.join('; ') + '.' : '',
+      textOf('aiMissed').trim() ? 'Missed by the AI: ' + textOf('aiMissed') : '',
+      'For the call: ' + questions.join(' ')
+    ].filter((x) => x !== '').join('\n');
+    const draft2 = [
+      'After the call: ' + outcome + ' (' + say(a.confidence).toLowerCase() + '). Verdict: ' + say(a.verdict) + '.',
+      '',
+      noCall ? 'No call held; based on the written documents.' : 'Management: reason ' + say(a.reasonFit).toLowerCase() + '; outlook ' + say(a.outlook).toLowerCase() + '.',
+      noCall ? '' : 'Questions: ' + questions.map((q, i) => q + ' ' + say(a['q' + i]).toLowerCase()).join(' '),
+      noCall ? '' : d.remarks.filter((r) => rem[r.topic] && rem[r.topic].s === 'bad').map((r) => 'Does not hold up: “' + r.text + '” (' + rem[r.topic].why + ')').join('\n'),
+      'Our view: ' + d.reasons.map((r, i) => r + ': ' + say(finalMark(i)).toLowerCase()).join('; ') + '. Not on our list: ' + say(a.newItem).toLowerCase() + '.',
+      weakFinal ? 'The problem is ' + say(a.lasting).toLowerCase() + ', ' + say(a.history).toLowerCase() + '.' : '',
+      'Estimates: ' + say(a.estimates).toLowerCase() + (estimateDetail ? ': ' + textOf('estChange') : '') + '.',
+      'Against our view: ' + textOf('counter'),
+      outcome === 'Under review' ? 'What would settle it: ' + textOf('settle') : '',
+      textOf('callNotes').trim() ? '\nCall notes: ' + textOf('callNotes') : ''
+    ].filter((x) => x !== '').join('\n');
+    const before = w.note1 !== undefined && w.note1 !== null ? w.note1 : draft1;
+    const draft = isFirst ? draft1 : before + '\n\n' + draft2;
+    const noteText = w[noteKey] !== undefined && w[noteKey] !== null ? w[noteKey] : draft;
+
+    const remarkText = (r) => {
+      const s = rem[r.topic] || {};
+      if (s.s === 'added') return s.text + ' (analyst’s note)';
+      if (s.s === 'none') return 'Not covered on the call';
+      if (s.s === 'bad') return r.text + ' (does not hold up: ' + s.why + ')';
+      return r.text;
+    };
+    const submit = () => {
+      const report = {
+        part: part,
+        company: company.name,
+        time: company.time,
+        verdict: say(a.verdict),
+        outcome: isFirst ? firstRead : outcome,
+        confidence: isFirst ? 'Before the call' : say(a.confidence),
+        flags: flags,
+        analyst: 'Ram',
+        rows: rows.map((r) => {
+          const m = d.metrics.filter((x) => x.key === r.key)[0] || {};
+          const fix = st[r.key] && (st[r.key].s === 'fixed' || st[r.key].s === 'added') ? st[r.key] : null;
+          return { label: r.label, actual: r.actual, expected: r.expected, call: r.call, gap: r.gap, source: m.source || '', url: m.url || '', estimateSource: d.estimates.label, estimateUrl: d.estimates.url, fix: fix ? (fix.s === 'added' ? 'Added by analyst' : 'Corrected by analyst: AI read ' + m.actual + ' (' + fix.why + ')') : '' };
+        }),
+        guidance: d.guidance.map((g) => ({ item: g.item, before: g.before || '—', now: g.now || 'Not given', change: g.change, source: g.source || '', url: g.url || '', beforeUrl: g.beforeUrl || '' })),
+        remarks: !noCall && !isFirst ? d.remarks.map((r) => {
+          const added = (rem[r.topic] || {}).s === 'added' || (rem[r.topic] || {}).s === 'none';
+          const line = d.transcript.filter((l) => l.topic === r.topic)[0];
+          return { topic: r.topic, text: remarkText(r), who: added ? '' : r.who, quote: !added && line ? line.who + ': ' + line.text : '', url: added || d.madeUp ? '' : d.transcriptUrl, source: added ? 'Analyst’s own note' : d.madeUp ? 'Made-up demo transcript' : 'Call transcript' };
+        }) : [],
+        viewBefore: d.view,
+        pillars: d.reasons.map((x, i) => ({ reason: x, first: say(firstMark(i)), now: say(finalMark(i)) })),
+        questions: noCall || isFirst ? [] : questions.map((q, i) => ({ q: q, mark: say(a['q' + i]) })),
+        counter: textOf('counter'),
+        estimates: say(a.estimates) + (estimateDetail ? ': ' + textOf('estChange') : ''),
+        remarksNote: isFirst ? 'First take: the call is still to come.' : noCall ? 'No call held.' : d.madeUp ? 'From a made-up demo transcript.' : '',
+        sourceLabel: d.estimates.label,
+        sourceUrl: d.estimates.url,
+        quality: d.estimates.quality,
+        verified: d.metrics.concat(d.extras).filter((m) => st[m.key] && (st[m.key].s === 'match' || st[m.key].s === 'fixed')).length,
+        corrections: fixedList,
+        note: noteText,
+        watch: questions.join(' ')
+      };
+      const round = (p.round || 0) + 1;
+      const patch = { [part]: Object.assign({}, p, { status: 'submitted', round: round, report: report, question: '', sendback: null }), done1: true, [noteKey]: noteText, event: { kind: round > 1 ? 'resubmitted' : 'submitted', part: part, text: '' } };
+      if (!isFirst) patch.done2 = true;
+      save(openId, patch);
+    };
+
+    // ----- per-screen content -----
+    let groups = [];
+    let texts = [];
+    if (key === 'preview') texts = [textBox('mind', 'What would change my mind', d.mind), textBox('questions', 'Questions for the call', d.questions)];
+    if (key === 'arrived') {
+      const explain = (g, text) => Object.assign(g, { isCards: true, chips: g.chips.map((k, i) => Object.assign(k, { desc: text[i] })) });
+      groups = [
+        explain(one('results', 'How complete is the release?', ['Full', 'Headline only', 'Re-issued'], 'This decides how much weight your note can carry'), [
+          'All statements, notes and guidance are in. Work as normal.',
+          'Only a few top figures so far. Your note is flagged as partial.',
+          'A corrected version replaced an earlier one. Use the newest and check what changed.'
+        ]),
+        explain(one('alarm', 'Any warning signs?', ['None', 'Auditor or restatement', 'Legal or fraud', 'Leader exit'], 'Look at the auditor’s report, the notes and same-day announcements'), [
+          'Nothing unusual in the auditor’s report, notes or announcements.',
+          'Qualified opinion, auditor change, or past figures restated.',
+          'Investigation, regulator action, large dispute or any mention of fraud.',
+          'CEO, CFO or another key person is leaving.'
+        ])
+      ];
+    }
+    if (key === 'numbers') texts = [textBox('aiMissed', 'Anything the AI missed? (optional)')];
+    if (key === 'basis') groups = [one('basis', 'Same basis as the estimates?', ['Yes', 'No'], 'Check period, currency, reported or adjusted, and group or owners’ share')];
+    if (key === 'basisWhy') groups = [one('basisWhy', 'What is different', ['One-off item', 'Currency or period', 'Acquisition', 'Restated last year', 'Group vs owners’ share', 'Can’t tell the basis'])];
+    if (key === 'verdict') {
+      groups = [one('verdict', 'Verdict', ['Beat', 'Miss', 'In line', 'Mixed', 'No verdict'], 'Suggested from the numbers: ' + suggestion)];
+      if (overridden) texts = [textBox('override', 'Why you differ from the suggestion')];
+    }
+    if (key === 'gap') groups = [many('whys', 'Why the gap', ['Volume or demand', 'Price', 'Currency', 'One-off', 'Costs', 'Timing', 'Can’t explain yet'])];
+    if (key === 'guidance') groups = hasGuide ? [one('gcompare', 'Comparable with last time?', ['Yes', 'Definition changed', 'First time given']), one('gexpect', 'Against what was expected', ['As expected', 'Better', 'Worse', 'Can’t tell'])] : [one('gnone', 'Why no guidance', ['Never gives it', 'Withdrawn', 'Not this quarter'])];
+    if (key === 'pillars') groups = d.reasons.map((r, i) => one('p' + i, r, pillarOptions));
+    if (key === 'call') {
+      groups = questions.map((q, i) => one('q' + i, q, ['Answered', 'Side-stepped', 'Not asked']));
+      texts = [textBox('callNotes', 'Your notes from the call', '', 6)];
+    }
+    if (key === 'belief') groups = [one('reasonFit', 'Their reason for the result', ['Fits the numbers', 'Partly', 'Doesn’t fit']), one('outlook', 'Their outlook', ['Believable', 'With doubt', 'Not believable'])];
+    if (key === 'view') {
+      groups = d.reasons.map((r, i) => ({ key: 'f' + i, label: r, hint: 'First take: ' + say(firstMark(i)), done: !!finalMark(i), chips: this.chips(pillarOptions, (v) => finalMark(i) === v, (v) => answer('f' + i, v)) }));
+      groups.push(one('newItem', 'Anything not on our list?', ['Nothing new', 'New risk', 'New opportunity']));
+    }
+    if (key === 'lasting') groups = [one('lasting', 'Is the problem temporary or lasting?', ['Temporary', 'Lasting', 'Can’t tell yet']), one('history', 'Seen before?', ['First time', 'Repeated'])];
+    if (key === 'conclusion') {
+      groups = [one('confidence', 'How sure', ['Sure', 'Fairly sure', 'Not sure']), one('estimates', 'Our estimates', ['Unchanged', 'Raise', 'Cut'])];
+      texts = [textBox('counter', 'Best argument that I am wrong')];
+      if (estimateDetail) texts.unshift(textBox('estChange', 'What changes in the estimates, and by how much'));
+      if (outcome === 'Under review') texts.push(textBox('settle', 'What would settle it, and when'));
+    }
+
+    // ----- guidance rows and call remarks -----
+    const changeFill = { Raised: '#cdeed5', Cut: '#ffd6d8' };
+    const changeInk = { Raised: '#0b3d1a', Cut: '#8f0e13' };
+    const guidanceRows = d.guidance.map((g) => {
+      const k = 'g:' + g.key;
+      const state = st[k];
+      const has = !!g.now;
+      return {
+        item: g.item,
+        before: g.before || 'Nothing earlier on record',
+        now: g.now || 'Not given',
+        change: g.change,
+        fill: changeFill[g.change] || '#ffffff',
+        ink: changeInk[g.change] || '#171717',
+        hl: g.change === 'Held' ? '#fef08a' : has ? '#ffffff' : 'transparent',
+        hasSource: !!g.url,
+        url: g.url,
+        source: g.source,
+        hasBefore: !!g.beforeUrl,
+        beforeUrl: g.beforeUrl,
+        status: state ? (state.s === 'match' ? 'Confirmed' : 'Cannot verify') : '',
+        buttons: !has || readOnly ? [] : state ? [{ label: 'Undo', run: () => setRow(k, null) }] : [{ label: 'Matches source', run: () => setRow(k, { s: 'match' }) }, { label: 'Can’t verify', run: () => setRow(k, { s: 'unverified' }) }]
+      };
+    });
+    const setRemark = (topic, value) => {
+      const next = Object.assign({}, rem);
+      if (value) next[topic] = value;
+      else delete next[topic];
+      set({ remarks: next, note2: null });
+      if (this.state.edit && this.state.edit.key === 'r:' + topic) setEdit(null);
+    };
+    const remarkRows = d.remarks.map((r) => {
+      const state = rem[r.topic];
+      const editing = !!edit && edit.key === 'r:' + r.topic;
+      const has = !!r.text;
+      const names = { ok: 'Holds up', bad: 'Does not hold up', added: 'Added by you', none: 'Not covered' };
+      const tone = this.tone(!state ? 'plain' : state.s === 'ok' ? 'ok' : state.s === 'bad' ? 'flag' : state.s === 'added' ? 'fixed' : 'off');
+      let buttons = [];
+      if (!readOnly) {
+        if (state) buttons = [{ label: 'Undo', run: () => setRemark(r.topic, null) }];
+        else if (editing && edit.mode === 'bad') buttons = [{ label: 'Cancel', run: () => setEdit(null) }];
+        else if (editing) buttons = [{ label: 'Save', run: () => { if (String(edit.value || '').trim()) setRemark(r.topic, { s: 'added', text: String(edit.value).trim() }); } }, { label: 'Cancel', run: () => setEdit(null) }];
+        else if (has) buttons = [{ label: 'Holds up', run: () => setRemark(r.topic, { s: 'ok' }) }, { label: 'Doesn’t', run: () => setEdit({ key: 'r:' + r.topic, mode: 'bad' }) }, { label: 'Not covered', run: () => setRemark(r.topic, { s: 'none' }) }];
+        else buttons = [{ label: 'Add what was said', run: () => setEdit({ key: 'r:' + r.topic, mode: 'add', value: '' }) }, { label: 'Not covered', run: () => setRemark(r.topic, { s: 'none' }) }];
+      }
+      return {
+        topic: r.topic,
+        parts: this.highlight(state && state.s === 'added' ? state.text : r.text || 'Nothing extracted from the recording'),
+        canTrace: d.transcript.length > 0 && has,
+        trace: () => this.setState({ script: r.topic }),
+        who: r.who,
+        fill: tone.fill,
+        ink: tone.ink,
+        status: state ? names[state.s] + (state.why ? ': ' + state.why : '') : '',
+        showInput: editing && edit.mode === 'add',
+        input: editing ? edit.value || '' : '',
+        setInput: (e) => setEdit(Object.assign({}, edit, { value: e.target.value })),
+        whys: editing && edit.mode === 'bad' ? this.chips(['Not their exact words', 'Said by an analyst, not management', 'Condition or strength lost', 'Doesn’t match the numbers'], () => false, (v) => setRemark(r.topic, { s: 'bad', why: v })) : [],
+        buttons: buttons
+      };
+    });
+
+    // ----- banner for the part on screen -----
+    let banner = null;
+    if (p.status === 'sentback') banner = { text: 'Sent back by Ved, redo ' + p.sendback.label.toLowerCase() + ': ' + p.sendback.reason, fill: '#ffdd99', ink: '#3d2200' };
+    if (p.status === 'question') banner = { text: 'Ved asked: ' + p.question + ' Answer it on your Overview.', fill: '#ffdd99', ink: '#3d2200' };
+    if (p.status === 'approved') banner = { text: company.name + (isFirst ? ' first take' : ' final view') + ' approved by Ved.', fill: '#cdeed5', ink: '#0b3d1a' };
+    if (p.status === 'submitted') banner = { text: company.name + (isFirst ? ' first take' : ' final view') + ' is with Ved. Read only. ' + (isFirst ? 'You can carry on after the call.' : ''), fill: '#cfe1ff', ink: '#0a2f6b' };
+
+    const timing = this.timing(company);
+    const callFill = { 'Beat': '#cdeed5', 'Miss': '#ffd6d8', 'Split': '#ffdd99', 'Not verified': '#ffdd99' };
+    const callInk = { 'Beat': '#0b3d1a', 'Miss': '#8f0e13', 'Split': '#3d2200', 'Not verified': '#3d2200' };
+    const isSend = key === 'send1' || key === 'send2';
+    const canNext = !missingHere && (!isSend || !readOnly);
+    const partDone = (x) => (x === 'first' ? !!w.done1 : !!w.done2) || !!parts[x].status && parts[x].status !== 'sentback';
+    let routeText = flags.length ? 'Goes to Ved. Ved will look closely at: ' + flags.join(', ') : 'Goes to Ved for review';
+    if (readOnly) routeText = banner.text;
+
+    const aiCtx = { company: company, d: d, rows: rows, suggestion: suggestion, key: key, title: titles[key], a: a, t: t, missing: missingHere, readOnly: readOnly, blocked: finalBlocked || resultsWait, phase: phase, noteKey: noteKey, isFirst: isFirst };
+    const ai = this.state.ai || {};
+    const thread = (ai.threads || {})[openId] || [];
+    const aiPatch = (patch) => this.setState({ ai: Object.assign({}, this.state.ai, patch) });
+    const ask = (question) => {
+      const q = String(question || '').trim();
+      if (!q) return;
+      const all = Object.assign({}, (this.state.ai || {}).threads);
+      all[openId] = (all[openId] || []).concat([{ me: true, text: q }, Object.assign({ me: false }, this.assist(q, aiCtx))]);
+      aiPatch({ threads: all, draft: '' });
+    };
+    const applyFill = (fill) => () => {
+      const patch = { [noteKey]: null };
+      if (fill.a) patch.a = Object.assign({}, a, fill.a);
+      if (fill.t) patch.t = Object.assign({}, t, fill.t);
+      set(patch);
+      const all = Object.assign({}, this.state.ai.threads);
+      all[openId] = all[openId].map((m) => (m.fill === fill ? Object.assign({}, m, { done: true }) : m));
+      aiPatch({ threads: all });
+    };
+    const greeting = { me: false, text: 'I have ' + company.name + '’s numbers, guidance and call notes. Ask me anything, or ask me to fill the screen you are on.' };
+    const pad = w.pad || '';
+    Object.assign(vals, {
+      padButton: true,
+      padOpen: !!this.state.padOpen,
+      togglePad: () => this.setState({ padOpen: !this.state.padOpen }),
+      padLabel: pad.trim() ? 'Notes •' : 'Notes',
+      pad: pad,
+      padStatus: pad ? 'Saved automatically.' : 'Saves as you type.',
+      setPad: (e) => save(openId, { pad: e.target.value }),
+      aiOpen: !!ai.open,
+      rootHeight: ai.open ? '100vh' : 'auto',
+      splitGap: ai.open ? '16px' : '0px',
+      splitPad: ai.open ? '16px' : '0px',
+      formMax: ai.open ? 'none' : '960px',
+      formPad: ai.open ? '16px 16px 80px' : '24px 24px 104px',
+      formScroll: ai.open ? 'auto' : 'visible',
+      formShadow: ai.open ? '0 0 0 1px rgba(0,0,0,0.12)' : 'none',
+      aiButton: !ai.open,
+      aiShow: () => aiPatch({ open: true }),
+      aiClose: () => aiPatch({ open: false }),
+      aiDraft: ai.draft || '',
+      aiSetDraft: (e) => aiPatch({ draft: e.target.value }),
+      aiKey: (e) => { if (e.key === 'Enter') ask(e.target.value); },
+      aiSend: () => ask((this.state.ai || {}).draft),
+      aiQuick: ['Fill this screen', 'Summarise the numbers', 'What changed in guidance?', 'What was said on the call?', 'What is left?'].map((label) => ({ label: label, ask: () => ask(label) })),
+      // newest first, drawn bottom up
+      aiThread: [greeting].concat(thread).reverse().map((m) => ({
+        text: m.text,
+        align: m.me ? 'flex-end' : 'flex-start',
+        bg: m.me ? '#171717' : '#f2f2f2',
+        ink: m.me ? '#ffffff' : '#171717',
+        canApply: !!m.fill && !m.done && !readOnly && m.screen === key,
+        applyLabel: 'Use this on ' + (titles[key] || 'this screen'),
+        apply: m.fill ? applyFill(m.fill) : null
+      }))
+    });
+
+    Object.assign(vals, {
+      taskName: company.name,
+      task: {
+        name: company.name,
+        when: timing.plain,
+        results: phase.out ? 'Results out ' + this.resultsAt(company.id) : 'Results due ' + this.resultsAt(company.id),
+        resultsFill: phase.out ? '#cdeed5' : '#f2f2f2',
+        resultsInk: phase.out ? '#0b3d1a' : '#4d4d4d',
+        view: d.view,
+        reasons: d.reasons.map((r) => ({ parts: this.highlight(r) })),
+        quality: d.estimates.quality,
+        hasPreview: !!d.estimates.url,
+        previewUrl: d.estimates.url,
+        previewLabel: d.estimates.label
+      },
+      expectedRows: d.metrics.map((m) => ({ label: m.label, parts: this.highlight(m.expected || 'No estimate'), basis: m.sub || 'As reported', last: m.last || '—' })),
+      lastRows: d.guidance.map((g) => ({ item: g.item, parts: this.highlight(g.before || 'Nothing on record'), hasSource: !!g.beforeUrl, url: g.beforeUrl })),
+      returnTask: () => this.setState({ reject: { id: openId, chip: '', text: '' } }),
+      canReturn: !parts.first.status && !parts.final.status,
+      hasBanner: !!banner,
+      banner: banner || {},
+      steps: [['first', 'First take · Before the call'], ['final', 'Final view · After the call']].map((x) => {
+        const current = x[0] === part;
+        const done = partDone(x[0]);
+        return { label: x[1], current: current ? 'step' : 'false', locked: false, line: current ? '#171717' : 'transparent', ink: current ? '#171717' : '#4d4d4d', cursor: 'pointer', mark: done ? '✓' : x[0] === 'first' ? 1 : 2, dotBg: done ? '#1a6b2c' : current ? '#171717' : '#ebebeb', dotInk: done || current ? '#ffffff' : '#4d4d4d', go: () => { this.setState({ edit: null }); save(openId, { part: x[0] }); } };
+      }),
+      screenTitle: finalBlocked ? 'Final view · After the call' : titles[key],
+      screenCount: finalBlocked ? '' : (isFirst ? 'First take' : 'Final view') + ' · ' + (index + 1) + ' of ' + list.length,
+      dots: finalBlocked ? [] : list.map((k, i) => ({ bg: i < index ? '#1a6b2c' : i === index ? '#171717' : '#d4d4d4', label: titles[k] })),
+      partBlocked: !!finalBlocked,
+      blockedText: finalBlocked,
+      canMarkNoCall: !!finalBlocked && !!w.done1 && !noCall,
+      markNoCall: () => answer('noCall', 'yes'),
+      noCall: noCall && !isFirst,
+      undoNoCall: () => answer('noCall', ''),
+      showPreview: !finalBlocked && key === 'preview',
+      showWaiting: key === 'preview' && !phase.out,
+      waitingText: 'Results are due at ' + this.resultsAt(company.id) + '. Prepare now; the rest of part 1 opens when they land.',
+      problemChips: this.chips(['Overdue', 'Postponed by the company'], (v) => a.problem === v, (v) => answer('problem', a.problem === v ? '' : v)),
+      problemNote: a.problem ? 'Check the exchange and company sites, and tell Ved in Messages.' : '',
+      showResultsWait: !!resultsWait && !finalBlocked,
+      resultsWaitText: resultsWait,
+      showArrived: !finalBlocked && key === 'arrived' && !resultsWait,
+      docs: (() => {
+        const doc = (name, ready, when, holds, url, script, word) => ({ name: name, status: ready ? (word || 'Received') + (when ? ' ' + when : '') : when, fill: ready ? '#cdeed5' : '#f2f2f2', ink: ready ? '#0b3d1a' : '#4d4d4d', holds: holds, url: url || '', hasUrl: ready && !!url, isScript: ready && !url && !!script, none: !(ready && (url || script)) });
+        const urls = d.metrics.map((m) => m.url).filter((u) => u);
+        const guided = d.guidance.filter((g) => g.now);
+        return [
+          doc('Results release', phase.out, phase.out ? this.resultsAt(company.id) : 'Due ' + this.resultsAt(company.id), d.metrics.map((m) => m.label.toLowerCase()).join(', '), urls[0]),
+          doc('Guidance statement', phase.out, phase.out ? this.resultsAt(company.id) : 'Due ' + this.resultsAt(company.id), guided.map((g) => g.item + ' (' + g.change.toLowerCase() + ')').join('; ') || 'No guidance given', (guided[0] || {}).url),
+          doc('Earnings call', phase.call, phase.call ? company.time : 'Starts ' + company.time, 'Management remarks and analyst questions', '', false, 'Started'),
+          doc('Call transcript', phase.call, phase.call ? '' : 'After the call', d.transcript.length ? 'Made-up demo transcript' : 'Full record of the call', d.transcriptUrl, d.transcript.length > 0, 'Available')
+        ];
+      })(),
+      headlines: d.metrics.map((m) => ({ label: m.label, value: m.actual || 'Not loaded' })),
+      hasAlarm: key === 'arrived' && !!a.alarm && a.alarm !== 'None',
+      messageVed: () => vals.openChat(),
+      showNumbers: !finalBlocked && key === 'numbers' && !resultsWait,
+      notLoaded: !d.loaded,
+      keyCards: key === 'numbers' ? d.metrics.map(card) : [],
+      extraCards: key === 'numbers' ? d.extras.map(card) : [],
+      hasExtras: key === 'numbers' && d.extras.length > 0,
+      canAcceptRest: !readOnly && extrasOpen > 0,
+      acceptRest: () => {
+        const next = Object.assign({}, st);
+        d.extras.forEach((m) => { if (!next[m.key]) next[m.key] = { s: 'match' }; });
+        set({ rows: next, note1: null });
+      },
+      showTable: !finalBlocked && ['basis', 'basisWhy', 'verdict', 'gap'].indexOf(key) !== -1 && !resultsWait,
+      compareRows: rows.map((r) => Object.assign({}, r, { pill: callFill[r.call] || '#f2f2f2', fill: callFill[r.call] || '#ffffff', ink: callInk[r.call] || '#171717', hl: callFill[r.call] ? '#ffffff' : '#fef08a', expectedParts: this.highlight(r.expected, callFill[r.call] ? '#ffffff' : '#fef08a') })),
+      showGuidance: !finalBlocked && key === 'guidance' && !resultsWait,
+      guidanceRows: guidanceRows,
+      showRemarks: !finalBlocked && key === 'remarks',
+      remarkRows: key === 'remarks' ? remarkRows : [],
+      hasTranscript: !!d.transcriptUrl,
+      transcriptUrl: d.transcriptUrl,
+      hasScript: d.transcript.length > 0,
+      openScript: () => this.setState({ script: 'all' }),
+      showCallScript: !finalBlocked && key === 'call' && d.transcript.length > 0,
+      scriptOpen: !!this.state.script,
+      closeScript: () => this.setState({ script: '' }),
+      scriptLines: d.transcript.map((l) => ({ who: l.who, text: l.text, bg: l.topic && l.topic === this.state.script ? '#fef08a' : 'transparent', tag: l.topic })),
+      madeUp: d.madeUp || d.metrics.some((m) => String(m.actual + m.last + m.year + m.expected).indexOf('*') !== -1),
+      madeUpText: d.madeUp ? 'Demo data: the call transcript, and any figure marked * or labelled demo, are made up.' : 'Demo data: figures marked * are made up.',
+      showPillarsHead: !finalBlocked && (key === 'pillars' || key === 'view'),
+      mindParts: this.highlight(textOf('mind', d.mind)),
+      showOutcome: !finalBlocked && (key === 'pillars' || key === 'conclusion' || key === 'lasting' || key === 'view'),
+      outcome: isFirst ? 'First read: ' + firstRead : outcome,
+      showNote: !finalBlocked && isSend,
+      note: noteText,
+      setNote: (e) => set({ [noteKey]: e.target.value }),
+      sent: readOnly,
+      routeText: routeText,
+      hasRoute: true,
+      routeBg: readOnly ? banner.fill : flags.length ? '#ffdd99' : '#cdeed5',
+      routeInk: readOnly ? banner.ink : flags.length ? '#3d2200' : '#0b3d1a',
+      groups: finalBlocked || resultsWait ? [] : groups.map((g) => Object.assign({ isCards: false }, g, { isChips: !g.isCards })),
+      hasGroups: !finalBlocked && !resultsWait && groups.length > 0,
+      texts: finalBlocked || resultsWait ? [] : texts,
+      backLabel: index === 0 || finalBlocked ? 'Close' : 'Back',
+      back: () => { if (index === 0 || finalBlocked) this.setState({ openId: null, edit: null }); else go(list[index - 1]); },
+      missing: missingHere,
+      showNext: !finalBlocked && !(isSend && readOnly),
+      nextDisabled: !canNext,
+      nextOpacity: canNext ? '1' : '0.4',
+      nextCursor: canNext ? 'pointer' : 'default',
+      nextLabel: key === 'send1' ? (p.round ? 'Resend' : 'Send') + ' first take to Ved' : key === 'send2' ? (p.round ? 'Resubmit ' : 'Submit ') + company.name + ' to Ved' : 'Continue',
+      next: () => {
+        if (!canNext) return;
+        if (key === 'send2') {
+          submit();
+          this.setState({ openId: null, edit: null, tab: 'overview' });
+          return;
+        }
+        if (key === 'send1') {
+          submit();
+          if (phase.call || noCall) save(openId, { part: 'final', pos: Object.assign({}, pos, { final: pos.final || (noCall ? 'view' : 'call') }) });
+          else this.setState({ openId: null, edit: null, tab: 'tasks' });
+          return;
+        }
+        if (key === 'conclusion') save(openId, { done2: true });
+        go(list[index + 1]);
+      }
+    });
+
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

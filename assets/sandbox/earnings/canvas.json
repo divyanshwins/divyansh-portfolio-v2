@@ -1,0 +1,322 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T00:00:00Z"
+  },
+  "title": "Earnings Call Desk – Team Lead Flow",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Prototype (press Play)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Login.dc.html": {
+      "x": 0,
+      "y": 1280,
+      "w": 1440,
+      "h": 900,
+      "title": "1. Login",
+      "expand": "fill"
+    },
+    "Overview.dc.html": {
+      "x": 1520,
+      "y": 1280,
+      "w": 1440,
+      "h": 900,
+      "title": "2. Overview, nothing assigned",
+      "expand": "fill"
+    },
+    "AssignMenu.dc.html": {
+      "x": 3040,
+      "y": 1280,
+      "w": 1440,
+      "h": 900,
+      "title": "3. Pick an analyst (one on leave)",
+      "expand": "fill"
+    },
+    "Confirm.dc.html": {
+      "x": 4560,
+      "y": 1280,
+      "w": 1440,
+      "h": 900,
+      "title": "4. Confirm assignment",
+      "expand": "fill"
+    },
+    "Awaiting.dc.html": {
+      "x": 6080,
+      "y": 1280,
+      "w": 1440,
+      "h": 900,
+      "title": "5. Awaiting response",
+      "expand": "fill"
+    },
+    "Responses.dc.html": {
+      "x": 0,
+      "y": 2300,
+      "w": 1440,
+      "h": 900,
+      "title": "6. Accepted and rejected",
+      "expand": "fill"
+    },
+    "Change.dc.html": {
+      "x": 1520,
+      "y": 2300,
+      "w": 1440,
+      "h": 900,
+      "title": "7. Change or take back",
+      "expand": "fill"
+    },
+    "TakeBack.dc.html": {
+      "x": 3040,
+      "y": 2300,
+      "w": 1440,
+      "h": 900,
+      "title": "8. Confirm take back",
+      "expand": "fill"
+    },
+    "Notifications.dc.html": {
+      "x": 4560,
+      "y": 2300,
+      "w": 1440,
+      "h": 900,
+      "title": "9. Notifications",
+      "expand": "fill"
+    },
+    "TeamBoard.dc.html": {
+      "x": 6080,
+      "y": 2300,
+      "w": 1440,
+      "h": 900,
+      "title": "10. Team board",
+      "expand": "fill"
+    },
+    "AiPlan.dc.html": {
+      "x": 0,
+      "y": 3320,
+      "w": 1440,
+      "h": 900,
+      "title": "11. AI assign: review the plan",
+      "expand": "fill"
+    },
+    "Clash.dc.html": {
+      "x": 1520,
+      "y": 3320,
+      "w": 1440,
+      "h": 900,
+      "title": "12. Time clash warning",
+      "expand": "fill"
+    },
+    "Analyst.dc.html": {
+      "x": 0,
+      "y": 4700,
+      "w": 1440,
+      "h": 900,
+      "title": "A1. Analyst overview: calls waiting",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AReject.dc.html": {
+      "x": 1520,
+      "y": 4700,
+      "w": 1440,
+      "h": 900,
+      "title": "A2. Reject with a reason",
+      "expand": "fill"
+    },
+    "ATasks.dc.html": {
+      "x": 3040,
+      "y": 4700,
+      "w": 1440,
+      "h": 900,
+      "title": "A3. My tasks tab",
+      "expand": "fill"
+    },
+    "APrepare.dc.html": {
+      "x": 4560,
+      "y": 4700,
+      "w": 1440,
+      "h": 900,
+      "title": "A4. Part 1: starting point",
+      "expand": "fill"
+    },
+    "AVerify.dc.html": {
+      "x": 6080,
+      "y": 4700,
+      "w": 1440,
+      "h": 900,
+      "title": "A5. Part 1: key numbers",
+      "expand": "fill"
+    },
+    "AVerdict.dc.html": {
+      "x": 0,
+      "y": 5720,
+      "w": 1440,
+      "h": 900,
+      "title": "A6. Part 1: verdict",
+      "expand": "fill"
+    },
+    "AGuidance.dc.html": {
+      "x": 1520,
+      "y": 5720,
+      "w": 1440,
+      "h": 900,
+      "title": "A7. Part 1: send first take",
+      "expand": "fill"
+    },
+    "AView.dc.html": {
+      "x": 3040,
+      "y": 5720,
+      "w": 1440,
+      "h": 900,
+      "title": "A8. Part 2: during the call",
+      "expand": "fill"
+    },
+    "AShare.dc.html": {
+      "x": 4560,
+      "y": 5720,
+      "w": 1440,
+      "h": 900,
+      "title": "A9. Part 2: conclusion",
+      "expand": "fill"
+    },
+    "AAnswered.dc.html": {
+      "x": 6080,
+      "y": 5720,
+      "w": 1440,
+      "h": 900,
+      "title": "A10. Requests all answered",
+      "expand": "fill"
+    },
+    "Messenger.dc.html": {
+      "x": 0,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "M1. Group chat with automatic updates",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AChat.dc.html": {
+      "x": 1520,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "M2. One-to-one chat",
+      "expand": "fill"
+    },
+    "Search.dc.html": {
+      "x": 3040,
+      "y": 3320,
+      "w": 1440,
+      "h": 900,
+      "title": "13. Search and filter the day",
+      "expand": "fill"
+    },
+    "Submitted.dc.html": {
+      "x": 4560,
+      "y": 3320,
+      "w": 1440,
+      "h": 900,
+      "title": "14. A note is submitted",
+      "expand": "fill"
+    },
+    "Review.dc.html": {
+      "x": 0,
+      "y": 8400,
+      "w": 1440,
+      "h": 900,
+      "title": "R1. Review queue",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AFromVed.dc.html": {
+      "x": 1520,
+      "y": 8400,
+      "w": 1440,
+      "h": 900,
+      "title": "R2. Ram: question and redo",
+      "expand": "fill"
+    },
+    "History.dc.html": {
+      "x": 3040,
+      "y": 8400,
+      "w": 1440,
+      "h": 900,
+      "title": "R3. History with filters",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "Overview.dc.html",
+    "AssignMenu.dc.html",
+    "Confirm.dc.html",
+    "Awaiting.dc.html",
+    "Responses.dc.html",
+    "Change.dc.html",
+    "TakeBack.dc.html",
+    "Notifications.dc.html",
+    "TeamBoard.dc.html",
+    "AiPlan.dc.html",
+    "Clash.dc.html",
+    "Analyst.dc.html",
+    "AReject.dc.html",
+    "ATasks.dc.html",
+    "APrepare.dc.html",
+    "AVerify.dc.html",
+    "AVerdict.dc.html",
+    "AGuidance.dc.html",
+    "AView.dc.html",
+    "AShare.dc.html",
+    "AAnswered.dc.html",
+    "Messenger.dc.html",
+    "AChat.dc.html",
+    "Search.dc.html",
+    "Submitted.dc.html",
+    "Review.dc.html",
+    "AFromVed.dc.html",
+    "History.dc.html"
+  ],
+  "notes": {
+    "flow": {
+      "x": 0,
+      "y": 1030,
+      "text": "Team lead flow, step by step",
+      "kind": "title1",
+      "maxW": 7520
+    },
+    "analyst": {
+      "x": 0,
+      "y": 4440,
+      "text": "Analyst flow, step by step",
+      "kind": "title1",
+      "maxW": 7520
+    },
+    "messages": {
+      "x": 0,
+      "y": 6880,
+      "text": "Messages",
+      "kind": "title1",
+      "maxW": 7520
+    },
+    "review": {
+      "x": 0,
+      "y": 8140,
+      "text": "Review loop",
+      "kind": "title1",
+      "maxW": 7520
+    }
+  },
+  "designSystems": []
+}

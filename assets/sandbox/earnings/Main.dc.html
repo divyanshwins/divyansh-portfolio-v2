@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: team lead</title>
+<script src="./demo-states.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+html{scrollbar-gutter:stable}
+.btn-primary:hover{background:#383838 !important}
+.btn-secondary:hover{background:#f2f2f2 !important}
+.btn-danger:hover{background:#a81219 !important}
+.btn-item:hover:not(:disabled){background:#f2f2f2 !important}
+button:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+@keyframes deskPulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none !important}}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; box-sizing: border-box; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+  <main style="min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 24px">
+    <div style="width: 100%; max-width: 380px; box-sizing: border-box; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 8px 16px -4px rgba(0,0,0,0.04); padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+        <div style="width: 40px; height: 40px; border-radius: 8px; background: #171717; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.04em">Earnings Season Desk</h1>
+          <p style="margin: 0; color: #666666">Choose how you want to log in.</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <button type="button" class="btn-primary" onClick="{{ loginLead }}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px; text-align: left; border-radius: 8px; font-family: inherit; font-size: 14px; cursor: pointer; border: 0; background: #171717; color: #ffffff">
+          <img src="avatars/4c2221962f5bda25c4b3c678b9831c0b.svg" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+          <span style="display: flex; flex-direction: column"><span style="font-weight: 600">Log in as Ved</span><span style="font-size: 12px; opacity: 0.75">Team Lead</span></span>
+        </button>
+        <button type="button" class="btn-secondary" onClick="{{ loginAnalyst }}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px; text-align: left; border-radius: 8px; font-family: inherit; font-size: 14px; cursor: pointer; border: 1px solid #eaeaea; background: #ffffff; color: #171717">
+          <img src="avatars/8764eec63e41b602a9571936e6eb4dc3.svg" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+          <span style="display: flex; flex-direction: column"><span style="font-weight: 600">Log in as Ram</span><span style="font-size: 12px; opacity: 0.75">Analyst</span></span>
+        </button>
+      </div>
+    </div>
+  </main>
+</sc-if>
+
+<sc-if value="{{ isAnalyst }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="Analyst" desk="{{ ramDesk }}" assignments="{{ assignmentMap }}" work="{{ workMap }}" on-respond="{{ respond }}" on-work="{{ saveWork }}" on-home="{{ goLogin }}" clock-start="{{ clockStart }}" unread="{{ ramUnread }}" on-messages="{{ openChat }}" on-skip="{{ skipClock }}" hint-size="100%,900px"></dc-import>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <sc-if value="{{ overlayOpen }}" hint-placeholder-val="{{ false }}">
+      <button type="button" aria-label="Close menu" tabindex="-1" onClick="{{ closeAll }}" style="position: fixed; inset: 0; z-index: 10; border: 0; padding: 0; background: transparent; cursor: default"></button>
+    </sc-if>
+
+    <header style="background: #ffffff; border-bottom: 1px solid #eaeaea">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px">
+        <button type="button" class="btn-secondary" aria-label="Earnings Season Desk, back to login" onClick="{{ goLogin }}" style="display: flex; align-items: center; gap: 12px; min-height: 40px; margin-left: -6px; padding: 0 8px 0 6px; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">
+          <span style="width: 28px; height: 28px; border-radius: 6px; background: #171717; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
+          </span>
+          <span style="font-weight: 600">Earnings Season Desk</span>
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button type="button" class="btn-secondary" aria-label="{{ chatLabel }}" title="Messages" onClick="{{ openChat }}" style="position: relative; width: 40px; height: 40px; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.8A8 8 0 1 1 21 12z"></path></svg>
+            <sc-if value="{{ hasChatUnread }}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600">{{ chatUnread }}</span>
+            </sc-if>
+          </button>
+
+          <div style="position: relative">
+            <button type="button" class="btn-secondary" aria-label="{{ bellLabel }}" aria-expanded="{{ notifOpen }}" onClick="{{ toggleNotif }}" style="position: relative; width: 40px; height: 40px; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; display: flex; align-items: center; justify-content: center; cursor: pointer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"></path></svg>
+              <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600">{{ unreadCount }}</span>
+              </sc-if>
+            </button>
+
+            <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+              <section aria-label="Notifications" style="position: absolute; top: 48px; right: -60px; z-index: 20; width: 360px; max-width: calc(100vw - 32px); background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 8px -4px rgba(0,0,0,0.04), 0 16px 24px -8px rgba(0,0,0,0.12)">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eaeaea">
+                  <h2 style="margin: 0; font-size: 14px; font-weight: 600">Notifications</h2>
+                  <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" onClick="{{ markAllRead }}" style="border: 0; background: transparent; padding: 4px 0; color: #0059d1; font-family: inherit; font-size: 13px; cursor: pointer">Mark all as read</button>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ false }}">
+                  <p style="margin: 0; padding: 32px 24px; text-align: center; color: #666666">Nothing yet. Replies and submitted notes from your team show up here.</p>
+                </sc-if>
+                <div style="max-height: 440px; overflow-y: auto">
+                  <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="0">
+                    <div style="display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #f2f2f2; background: {{ n.bg }}">
+                      <div style="position: relative; flex: 0 0 32px; height: 32px">
+                        <img src="{{ n.avatar }}" alt="" width="32" height="32" style="display: block; border-radius: 999px">
+                        <sc-if value="{{ n.accepted }}" hint-placeholder-val="{{ true }}">
+                          <span style="position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 999px; background: #1a6b2c; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>
+                        </sc-if>
+                        <sc-if value="{{ n.isNote }}" hint-placeholder-val="{{ false }}">
+                          <span style="position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 999px; background: #006bff; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"></path></svg></span>
+                        </sc-if>
+                        <sc-if value="{{ n.rejected }}" hint-placeholder-val="{{ false }}">
+                          <span style="position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 999px; background: #c4161c; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+                        </sc-if>
+                      </div>
+                      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                        <div><strong style="font-weight: 600">{{ n.analyst }}</strong> {{ n.verb }} <strong style="font-weight: 600">{{ n.company }}</strong></div>
+                        <sc-if value="{{ n.rejected }}" hint-placeholder-val="{{ false }}">
+                          <div style="color: #4d4d4d">Reason: {{ n.reason }}</div>
+                        </sc-if>
+                        <sc-if value="{{ n.isNote }}" hint-placeholder-val="{{ false }}">
+                          <div style="color: #4d4d4d">{{ n.detail }}</div>
+                        </sc-if>
+                        <div style="color: #666666; font-size: 12px">{{ n.time }} call · {{ n.ago }}</div>
+                        <sc-if value="{{ n.canReview }}" hint-placeholder-val="{{ false }}">
+                          <div><button type="button" class="btn-primary" onClick="{{ n.review }}" style="margin-top: 4px; height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Review</button></div>
+                        </sc-if>
+                        <sc-if value="{{ n.canReassign }}" hint-placeholder-val="{{ false }}">
+                          <div><button type="button" class="btn-secondary" onClick="{{ n.reassign }}" style="margin-top: 4px; height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Reassign</button></div>
+                        </sc-if>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+            </sc-if>
+          </div>
+
+          <div style="position: relative">
+            <button type="button" class="btn-secondary" aria-label="Your account" aria-expanded="{{ profileOpen }}" onClick="{{ toggleProfile }}" style="height: 40px; padding: 0 10px 0 4px; display: flex; align-items: center; gap: 8px; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">
+              <img src="avatars/4c2221962f5bda25c4b3c678b9831c0b.svg" alt="" width="30" height="30" style="display: block; border-radius: 999px">
+              <span>Ved</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; top: 48px; right: 0; z-index: 20; width: 248px; box-sizing: border-box; padding: 8px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 8px -4px rgba(0,0,0,0.04), 0 16px 24px -8px rgba(0,0,0,0.12); display: flex; flex-direction: column">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 12px; border-bottom: 1px solid #eaeaea; margin-bottom: 8px">
+                  <img src="avatars/4c2221962f5bda25c4b3c678b9831c0b.svg" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+                  <div style="display: flex; flex-direction: column">
+                    <span style="font-weight: 600">Ved</span>
+                    <span style="color: #666666; font-size: 12px">Team Lead, 5 analysts</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-item" onClick="{{ logout }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">
+                  <span>Log out</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"></path></svg>
+                </button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Sections" style="display: flex; gap: 24px; padding: 0 24px">
+        <button type="button" aria-current="{{ overviewCurrent }}" onClick="{{ showOverview }}" style="height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ overviewLine }}; background: transparent; color: {{ overviewInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Overview</button>
+        <button type="button" aria-current="{{ teamCurrent }}" onClick="{{ showTeam }}" style="height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ teamLine }}; background: transparent; color: {{ teamInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Team board</button>
+        <button type="button" aria-current="{{ reviewCurrent }}" onClick="{{ showReview }}" style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ reviewLine }}; background: transparent; color: {{ reviewInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><span>Review queue</span><sc-if value="{{ hasToReview }}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600">{{ toReviewCount }}</span></sc-if></button>
+        <button type="button" aria-current="{{ finalCurrent }}" onClick="{{ showFinal }}" style="height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ finalLine }}; background: transparent; color: {{ finalInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Today’s final view</button>
+        <button type="button" aria-current="{{ dataCurrent }}" onClick="{{ showData }}" style="height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ dataLine }}; background: transparent; color: {{ dataInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Company data</button>
+        <button type="button" aria-current="{{ historyCurrent }}" aria-label="History" title="History" onClick="{{ showHistory }}" style="margin-left: auto; display: flex; align-items: center; height: 40px; padding: 0 4px; border: 0; border-bottom: 2px solid {{ historyLine }}; background: transparent; color: {{ historyInk }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"></path></svg></button>
+      </nav>
+      <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+        <nav aria-label="Review queue by analyst" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 24px; border-top: 1px solid #eaeaea; background: #fafafa">
+          <sc-for list="{{ reviewTabs }}" as="p" hint-placeholder-count="5">
+            <button type="button" aria-current="{{ p.current }}" onClick="{{ p.pick }}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 5px; border: 1px solid {{ p.border }}; border-radius: 999px; background: {{ p.bg }}; color: {{ p.ink }}; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">
+              <img src="{{ p.avatar }}" alt="" width="26" height="26" style="display: block; border-radius: 999px">
+              <span>{{ p.name }}</span>
+              <sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #ffdd99; color: #3d2200; font-size: 11px; line-height: 18px; font-weight: 600">{{ p.count }}</span></sc-if>
+            </button>
+          </sc-for>
+        </nav>
+      </sc-if>
+    </header>
+
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+      <main style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Good morning, Ved</h1>
+            <p style="margin: 0; font-size: 16px; color: #171717">Your team has 8 earnings calls today. {{ vedLine }}</p>
+            <p style="margin: 0; color: #666666">Abhishek is on planned leave.{{ absentText }} Market opens 09:15. Sample schedule, times in IST.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+            <button type="button" class="btn-primary" disabled="{{ aiDisabled }}" onClick="{{ startAi }}" style="height: 36px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; opacity: {{ aiOpacity }}; cursor: {{ aiCursor }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path></svg>
+              <span>AI assign</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <input type="search" aria-label="Search today's calls" placeholder="Search company, ticker, sector or analyst" value="{{ query }}" onChange="{{ setQuery }}" style="flex: 1 1 280px; max-width: 420px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+          <div role="group" aria-label="Filter by status" style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ summary }}" as="f" hint-placeholder-count="7">
+              <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid {{ f.border }}; border-radius: 6px; background: {{ f.bg }}; color: {{ f.ink }}; font-family: inherit; font-size: 13px; cursor: pointer"><span>{{ f.label }}</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{ f.value }}</span></button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="position: relative; display: flex; justify-content: flex-end; margin-bottom: -16px; padding-right: 20px">
+          <button type="button" class="btn-secondary" aria-haspopup="true" aria-expanded="{{ sortOpen }}" onClick="{{ toggleSort }}" style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer"><span>Sort</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{ sortOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; right: 20px; top: 38px; z-index: 20; width: 280px; box-sizing: border-box; padding: 6px; background: #ffffff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 16px 24px -8px rgba(0,0,0,0.16)">
+              <sc-for list="{{ orders }}" as="d" hint-placeholder-count="2">
+                <button type="button" class="btn-item" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+                  <span aria-hidden="true" style="flex: 0 0 14px; font-weight: 600">{{ d.tick }}</span>
+                  <span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ d.label }}</span><span style="color: #666666; font-size: 12px; line-height: 16px">{{ d.help }}</span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 20px; background: #fafafa; border-bottom: 1px solid #eaeaea; border-radius: 12px 12px 0 0; color: #666666; font-size: 12px; font-weight: 500">
+            <span style="flex: 0 0 72px">Time</span>
+            <span style="flex: 2 1 200px">Company</span>
+            <span style="flex: 1 1 130px">Analyst</span>
+            <span style="flex: 3 1 280px">Status</span>
+            <span style="flex: 0 0 104px; text-align: right">Action</span>
+          </div>
+
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 72px; box-sizing: border-box; padding: 12px 20px; border-bottom: 1px solid #f2f2f2">
+              <span style="flex: 0 0 72px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13px"><span>{{ r.time }}</span><sc-if value="{{ r.isLive }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 4px; background: #b3141a; color: #ffffff; font-family: Geist, Arial, sans-serif; font-size: 11px; font-weight: 600">Live</span></sc-if></span>
+              <div style="flex: 2 1 200px; display: flex; flex-direction: column">
+                <span style="font-weight: 500">{{ r.name }}</span>
+                <span style="color: #666666; font-size: 12px"><span style="font-family: inherit; font-variant-numeric: tabular-nums">{{ r.ticker }}</span> · {{ r.sector }}</span>
+              </div>
+              <div style="flex: 1 1 130px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                <sc-if value="{{ r.hasAnalyst }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ r.avatar }}" alt="" width="28" height="28" style="display: block; border-radius: 999px">
+                  <span>{{ r.analyst }}</span>
+                </sc-if>
+                <sc-if value="{{ r.isUnassigned }}" hint-placeholder-val="{{ true }}">
+                  <span style="color: #666666">No one yet</span>
+                </sc-if>
+                <sc-if value="{{ r.hasCover }}" hint-placeholder-val="{{ false }}"><span style="flex: 1 0 100%; color: #666666; font-size: 12px">Cover: {{ r.cover }}</span></sc-if>
+              </div>
+              <div style="flex: 3 1 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+                  <sc-if value="{{ r.hasPriority }}" hint-placeholder-val="{{ false }}"><span style="padding: 1px 8px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 12px; font-weight: 600">Priority {{ r.priority }}</span></sc-if>
+                  <sc-for list="{{ r.signals }}" as="g" hint-placeholder-count="2"><span style="padding: 1px 8px; border-radius: 999px; background: {{ g.fill }}; color: {{ g.ink }}; font-size: 12px; font-weight: 500">{{ g.label }}</span></sc-for>
+                  <span style="color: #666666; font-size: 12px">{{ r.signalNote }}</span>
+                </div>
+                <sc-if value="{{ r.isUnassigned }}" hint-placeholder-val="{{ true }}">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #f2f2f2; color: #4d4d4d; font-size: 12px; font-weight: 500">Unassigned</span>
+                  <sc-if value="{{ r.wasTakenBack }}" hint-placeholder-val="{{ false }}">
+                    <span style="color: #666666; font-size: 12px">Taken back from {{ r.takenFrom }}</span>
+                  </sc-if>
+                </sc-if>
+                <sc-if value="{{ r.inReview }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; padding: 2px 10px; border-radius: 999px; background: {{ r.reviewFill }}; color: {{ r.reviewInk }}; font-size: 12px; font-weight: 600">{{ r.reviewLabel }}</span>
+                  <span style="color: #4d4d4d; font-size: 12px">{{ r.reviewNote }}</span>
+                </sc-if>
+                <sc-if value="{{ r.isPending }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #fff4d6; color: #8a4b00; font-size: 12px; font-weight: 500"><span class="pulse" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #c27400; animation: deskPulse 1.4s ease-in-out infinite"></span>Awaiting response</span>
+                  <span style="color: #666666; font-size: 12px">Request sent to {{ r.analyst }} · {{ r.ago }}</span>
+                </sc-if>
+                <sc-if value="{{ r.isAccepted }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #e6f6e9; color: #1a6b2c; font-size: 12px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>Accepted</span>
+                  <span style="color: #666666; font-size: 12px">{{ r.analyst }} is covering this call</span>
+                </sc-if>
+                <sc-if value="{{ r.isRejected }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #ffebec; color: #c4161c; font-size: 12px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Rejected</span>
+                  <span style="color: #4d4d4d; font-size: 12px">Reason: {{ r.reason }}</span>
+                </sc-if>
+              </div>
+              <div style="position: relative; flex: 0 0 104px; display: flex; justify-content: flex-end">
+                <sc-if value="{{ r.showAssign }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="btn-primary" aria-expanded="{{ r.menuOpen }}" onClick="{{ r.toggle }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Assign</button>
+                </sc-if>
+                <sc-if value="{{ r.isRejected }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" class="btn-primary" aria-expanded="{{ r.menuOpen }}" onClick="{{ r.toggle }}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Reassign</button>
+                </sc-if>
+                <sc-if value="{{ r.inReview }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{ r.review }}" style="height: 36px; padding: 0 14px; border: 1px solid {{ r.reviewBorder }}; border-radius: 6px; background: {{ r.reviewBg }}; color: {{ r.reviewText }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ r.reviewCta }}</button>
+                </sc-if>
+                <sc-if value="{{ r.showChange }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" class="btn-secondary" aria-expanded="{{ r.menuOpen }}" onClick="{{ r.toggle }}" style="height: 36px; padding: 0 14px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Change</button>
+                </sc-if>
+
+                <sc-if value="{{ r.menuOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position: absolute; right: 0; top: {{ r.menuTop }}; bottom: {{ r.menuBottom }}; z-index: 20; width: 264px; box-sizing: border-box; padding: 8px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 8px -4px rgba(0,0,0,0.04), 0 16px 24px -8px rgba(0,0,0,0.12); display: flex; flex-direction: column">
+                    <span style="padding: 4px 8px 8px; color: #666666; font-size: 12px">{{ r.menuTitle }}</span>
+                    <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="5">
+                      <button type="button" class="btn-item" disabled="{{ o.disabled }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: {{ o.ink }}; font-family: inherit; font-size: 14px; text-align: left; cursor: {{ o.cursor }}">
+                        <img src="{{ o.avatar }}" alt="" width="28" height="28" style="display: block; border-radius: 999px; opacity: {{ o.fade }}">
+                        <span style="flex: 1 1 auto">{{ o.name }}</span>
+                        <span style="color: {{ o.noteColor }}; font-size: 12px">{{ o.note }}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{ r.showChange }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #eaeaea; display: flex; flex-direction: column">
+                        <button type="button" class="btn-item" onClick="{{ r.askTakeBack }}" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #c4161c; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>
+                          <span>Take back from {{ r.analyst }}</span>
+                        </button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 24px; color: #666666">
+              <span>No calls match.</span>
+              <button type="button" class="btn-secondary" onClick="{{ clearSearch }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; cursor: pointer">Clear search and filters</button>
+            </div>
+          </sc-if>
+        </div>
+      </main>
+    </sc-if>
+
+    <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+      <main style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Your team, Ved</h1>
+            <p style="margin: 0; color: #666666">{{ presentText }} {{ unassignedText }}</p>
+          </div>
+          <sc-if value="{{ hasUnassigned }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn-primary" onClick="{{ showOverview }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Assign calls</button>
+          </sc-if>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: start">
+          <sc-for list="{{ members }}" as="m" hint-placeholder-count="5">
+            <section aria-label="{{ m.name }}" style="min-height: 480px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 12px; background: {{ m.columnBg }}; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <img src="{{ m.avatar }}" alt="" width="40" height="40" style="display: block; border-radius: 999px; opacity: {{ m.fade }}">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px">
+                  <h2 style="margin: 0; font-size: 14px; font-weight: 600">{{ m.name }}</h2>
+                  <sc-if value="{{ m.present }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; color: #1a6b2c; font-size: 12px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #1a6b2c"></span>In today</span>
+                  </sc-if>
+                  <sc-if value="{{ m.onLeave }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding: 0 8px; border-radius: 999px; background: #fff4d6; color: #8a4b00; font-size: 12px; font-weight: 500">Planned leave</span>
+                  </sc-if>
+                  <sc-if value="{{ m.absent }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding: 0 8px; border-radius: 999px; background: #ffebec; color: #c4161c; font-size: 12px; font-weight: 600">Absent today</span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ m.hasMenu }}" hint-placeholder-val="{{ true }}">
+                  <div style="position: relative; margin-left: auto">
+                    <button type="button" class="btn-secondary" aria-label="More actions for {{ m.name }}" aria-expanded="{{ m.menuOpen }}" onClick="{{ m.toggleMenu }}" style="width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #171717; font-size: 18px; line-height: 18px; cursor: pointer">⋯</button>
+                    <sc-if value="{{ m.menuOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position: absolute; right: 0; top: 36px; z-index: 20; width: 180px; padding: 6px; background: #ffffff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 16px 24px -8px rgba(0,0,0,0.16)">
+                        <button type="button" class="btn-item" onClick="{{ m.menuAction }}" style="width: 100%; min-height: 36px; padding: 0 8px; text-align: left; border: 0; border-radius: 6px; background: transparent; color: #171717; font-family: inherit; font-size: 14px; cursor: pointer">{{ m.menuLabel }}</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ m.present }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="color: #4d4d4d; font-size: 12px">{{ m.progress }}</span>
+                  <div aria-hidden="true" style="display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: #ebebeb">
+                    <span style="width: {{ m.accW }}; background: #297a3a"></span>
+                    <span style="width: {{ m.pendW }}; background: #f5a623"></span>
+                    <span style="width: {{ m.rejW }}; background: #c4161c"></span>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ m.absent }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 16px 12px; border: 1px dashed #c9c9c9; border-radius: 8px; color: #4d4d4d; text-align: center">Marked absent. No calls can be assigned until marked present.</p>
+              </sc-if>
+              <sc-if value="{{ m.onLeave }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 16px 12px; border: 1px dashed #c9c9c9; border-radius: 8px; color: #4d4d4d; text-align: center">Leave approved in advance. No calls can be assigned today.</p>
+              </sc-if>
+              <sc-if value="{{ m.idle }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 16px 12px; border: 1px dashed #c9c9c9; border-radius: 8px; color: #666666; text-align: center">No calls yet. Free to take one.</p>
+              </sc-if>
+
+              <sc-for list="{{ m.cards }}" as="k" hint-placeholder-count="1">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; background: #ffffff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 2px rgba(0,0,0,0.04)">
+                  <span style="font-family: inherit; font-variant-numeric: tabular-nums; color: #666666; font-size: 12px">{{ k.time }}</span>
+                  <span style="font-weight: 500">{{ k.company }}</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ k.progress }}" as="q" hint-placeholder-count="2"><span style="padding: 2px 8px; border-radius: 999px; background: {{ q.bg }}; color: {{ q.ink }}; font-size: 11px; font-weight: 600">{{ q.label }}</span></sc-for></div>
+                  <div style="flex: 1 0 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+                    <sc-if value="{{ k.hasFrom }}" hint-placeholder-val="{{ false }}"><span style="color: #666666; font-size: 12px">Handed over from {{ k.from }}</span></sc-if>
+                    <button type="button" class="btn-secondary" aria-expanded="{{ k.editing }}" onClick="{{ k.edit }}" style="min-height: 28px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; text-align: left">{{ k.editLabel }}</button>
+                    <sc-if value="{{ k.editing }}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid #eaeaea; border-radius: 8px; background: #fafafa; color: #171717">
+                        <span style="font-size: 12px; font-weight: 600">Priority (1 is first)</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{ k.priorities }}" as="n" hint-placeholder-count="3"><button type="button" aria-pressed="{{ n.on }}" disabled="{{ n.disabled }}" onClick="{{ n.pick }}" style="min-height: 30px; padding: 0 10px; border: 1px solid {{ n.border }}; border-radius: 999px; background: {{ n.bg }}; color: {{ n.ink }}; opacity: {{ n.fade }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ n.label }}</button></sc-for></div>
+                        <span style="font-size: 12px; font-weight: 600">Covering colleague</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{ k.covers }}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{ v.on }}" disabled="{{ v.disabled }}" onClick="{{ v.pick }}" style="min-height: 30px; padding: 0 10px; border: 1px solid {{ v.border }}; border-radius: 999px; background: {{ v.bg }}; color: {{ v.ink }}; opacity: {{ v.fade }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ v.label }}</button></sc-for></div>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ k.hasStage }}" hint-placeholder-val="{{ false }}">
+                    <span style="color: #4d4d4d; font-size: 12px">{{ k.stage }}</span>
+                  </sc-if>
+<sc-if value="{{ k.isPending }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding: 2px 10px; border-radius: 999px; background: #fff4d6; color: #8a4b00; font-size: 12px; font-weight: 500">Awaiting response</span>
+                  </sc-if>
+                  <sc-if value="{{ k.isAccepted }}" hint-placeholder-val="{{ true }}">
+                    <span style="padding: 2px 10px; border-radius: 999px; background: #e6f6e9; color: #1a6b2c; font-size: 12px; font-weight: 500">Accepted</span>
+                  </sc-if>
+                  <sc-if value="{{ k.isRejected }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding: 2px 10px; border-radius: 999px; background: #ffebec; color: #c4161c; font-size: 12px; font-weight: 500">Rejected</span>
+                    <span style="color: #4d4d4d; font-size: 12px">{{ k.reason }}</span>
+                    <button type="button" class="btn-secondary" onClick="{{ k.change }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Reassign</button>
+                  </sc-if>
+                  <sc-if value="{{ k.canReview }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="btn-primary" onClick="{{ k.review }}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Review</button>
+                  </sc-if>
+                  <sc-if value="{{ k.canRevert }}" hint-placeholder-val="{{ true }}">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                      <button type="button" class="btn-secondary" onClick="{{ k.change }}" style="height: 32px; padding: 0 10px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Change</button>
+                      <button type="button" class="btn-secondary" onClick="{{ k.takeBack }}" style="height: 32px; padding: 0 10px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #c4161c; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Take back</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </section>
+          </sc-for>
+        </div>
+      </main>
+    </sc-if>
+
+    <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="Review" assignments="{{ assignmentMap }}" priority="{{ priorityMap }}" work="{{ workMap }}" open-id="{{ reviewId }}" on-open="{{ selectReview }}" on-decide="{{ decide }}" analyst="{{ reviewWho }}" on-history="{{ viewInHistory }}" hint-size="100%,760px"></dc-import>
+    </sc-if>
+    <sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="FinalView" priority="{{ priorityMap }}" work="{{ workMap }}" hint-size="100%,760px"></dc-import>
+    </sc-if>
+    <sc-if value="{{ isData }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="CompanyData" work="{{ workMap }}" priority="{{ priorityMap }}" hint-size="100%,760px"></dc-import>
+    </sc-if>
+    <sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="History" work="{{ workMap }}" on-review="{{ openReview }}" focus="{{ historyFocus }}" hint-size="100%,760px"></dc-import>
+    </sc-if>
+
+    <sc-if value="{{ aiWorking }}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 30; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4)">
+        <section role="dialog" aria-modal="true" aria-label="Preparing assignment plan" style="width: 100%; max-width: 420px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 24px 32px -8px rgba(0,0,0,0.16)">
+          <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">Preparing your plan, Ved</h2>
+          <div role="status" style="display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{ aiSteps }}" as="t" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 10px; color: {{ t.ink }}">
+                <sc-if value="{{ t.done }}" hint-placeholder-val="{{ false }}">
+                  <span style="width: 18px; height: 18px; border-radius: 999px; background: #1a6b2c; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>
+                </sc-if>
+                <sc-if value="{{ t.waiting }}" hint-placeholder-val="{{ true }}">
+                  <span class="pulse" aria-hidden="true" style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 999px; border: 2px solid #c9c9c9; animation: deskPulse 1.4s ease-in-out infinite"></span>
+                </sc-if>
+                <span>{{ t.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; justify-content: flex-end">
+            <button type="button" class="btn-secondary" onClick="{{ closeAi }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Cancel</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ aiReview }}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 30; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4)">
+        <section role="dialog" aria-modal="true" aria-label="AI assignment plan" style="width: 100%; max-width: 920px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 24px 32px -8px rgba(0,0,0,0.16)">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px 16px; border-bottom: 1px solid #eaeaea">
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">Review the AI plan</h2>
+            <p style="margin: 0; color: #666666">Ved, nothing is sent until you confirm. Click another face to change a pick, or the selected one to leave that call out.</p>
+            <p style="margin: 0; color: #666666; font-size: 12px">Sample HR records. Calls assumed 60 minutes, with at least a 60 minute break. Abhishek is on planned leave and is not considered.{{ absentText }} Each call also gets a covering colleague (next best match), editable on Team board.</p>
+          </div>
+
+          <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto">
+            <sc-for list="{{ planRows }}" as="p" hint-placeholder-count="8">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 24px; border-bottom: 1px solid #f2f2f2">
+                <span style="flex: 0 0 48px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13px">{{ p.time }}</span>
+                <span style="flex: 0 0 140px; font-weight: 500">{{ p.company }}</span>
+                <div role="group" aria-label="{{ p.company }}" style="flex: 0 0 auto; display: flex; gap: 4px">
+                  <sc-for list="{{ p.faces }}" as="f" hint-placeholder-count="4">
+                    <button type="button" aria-label="{{ f.label }}" title="{{ f.label }}" aria-pressed="{{ f.selected }}" disabled="{{ f.disabled }}" onClick="{{ f.pick }}" style="width: 40px; height: 40px; padding: 3px; border: 2px solid {{ f.ring }}; border-radius: 999px; background: #ffffff; opacity: {{ f.fade }}; cursor: {{ f.cursor }}">
+                      <img src="{{ f.avatar }}" alt="" width="30" height="30" style="display: block; border-radius: 999px">
+                    </button>
+                  </sc-for>
+                </div>
+                <div style="flex: 1 1 260px; display: flex; flex-direction: column">
+                  <span style="font-weight: 500; color: {{ p.headInk }}">{{ p.head }}</span>
+                  <span style="color: #666666; font-size: 12px">{{ p.why }}</span>
+                </div>
+                <span style="flex: 0 0 72px; text-align: right; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13px">{{ p.match }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px; border-top: 1px solid #eaeaea">
+            <sc-for list="{{ planPeople }}" as="w" hint-placeholder-count="4">
+              <div style="flex: 1 1 180px; display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid #eaeaea; border-radius: 8px">
+                <img src="{{ w.avatar }}" alt="" width="28" height="28" style="display: block; border-radius: 999px">
+                <div style="display: flex; flex-direction: column">
+                  <span style="font-weight: 500">{{ w.name }}</span>
+                  <span style="font-family: inherit; font-variant-numeric: tabular-nums; color: #4d4d4d; font-size: 12px">{{ w.times }}</span>
+                  <span style="color: #666666; font-size: 12px">{{ w.rest }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 24px; background: #fafafa; border-top: 1px solid #eaeaea">
+            <button type="button" class="btn-secondary" onClick="{{ closeAi }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Cancel</button>
+            <button type="button" class="btn-primary" disabled="{{ sendDisabled }}" onClick="{{ sendPlan }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ sendLabel }}</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ guideOpen }}" hint-placeholder-val="{{ false }}">
+      <div role="group" aria-label="Presenter guide, not part of the product" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 25; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; background: #fff7d1; border: 1.5px dashed #b08900; border-radius: 999px; box-shadow: 0 8px 20px -8px rgba(0,0,0,0.3); white-space: nowrap">
+        <span style="margin-right: 8px; color: #6b5300; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Presenter guide</span>
+        <sc-for list="{{ guideStates }}" as="g" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: {{ g.bg }}; color: {{ g.ink }}; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ g.label }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ handOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,0.4)">
+        <section role="dialog" aria-modal="true" aria-label="{{ hand.title }}" style="width: 100%; max-width: 640px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 12px">
+          <div style="padding: 20px 24px 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #eaeaea">
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{ hand.title }}</h2>
+            <p style="margin: 0; color: #4d4d4d">{{ hand.body }}</p>
+            <sc-if value="{{ hand.hasCalls }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-weight: 600">Move all to</span><sc-for list="{{ hand.all }}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{ v.on }}" disabled="{{ v.disabled }}" onClick="{{ v.pick }}" style="min-height: 30px; padding: 0 10px; border: 1px solid {{ v.border }}; border-radius: 999px; background: {{ v.bg }}; color: {{ v.ink }}; opacity: {{ v.fade }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ v.label }}</button></sc-for></div>
+            </sc-if>
+          </div>
+          <div style="overflow-y: auto; padding: 4px 24px">
+            <sc-for list="{{ hand.calls }}" as="h" hint-placeholder-count="2">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #f2f2f2">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-weight: 600">{{ h.time }} · {{ h.company }}</span><span style="color: #666666; font-size: 12px">{{ h.carries }}</span></div>
+                <div role="group" aria-label="New owner for {{ h.company }}" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ h.options }}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{ v.on }}" disabled="{{ v.disabled }}" onClick="{{ v.pick }}" style="min-height: 30px; padding: 0 10px; border: 1px solid {{ v.border }}; border-radius: 999px; background: {{ v.bg }}; color: {{ v.ink }}; opacity: {{ v.fade }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ v.label }}</button></sc-for></div>
+                <sc-if value="{{ h.hasWarning }}" hint-placeholder-val="{{ false }}"><span style="color: #8a4b00; font-size: 12px">{{ h.warning }}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid #eaeaea">
+            <button type="button" class="btn-secondary" onClick="{{ hand.cancel }}" style="height: 32px; padding: 0 12px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Cancel</button>
+            <button type="button" class="btn-primary" onClick="{{ hand.confirm }}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ hand.cta }}</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 30; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4)">
+        <section role="dialog" aria-modal="true" aria-label="{{ modal.title }}" style="width: 100%; max-width: 420px; overflow: hidden; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 24px 32px -8px rgba(0,0,0,0.16)">
+          <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px">
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">{{ modal.title }}</h2>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #eaeaea; border-radius: 8px">
+              <img src="{{ modal.avatar }}" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+              <div style="display: flex; flex-direction: column">
+                <span style="font-weight: 500">{{ modal.person }}</span>
+                <span style="color: #666666; font-size: 12px">{{ modal.personNote }}</span>
+              </div>
+              <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end">
+                <span style="font-weight: 500">{{ modal.company }}</span>
+                <span style="font-family: inherit; font-variant-numeric: tabular-nums; color: #666666; font-size: 12px">{{ modal.time }} IST</span>
+              </div>
+            </div>
+            <p style="margin: 0; color: #4d4d4d">{{ modal.body }}</p>
+            <sc-if value="{{ modal.isSend }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-weight: 600">Covering colleague <span style="font-weight: 400; color: #666666">takes over if {{ modal.person }} is away</span></span>
+                <div role="group" aria-label="Covering colleague" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ modal.covers }}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{ v.on }}" disabled="{{ v.disabled }}" onClick="{{ v.pick }}" style="min-height: 30px; padding: 0 10px; border: 1px solid {{ v.border }}; border-radius: 999px; background: {{ v.bg }}; color: {{ v.ink }}; opacity: {{ v.fade }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ v.label }}</button></sc-for></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ modal.hasClash }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="display: flex; gap: 10px; padding: 10px 12px; border-radius: 6px; background: #fff4d6; color: #8a4b00">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 16px; margin-top: 2px"><path d="M12 3L2 20h20zM12 10v4M12 17h.01"></path></svg>
+                <span>{{ modal.clash }}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ modal.hasWarning }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 10px 12px; border-radius: 6px; background: #fff4d6; color: #8a4b00">{{ modal.warning }}</p>
+            </sc-if>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 24px; background: #fafafa; border-top: 1px solid #eaeaea">
+            <button type="button" class="btn-secondary" onClick="{{ cancelConfirm }}" style="height: 36px; padding: 0 16px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Cancel</button>
+            <sc-if value="{{ modal.isSend }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="btn-primary" onClick="{{ confirmAction }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ modal.cta }}</button>
+            </sc-if>
+            <sc-if value="{{ modal.isTakeBack }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="btn-danger" onClick="{{ confirmAction }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #c4161c; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ modal.cta }}</button>
+            </sc-if>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 40; background: #fafafa">
+    <dc-import name="Messenger" me="{{ chatMe }}" messages="{{ messages }}" seen="{{ seen }}" on-send="{{ sendMessage }}" on-seen="{{ markSeen }}" on-back="{{ closeChat }}" hint-size="100%,900px"></dc-import>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","options":["mixed","accept","reject"],"default":"mixed","tsType":"string"},"delay":{"editor":"range","min":2,"max":30,"step":1,"unit":"s","default":6},"scene":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.blank();
+    const day = props.preload;
+    if (day) {
+      const now = Date.now();
+      Object.assign(this.state, day, { now: now, clockStart: now - (day.clockAt - 8 * 60 * 60) * 1000 });
+    }
+  }
+
+  blank() {
+    return { screen: 'login', tab: 'overview', work: this.peerWork(), reviewWho: 'Ram', historyFocus: '', seeded: false,assignments: {}, declined: {}, takenBack: {}, absent: {}, priority: {}, order: 'priority', staffMenu: null, handover: null, cardEdit: null, notifications: [], openMenu: null, notifOpen: false, profileOpen: false, confirm: null, ai: null, sent: 0, rejects: 0, now: Date.now(), clockStart: Date.now(), chatOpen: false, messages: this.seedMessages(), seen: {}, reviewId: null, query: '', filter: 'all' };
+  }
+
+  // sample notes carried over from yesterday, so each analyst has a queue to review
+  peerWork() {
+    const row = (label, actual, expected, call, gap) => ({ label: label, actual: actual, expected: expected, call: call, gap: gap });
+    const note = (analyst, company, verdict, outcome, rows, text, at) => ({
+      done1: true, done2: true,
+      final: { status: 'submitted', round: 1, report: { part: 'final', analyst: analyst, company: company, time: 'yesterday', verdict: verdict, outcome: outcome, confidence: 'Fairly sure', flags: [], rows: rows, guidance: [{ item: 'Full-year outlook', before: 'As last quarter', now: 'As last quarter', change: 'Held' }], remarks: [], remarksNote: 'Sample note with made-up figures.', sourceLabel: '', sourceUrl: '', quality: '', verified: rows.length, corrections: [], note: text, watch: 'Whether it repeats next quarter.' } },
+      log: [{ at: at, who: analyst, kind: 'submitted', part: 'final', text: '' }]
+    });
+    return {
+      p_titan: note('Shyam', 'Titan', 'Beat', 'View strengthened', [row('Revenue', '₹18,400 cr*', '₹17,600 cr', 'Beat', '+4.5%'), row('Net profit', '₹1,310 cr*', '₹1,240 cr', 'Beat', '+5.6%')], 'Sample note. Demand was stronger than expected across jewellery.', 27600),
+      p_sun: note('Geeta', 'Sun Pharma', 'Mixed', 'View unchanged', [row('Revenue', '₹14,900 cr*', '₹14,700 cr', 'In line', ''), row('Net profit', '₹3,000 cr*', '₹3,180 cr', 'Miss', '-5.7%')], 'Sample note. Sales as expected, profit short on higher costs.', 27700),
+      p_tata: note('Sita', 'Tata Steel', 'Miss', 'Under review', [row('Revenue', '₹53,100 cr*', '₹55,000 cr', 'Miss', '-3.5%'), row('Operating margin', '12.1%*', '13.0% to 13.8%', 'Miss', '-0.9 points')], 'Sample note. Margin pressure; view put under review.', 27800)
+    };
+  }
+
+  seedMessages() {
+    const m = (seq, chat, from, time, text) => ({ seq: seq, chat: chat, from: from, at: time, text: text });
+    return [
+      m(1, 'group', 'auto', 27000, 'Abhishek is on planned leave today.'),
+      m(2, 'group', 'Ved', 27300, 'Morning, team. Eight calls today. Requests and replies will show up here on their own.'),
+      m(3, 'Ram|Ved', 'Ved', 27900, 'Ram, tell me early if anything in a release looks off.'),
+      m(4, 'Ram|Sita', 'Sita', 28500, 'Ram, shout if you want a second pair of eyes on any numbers today.')
+    ];
+  }
+
+  // demo clock: the day starts at 09:45 when the prototype is opened
+  clockSeconds() {
+    return 8 * 60 * 60 + Math.floor((Date.now() - this.state.clockStart) / 1000);
+  }
+
+  // returns the message list with new entries added
+  posted(items) {
+    const base = this.state.messages;
+    const at = this.clockSeconds();
+    return base.concat(items.map((m, i) => Object.assign({ seq: base.length + i + 1, at: at }, m)));
+  }
+
+  // an automatic update for the team group chat
+  update(actor, text, lines) {
+    return { chat: 'group', from: 'auto', actor: actor, text: text, lines: lines || [] };
+  }
+
+  callName(id) {
+    const c = this.companies().filter((x) => x.id === id)[0];
+    return c.name + ' (' + c.time + ')';
+  }
+
+  // personal conflicts are not repeated to the whole team
+  groupReason(reason) {
+    if (/conflict of interest|hold a position/i.test(reason)) return 'Reason shared with Ved only.';
+    const text = String(reason).trim();
+    return 'Reason: ' + text + (/[.!?]$/.test(text) ? '' : '.');
+  }
+
+  unreadFor(s, me) {
+    const seen = s.seen[me] || {};
+    return s.messages.filter((m) => (m.chat === 'group' || m.chat.split('|').indexOf(me) !== -1) && m.seq > (seen[m.chat] || 0) && m.from !== me && m.actor !== me).length;
+  }
+
+  sendMessage(from, chat, text) {
+    this.setState({ messages: this.posted([{ chat: chat, from: from, text: text }]) });
+  }
+
+  markSeen(me, chats) {
+    const mine = Object.assign({}, this.state.seen[me] || {});
+    chats.forEach((chat) => { mine[chat] = this.state.messages.filter((m) => m.chat === chat).reduce((n, m) => Math.max(n, m.seq), 0); });
+    this.setState({ seen: Object.assign({}, this.state.seen, { [me]: mine }) });
+  }
+
+  hr() {
+    return {
+      Ram: { accuracy: 84, onTime: 92, fit: { 'IT services': 95, 'Electronics manufacturing': 60 }, history: { infy: 6, wipro: 4, hcl: 3 } },
+      Shyam: { accuracy: 79, onTime: 86, fit: { 'Consumer goods': 90, 'Paints': 85, 'IT services': 45 }, history: { marico: 5, asian: 4 } },
+      Sita: { accuracy: 88, onTime: 95, fit: { 'Metals': 94, 'Electronics manufacturing': 80, 'Paints': 55 }, history: { jsw: 7, dixon: 3 } },
+      Geeta: { accuracy: 82, onTime: 89, fit: { 'Pharma': 93, 'Consumer goods': 65, 'Paints': 70, 'IT services': 55 }, history: { cipla: 6, asian: 2 } }
+    };
+  }
+
+  fitOf(name, c) {
+    const h = this.hr()[name];
+    const sector = h.fit[c.sector] || 30;
+    const quarters = h.history[c.id] || 0;
+    const score = Math.round(0.45 * sector + 0.2 * Math.min(quarters / 6, 1) * 100 + 0.2 * h.accuracy + 0.15 * h.onTime);
+    return { score: score, sector: sector, quarters: quarters, accuracy: h.accuracy, onTime: h.onTime };
+  }
+
+  minutes(time) {
+    const parts = time.split(':');
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+
+  heldTimes(s) {
+    const held = {};
+    this.people().forEach((p) => { held[p.name] = []; });
+    this.companies().forEach((c) => {
+      const a = s.assignments[c.id];
+      if (a && a.status !== 'rejected') held[a.analyst].push(this.minutes(c.time));
+    });
+    return held;
+  }
+
+  hasBreak(times, t) {
+    return times.every((x) => Math.abs(x - t) >= 120);
+  }
+
+  clashesFor(s, name, call) {
+    const t = this.minutes(call.time);
+    return this.companies().filter((c) => {
+      const a = s.assignments[c.id];
+      return c.id !== call.id && !!a && a.analyst === name && a.status !== 'rejected' && !this.hasBreak([this.minutes(c.time)], t);
+    });
+  }
+
+  clashText(s, name, call) {
+    const t = this.minutes(call.time);
+    const parts = this.clashesFor(s, name, call).map((c) => {
+      const gap = Math.abs(this.minutes(c.time) - t) - 60;
+      let effect = 'only a ' + gap + ' minute break';
+      if (gap === 0) effect = 'no break';
+      if (gap < 0) effect = 'overlapping calls';
+      return c.name + ' at ' + c.time + ' (' + effect + ')';
+    });
+    if (!parts.length) return '';
+    return 'Time clash: ' + name + ' already has ' + parts.join(' and ') + '.';
+  }
+
+  hasDeclined(s, id, name) {
+    const a = s.assignments[id];
+    return (s.declined[id] || []).indexOf(name) !== -1 || (!!a && a.status === 'rejected' && a.analyst === name);
+  }
+
+  openCalls(s) {
+    return this.companies().filter((c) => !s.assignments[c.id] || s.assignments[c.id].status === 'rejected');
+  }
+
+  planFor(s) {
+    const open = this.openCalls(s);
+    const staff = this.staff(s);
+    const held = this.heldTimes(s);
+    const options = open.map((c) => {
+      const t = this.minutes(c.time);
+      return { id: c.id, t: t, who: staff.filter((p) => !this.hasDeclined(s, c.id, p.name)).map((p) => ({ name: p.name, score: this.fitOf(p.name, c).score })) };
+    });
+    let best = {};
+    let bestTotal = -1;
+    const pick = {};
+    const walk = (i, total) => {
+      if (i === options.length) {
+        if (total > bestTotal) {
+          bestTotal = total;
+          best = Object.assign({}, pick);
+        }
+        return;
+      }
+      const o = options[i];
+      o.who.forEach((w) => {
+        const times = held[w.name];
+        if (!this.hasBreak(times, o.t)) return;
+        const load = times.length;
+        times.push(o.t);
+        pick[o.id] = w.name;
+        walk(i + 1, total + 1000 + w.score - load * 25);
+        times.pop();
+        delete pick[o.id];
+      });
+      walk(i + 1, total);
+    };
+    walk(0, 0);
+    return { stage: 'review', open: open.map((c) => c.id), picks: best };
+  }
+
+  sendPlan() {
+    const s = this.state;
+    if (!s.ai || s.ai.stage !== 'review') return;
+    const now = Date.now();
+    const delay = Number(this.props.delay || 6) * 1000;
+    const mode = this.props.outcome || 'mixed';
+    const list = this.reasons();
+    const assignments = Object.assign({}, s.assignments);
+    const declined = Object.assign({}, s.declined);
+    const takenBack = Object.assign({}, s.takenBack);
+    let k = 0;
+    let rejects = s.rejects;
+    const lines = [];
+    s.ai.open.forEach((id) => {
+      const name = s.ai.picks[id];
+      if (!name) return;
+      lines.push(this.callName(id) + ' → ' + name);
+      const prev = s.assignments[id];
+      if (prev && prev.status === 'rejected') declined[id] = (declined[id] || []).concat([prev.analyst]);
+      delete takenBack[id];
+      let outcome = k === 2 ? 'rejected' : 'accepted';
+      if (mode === 'accept') outcome = 'accepted';
+      if (mode === 'reject') outcome = 'rejected';
+      let reason = '';
+      if (outcome === 'rejected') {
+        reason = list[rejects % list.length];
+        rejects += 1;
+      }
+      // Ram is played by a real person, so Ram's requests always wait for an answer
+      const due = name === 'Ram' ? Infinity : now + delay + k * 1500;
+      const c = this.companies().filter((x) => x.id === id)[0];
+      const second = this.staff(s).filter((p) => p.name !== name && !this.hasDeclined(s, id, p.name)).sort((x, y) => this.fitOf(y.name, c).score - this.fitOf(x.name, c).score)[0];
+      assignments[id] = { analyst: name, status: 'pending', outcome: outcome, reason: reason, sentAt: now, due: due, backup: second ? second.name : '' };
+      k += 1;
+    });
+    const messages = k ? this.posted([this.update('Ved', 'Ved sent ' + k + (k === 1 ? ' request' : ' requests') + ' with AI assign.', lines)]) : s.messages;
+    this.setState({ assignments: assignments, declined: declined, takenBack: takenBack, ai: null, sent: s.sent + k, rejects: rejects, now: now, messages: messages });
+  }
+
+  togglePick(id, name) {
+    const ai = this.state.ai;
+    const picks = Object.assign({}, ai.picks);
+    if (picks[id] === name) delete picks[id];
+    else picks[id] = name;
+    this.setState({ ai: Object.assign({}, ai, { picks: picks }) });
+  }
+
+  planView(s) {
+    const empty = { rows: [], people: [], count: 0 };
+    if (!s.ai || s.ai.stage !== 'review') return empty;
+    const picks = s.ai.picks;
+    const companies = this.companies();
+    const staff = this.staff(s);
+    const held = this.heldTimes(s);
+    const timesFor = (name, skipId) => held[name].concat(companies.filter((c) => c.id !== skipId && picks[c.id] === name).map((c) => this.minutes(c.time)));
+    const rows = s.ai.open.map((id) => {
+      const c = companies.filter((x) => x.id === id)[0];
+      const t = this.minutes(c.time);
+      const chosen = picks[id];
+      const faces = staff.map((p) => {
+        const selected = chosen === p.name;
+        const declined = this.hasDeclined(s, id, p.name);
+        const clash = !this.hasBreak(timesFor(p.name, id), t);
+        const disabled = !selected && (declined || clash);
+        let label = p.name + ', match ' + this.fitOf(p.name, c).score;
+        if (disabled) label = p.name + (declined ? ', rejected this call' : ', no break around this time');
+        return { avatar: p.avatar, label: label, selected: selected, disabled: disabled, ring: selected ? '#006bff' : 'transparent', fade: selected ? '1' : disabled ? '0.2' : '0.55', cursor: disabled ? 'default' : 'pointer', pick: () => this.togglePick(id, p.name) };
+      });
+      let head = 'Left out';
+      let why = 'This call stays unassigned.';
+      let match = '';
+      let headInk = '#8a4b00';
+      if (chosen) {
+        const f = this.fitOf(chosen, c);
+        const usual = f.sector >= 60;
+        head = chosen + (usual ? ' · covers ' + c.sector.toLowerCase() : ' · outside usual sector');
+        headInk = usual ? '#171717' : '#8a4b00';
+        why = (f.quarters ? f.quarters + ' past quarters on this company' : 'New to this company') + ' · ' + f.accuracy + '% past accuracy · ' + f.onTime + '% notes on time';
+        match = f.score + '/100';
+      }
+      return { time: c.time, company: c.name, faces: faces, head: head, headInk: headInk, why: why, match: match };
+    });
+    const people = staff.map((p) => {
+      const times = timesFor(p.name, null).sort((a, b) => a - b);
+      const label = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      let rest = times.length === 1 ? 'One call' : 'No calls';
+      if (times.length > 1) {
+        const gaps = times.slice(1).map((m, i) => m - times[i] - 60);
+        const min = Math.min.apply(null, gaps);
+        rest = 'Shortest break ' + (min >= 60 ? Math.floor(min / 60) + 'h ' : '') + (min % 60) + 'm';
+      }
+      return { name: p.name, avatar: p.avatar, times: times.length ? times.map(label).join(', ') : '—', rest: rest };
+    });
+    const count = s.ai.open.filter((id) => !!picks[id]).length;
+    return { rows: rows, people: people, count: count };
+  }
+
+  companies() {
+    return [
+      { id: 'marico', time: '09:30', name: 'Marico', ticker: 'MARICO', sector: 'Consumer goods' },
+      { id: 'asian', time: '10:30', name: 'Asian Paints', ticker: 'ASIANPAINT', sector: 'Paints' },
+      { id: 'jsw', time: '11:30', name: 'JSW Steel', ticker: 'JSWSTEEL', sector: 'Metals' },
+      { id: 'cipla', time: '12:30', name: 'Cipla', ticker: 'CIPLA', sector: 'Pharma' },
+      { id: 'dixon', time: '14:00', name: 'Dixon Technologies', ticker: 'DIXON', sector: 'Electronics manufacturing' },
+      { id: 'wipro', time: '15:30', name: 'Wipro', ticker: 'WIPRO', sector: 'IT services' },
+      { id: 'hcl', time: '17:00', name: 'HCLTech', ticker: 'HCLTECH', sector: 'IT services' },
+      { id: 'infy', time: '18:00', name: 'Infosys', ticker: 'INFY', sector: 'IT services' }
+    ];
+  }
+
+  people() {
+    return [
+      { name: 'Ram', avatar: 'avatars/8764eec63e41b602a9571936e6eb4dc3.svg', leave: false },
+      { name: 'Shyam', avatar: 'avatars/597f21c5b4f67306e6c7f819a49b2362.svg', leave: false },
+      { name: 'Sita', avatar: 'avatars/14fd3bb186479b9003f3c5fdd422f125.svg', leave: false },
+      { name: 'Geeta', avatar: 'avatars/388392775c0dbd2cb4228f7baf3be7b1.svg', leave: false },
+      { name: 'Abhishek', avatar: 'avatars/a19db0db4a40ad2edf691254f0c895e4.svg', leave: true }
+    ];
+  }
+
+  person(name) {
+    return this.people().filter((p) => p.name === name)[0];
+  }
+
+  reasons() {
+    return [
+      'Another call I cover clashes with this time slot.',
+      'Not my sector. I would not be ready before the call.',
+      'I hold a position in this stock, so I should not cover it.',
+      'My model for this company is not updated yet.'
+    ];
+  }
+
+  // headline read from each company's documents (same figures the analyst screens show)
+  headlines() {
+    return {
+      marico: { out: '08:00', verdict: 'Mixed', big: ['Revenue', 'Miss', '-2.3%'], size: 2.3, misses: 1, guide: 'Raised' },
+      asian: { out: '08:30', verdict: 'Mixed', big: ['Volume growth', 'Beat', '+22.2%'], size: 22.2, misses: 2, guide: 'Held' },
+      wipro: { out: '08:45', verdict: 'Mixed', big: ['Net profit', 'Miss', '-3.9 points'], size: 3.9, misses: 1, guide: 'Held' },
+      jsw: { out: '09:00', verdict: 'Mixed', big: ['Net profit', 'Beat', '+14.0%'], size: 14, misses: 0, guide: 'Held' },
+      infy: { out: '09:15', verdict: 'Mixed', big: ['Large deal wins', 'Beat', '+73.3%'], size: 73.3, misses: 1, guide: 'Cut' },
+      cipla: { out: '10:15', verdict: 'Miss', big: ['Key market sales', 'Miss', '-3.8%'], size: 3.8, misses: 5, guide: 'Cut' },
+      dixon: { out: '10:30', verdict: 'Mixed', big: ['Revenue', 'Beat', '+13.0%'], size: 13, misses: 1, guide: 'Raised' },
+      hcl: { out: '11:00', verdict: 'Mixed', big: ['New deal bookings', 'Beat', '+8.3%'], size: 8.3, misses: 0, guide: 'Raised' }
+    };
+  }
+
+  // what makes a company significant right now: the analyst's figures once sent, the AI's reading before that
+  signalFor(id, clockMinutes, work) {
+    const h = this.headlines()[id];
+    const x = ((work || {})[id] || {}).final || ((work || {})[id] || {}).first;
+    const rep = x && x.report;
+    if (!rep && clockMinutes < this.minutes(h.out)) return { score: -1, chips: [], note: 'Results due ' + h.out };
+    const red = ['#ffd6d8', '#7a0b10'];
+    const green = ['#cdeed5', '#0b3d1a'];
+    const amber = ['#ffdd99', '#3d2200'];
+    let verdict = h.verdict;
+    let big = h.big;
+    let size = h.size;
+    let misses = h.misses;
+    let guide = h.guide;
+    let view = '';
+    if (rep) {
+      verdict = rep.verdict;
+      const rows = (rep.rows || []).filter((r) => r.gap && /[%]|points/.test(r.gap)).map((r) => [r.label, r.call, r.gap, Math.abs(parseFloat(r.gap.replace('−', '-'))) || 0]).sort((a, b) => b[3] - a[3]);
+      big = rows[0] || null;
+      size = rows[0] ? rows[0][3] : 0;
+      misses = (rep.rows || []).filter((r) => r.call === 'Miss').length;
+      const changes = (rep.guidance || []).map((g) => g.change);
+      guide = changes.indexOf('Withdrawn') !== -1 ? 'Withdrawn' : changes.indexOf('Cut') !== -1 ? 'Cut' : changes.indexOf('Raised') !== -1 ? 'Raised' : 'Held';
+      view = String(rep.outcome || '').replace('First read: ', '');
+    }
+    const chip = (label, c) => ({ label: label, fill: c[0], ink: c[1] });
+    const chips = [chip(verdict, verdict === 'Miss' ? red : verdict === 'Beat' ? green : amber)];
+    if (big) chips.push(chip(big[0] + ' ' + big[2], big[1] === 'Miss' ? red : green));
+    if (guide === 'Cut' || guide === 'Withdrawn') chips.push(chip('Guidance ' + guide.toLowerCase(), red));
+    if (guide === 'Raised') chips.push(chip('Guidance raised', green));
+    if (view === 'View changed' || view === 'Under review') chips.push(chip(view, view === 'View changed' ? red : amber));
+    const score = (view === 'View changed' ? 4 : view === 'Under review' ? 2 : 0)
+      + (guide === 'Cut' || guide === 'Withdrawn' ? 4 : guide === 'Raised' ? 2 : 0)
+      + (verdict === 'Miss' ? 3 : verdict === 'Beat' || verdict === 'Mixed' ? 1 : 0)
+      + misses * 0.5 + Math.min(size / 5, 3);
+    return { score: score, chips: chips, note: rep ? (x.status === 'approved' ? 'Approved' : 'Analyst’s figures') : 'AI read, not checked' };
+  }
+
+  // people who can take a call today
+  staff(s) {
+    return this.people().filter((p) => !p.leave && !(s.absent || {})[p.name]);
+  }
+
+  // lead's numbering: taking a used number pushes that company, and any run after it, down by one
+  setPriority(id, n) {
+    const next = Object.assign({}, this.state.priority);
+    delete next[id];
+    if (n) {
+      let slot = n;
+      let carry = id;
+      while (carry) {
+        const holder = Object.keys(next).filter((k) => next[k] === slot)[0];
+        next[carry] = slot;
+        carry = holder;
+        slot += 1;
+      }
+    }
+    const text = n ? 'Ved set ' + this.callName(id) + ' as priority ' + n + '.' : 'Ved removed the priority on ' + this.callName(id) + '.';
+    this.setState({ priority: next, messages: this.posted([this.update('Ved', text)]) });
+  }
+
+  setCover(id, name) {
+    const a = this.state.assignments[id];
+    if (!a) return;
+    const assignments = Object.assign({}, this.state.assignments);
+    assignments[id] = Object.assign({}, a, { backup: name });
+    this.setState({ assignments: assignments, messages: this.posted([this.update('Ved', name ? 'Ved named ' + name + ' as covering colleague for ' + this.callName(id) + '.' : 'Ved removed the covering colleague on ' + this.callName(id) + '.')]) });
+  }
+
+  // calls that must find a new owner: everything of theirs that is not already approved
+  openCallsOf(s, name) {
+    return this.companies().filter((c) => {
+      const a = s.assignments[c.id];
+      return !!a && a.analyst === name && a.status !== 'rejected' && (((s.work || {})[c.id] || {}).final || {}).status !== 'approved';
+    });
+  }
+
+  startAbsence(name) {
+    const s = this.state;
+    const picks = {};
+    const planned = Object.assign({}, s.assignments);
+    this.openCallsOf(s, name).forEach((c) => {
+      const a = s.assignments[c.id];
+      const free = (p) => p.name !== name && !this.hasDeclined(s, c.id, p.name) && !this.clashesFor({ assignments: planned }, p.name, c).length;
+      const staff = this.staff(s).filter((p) => p.name !== name);
+      const backup = staff.filter((p) => p.name === a.backup)[0];
+      const best = staff.filter(free).sort((x, y) => this.fitOf(y.name, c).score - this.fitOf(x.name, c).score)[0];
+      const choice = backup || best;
+      picks[c.id] = choice ? choice.name : '';
+      if (choice) planned[c.id] = Object.assign({}, a, { analyst: choice.name });
+    });
+    this.setState({ handover: { name: name, picks: picks }, staffMenu: null });
+  }
+
+  confirmAbsence() {
+    const s = this.state;
+    const h = s.handover;
+    if (!h) return;
+    const now = Date.now();
+    const delay = Number(this.props.delay || 6) * 1000;
+    const assignments = Object.assign({}, s.assignments);
+    const takenBack = Object.assign({}, s.takenBack);
+    const work = Object.assign({}, s.work);
+    const absent = Object.assign({}, s.absent, { [h.name]: true });
+    const lines = [];
+    let k = 0;
+    this.openCallsOf(s, h.name).forEach((c) => {
+      const to = h.picks[c.id] && !absent[h.picks[c.id]] ? h.picks[c.id] : '';
+      const old = s.assignments[c.id];
+      if (to) {
+        const outcome = this.props.outcome === 'reject' ? 'rejected' : 'accepted';
+        assignments[c.id] = { analyst: to, status: 'pending', outcome: outcome, reason: outcome === 'rejected' ? this.reasons()[0] : '', sentAt: now, due: to === 'Ram' ? Infinity : now + delay + k * 1500, backup: old.backup === to ? '' : old.backup, from: h.name };
+        delete takenBack[c.id];
+        k += 1;
+      } else {
+        delete assignments[c.id];
+        takenBack[c.id] = h.name;
+      }
+      const w = work[c.id] || {};
+      work[c.id] = Object.assign({}, w, { handoffs: (w.handoffs || []).concat([{ at: this.clockSeconds(), from: h.name, to: to || 'Unassigned' }]) });
+      lines.push(this.callName(c.id) + ' → ' + (to || 'Unassigned'));
+    });
+    // an absent person cannot stay anyone's covering colleague
+    Object.keys(assignments).forEach((id) => {
+      if (assignments[id].backup === h.name) assignments[id] = Object.assign({}, assignments[id], { backup: '' });
+    });
+    const text = h.name + ' is away today.' + (lines.length ? ' Ved handed over ' + lines.length + (lines.length === 1 ? ' call' : ' calls') + ', with notes and progress.' : ' No calls needed moving.');
+    this.setState({ assignments: assignments, takenBack: takenBack, work: work, absent: absent, handover: null, now: now, messages: this.posted([this.update('Ved', text, lines)]) });
+  }
+
+  markPresent(name) {
+    const absent = Object.assign({}, this.state.absent);
+    delete absent[name];
+    this.setState({ absent: absent, staffMenu: null, messages: this.posted([this.update('Ved', name + ' is back. Calls already handed over stay with their new owners unless Ved moves them.')]) });
+  }
+
+  handoverView(s) {
+    const h = s.handover;
+    if (!h) return null;
+    const calls = this.openCallsOf(s, h.name);
+    const staff = this.staff(s).filter((p) => p.name !== h.name);
+    const chip = (label, on, pick, disabled) => ({ label: label, on: on, disabled: !!disabled, pick: pick, border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', fade: disabled ? '0.4' : '1' });
+    const setPicks = (picks) => this.setState({ handover: { name: h.name, picks: picks } });
+    const planned = Object.assign({}, s.assignments);
+    calls.forEach((c) => { planned[c.id] = Object.assign({}, planned[c.id], { analyst: h.picks[c.id] || '—' }); });
+    const rows = calls.map((c) => {
+      const a = s.assignments[c.id];
+      const w = (s.work || {})[c.id] || {};
+      const to = h.picks[c.id] || '';
+      const carries = [(w.final || {}).status ? 'Note already with Ved' : (w.first || {}).status ? 'First take sent' : w.done1 ? 'Part 1 done' : w.pos ? 'Work started' : 'Not started', w.pad ? 'has notepad' : ''].filter((x) => x).join(' · ');
+      const clash = to ? this.clashText({ assignments: planned }, to, c) : '';
+      const options = staff.map((p) => {
+        const declined = this.hasDeclined(s, c.id, p.name);
+        return chip(p.name + (p.name === a.backup ? ' (cover)' : '') + (declined ? ' · rejected it' : ''), to === p.name, () => setPicks(Object.assign({}, h.picks, { [c.id]: p.name })), declined);
+      }).concat([chip('Leave unassigned', !to, () => setPicks(Object.assign({}, h.picks, { [c.id]: '' })))]);
+      return { time: c.time, company: c.name, carries: carries, options: options, hasWarning: !!clash, warning: clash };
+    });
+    const all = staff.map((p) => chip(p.name, calls.length > 0 && calls.every((c) => h.picks[c.id] === p.name), () => {
+      const picks = {};
+      calls.forEach((c) => { picks[c.id] = this.hasDeclined(s, c.id, p.name) ? h.picks[c.id] : p.name; });
+      setPicks(picks);
+    }));
+    const moving = calls.filter((c) => h.picks[c.id]).length;
+    return {
+      title: 'Mark ' + h.name + ' absent',
+      body: calls.length ? 'Choose who takes each call. They must accept it. Progress, notepad and priority move with it. Approved notes stay under ' + h.name + '.' : h.name + ' has no open calls. They will just be left out of new assignments.',
+      hasCalls: calls.length > 0,
+      calls: rows,
+      all: all,
+      cta: calls.length ? 'Mark absent and hand over ' + moving + ' of ' + calls.length : 'Mark absent',
+      cancel: () => this.setState({ handover: null }),
+      confirm: () => this.confirmAbsence()
+    };
+  }
+
+  // presenter only: swap in a prepared moment of the day, and put the real state back on "Live"
+  showDemo(kind) {
+    const s = this.state;
+    const data = window.DESK_DEMO;
+    if (!data || kind === (s.demo || 'live')) return;
+    const keys = ['assignments', 'work', 'notifications', 'priority', 'absent'];
+    const live = s.demo && s.demo !== 'live' ? s.liveSnap : keys.reduce((o, k) => Object.assign(o, { [k]: s[k] }), {});
+    const copy = (v) => JSON.parse(JSON.stringify(v));
+    let next = live;
+    if (kind !== 'live') {
+      const work = kind === 'sent' ? copy(data.sent) : kind === 'one' ? { marico: copy(data.done.marico) } : copy(data.done);
+      next = { assignments: copy(data.assignments), work: work, notifications: [], priority: {}, absent: {} };
+    }
+    this.setState(Object.assign({}, next, { demo: kind, liveSnap: live, reviewId: null, reviewWho: 'Ram', seeded: kind === 'live' ? s.seeded : s.seeded }));
+  }
+
+  componentDidMount() {
+    if (this.props.scene) return;
+    this.timer = setInterval(() => this.tick(), 500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  tick() {
+    const s = this.state;
+    if (s.screen === 'login') return;
+    const now = Date.now();
+    const assignments = Object.assign({}, s.assignments);
+    const added = [];
+    let confirm = s.confirm;
+    Object.keys(assignments).forEach((id) => {
+      const a = assignments[id];
+      if (a.status === 'pending' && now >= a.due) {
+        assignments[id] = Object.assign({}, a, { status: a.outcome });
+        added.push({ id: id + '-' + a.due, companyId: id, analyst: a.analyst, type: a.outcome, reason: a.reason, at: now, read: false });
+        if (confirm && confirm.takeback && confirm.companyId === id && a.outcome === 'rejected') confirm = null;
+      }
+    });
+    if (added.length) {
+      const updates = added.map((n) => this.update(n.analyst, n.analyst + ' ' + n.type + ' ' + this.callName(n.companyId) + '.' + (n.type === 'rejected' ? ' ' + this.groupReason(n.reason) : '')));
+      this.setState({ assignments: assignments, notifications: added.concat(s.notifications), confirm: confirm, now: now, messages: this.posted(updates) });
+    } else {
+      this.setState({ now: now });
+    }
+    const ai = this.state.ai;
+    if (ai && ai.stage === 'working' && now - ai.started >= 2400) {
+      this.setState({ ai: this.planFor(Object.assign({}, s, { assignments: assignments })) });
+    }
+  }
+
+  assign(companyId, name) {
+    const s = this.state;
+    const prev = s.assignments[companyId];
+    const declined = Object.assign({}, s.declined);
+    if (prev && prev.status === 'rejected') declined[companyId] = (declined[companyId] || []).concat([prev.analyst]);
+    const takenBack = Object.assign({}, s.takenBack);
+    delete takenBack[companyId];
+    const mode = this.props.outcome || 'mixed';
+    let outcome = s.sent % 2 === 0 ? 'accepted' : 'rejected';
+    if (mode === 'accept') outcome = 'accepted';
+    if (mode === 'reject') outcome = 'rejected';
+    const list = this.reasons();
+    const reason = outcome === 'rejected' ? list[s.rejects % list.length] : '';
+    const now = Date.now();
+    const delay = Number(this.props.delay || 6) * 1000;
+    const assignments = Object.assign({}, s.assignments);
+    const due = name === 'Ram' ? Infinity : now + delay;
+    const chosen = s.confirm && s.confirm.backup !== undefined ? s.confirm.backup : (prev || {}).backup || '';
+    const backup = chosen === name || (s.absent || {})[chosen] ? '' : chosen;
+    assignments[companyId] = { analyst: name, status: 'pending', outcome: outcome, reason: reason, sentAt: now, due: due, backup: backup };
+    let text = 'Ved asked ' + name + ' to cover ' + this.callName(companyId) + '.';
+    if (prev && prev.status === 'rejected') text = 'Ved reassigned ' + this.callName(companyId) + ' to ' + name + '.';
+    else if (prev) text = 'Ved moved ' + this.callName(companyId) + ' from ' + prev.analyst + ' to ' + name + '.';
+    if (backup) text += ' Covering colleague: ' + backup + '.';
+    this.setState({ assignments: assignments, declined: declined, takenBack: takenBack, confirm: null, sent: s.sent + 1, rejects: s.rejects + (outcome === 'rejected' ? 1 : 0), now: now, messages: this.posted([this.update('Ved', text)]) });
+  }
+
+  openAnalyst() {
+    const s = this.state;
+    const now = Date.now();
+    const assignments = Object.assign({}, s.assignments);
+    const takenBack = Object.assign({}, s.takenBack);
+    Object.keys(assignments).forEach((id) => {
+      const a = assignments[id];
+      if (a.analyst === 'Ram' && a.status === 'pending') assignments[id] = Object.assign({}, a, { due: Infinity });
+    });
+    const asked = [];
+    let marico = false;
+    if (!s.seeded && !(s.absent || {}).Ram) {
+      ['marico', 'wipro', 'hcl', 'infy'].forEach((id) => {
+        if (assignments[id]) return;
+        asked.push(this.callName(id));
+        if (id === 'marico') marico = true;
+        const status = id === 'marico' ? 'accepted' : 'pending';
+        assignments[id] = { analyst: 'Ram', status: status, outcome: '', reason: '', sentAt: now, due: Infinity };
+        delete takenBack[id];
+      });
+    }
+    const updates = [];
+    if (asked.length) updates.push(this.update('Ved', 'Ved sent Ram ' + asked.length + (asked.length === 1 ? ' request.' : ' requests.'), asked));
+    if (marico) updates.push(this.update('Ram', 'Ram accepted ' + this.callName('marico') + '.'));
+    this.setState({ screen: 'analyst', seeded: s.seeded || !(s.absent || {}).Ram, assignments: assignments, takenBack: takenBack, now: now, messages: this.posted(updates) });
+  }
+
+  respond(companyId, accepted, reason) {
+    const s = this.state;
+    const prev = s.assignments[companyId];
+    if (!prev || prev.analyst !== 'Ram') return;
+    const now = Date.now();
+    const status = accepted ? 'accepted' : 'rejected';
+    const assignments = Object.assign({}, s.assignments);
+    assignments[companyId] = Object.assign({}, prev, { status: status, reason: reason });
+    const note = { id: companyId + '-' + now, companyId: companyId, analyst: 'Ram', type: status, reason: reason, at: now, read: false };
+    const call = this.callName(companyId);
+    const returned = 'Returned after accepting. ';
+    let text = 'Ram accepted ' + call + '.';
+    if (!accepted && reason.indexOf(returned) === 0) text = 'Ram returned ' + call + ' to Ved. ' + this.groupReason(reason.slice(returned.length));
+    else if (!accepted) text = 'Ram rejected ' + call + '. ' + this.groupReason(reason);
+    this.setState({ assignments: assignments, notifications: [note].concat(s.notifications), now: now, messages: this.posted([this.update('Ram', text)]) });
+  }
+
+  saveWork(companyId, patch) {
+    const work = Object.assign({}, this.state.work);
+    const before = work[companyId] || {};
+    const event = patch.event;
+    const after = Object.assign({}, before, patch);
+    delete after.event;
+    const next = { work: work };
+    if (event) {
+      const now = Date.now();
+      const label = event.part === 'first' ? 'first take' : 'final view';
+      after.log = (before.log || []).concat([{ at: this.clockSeconds(), who: 'Ram', kind: event.kind, part: event.part, text: event.text || '' }]);
+      const note = { id: companyId + '-' + now + '-' + event.kind, companyId: companyId, analyst: 'Ram', type: event.kind, part: event.part, reason: event.text || '', at: now, read: false };
+      next.notifications = [note].concat(this.state.notifications);
+      const call = this.callName(companyId);
+      const message = event.kind === 'answer' ? 'Ram answered Ved’s question on the ' + label + ' for ' + call + '.' : 'Ram ' + (event.kind === 'resubmitted' ? 'resent' : 'sent') + ' the ' + label + ' on ' + call + ' to Ved.';
+      next.messages = this.posted([this.update('Ram', message)]);
+    }
+    work[companyId] = after;
+    this.setState(next);
+  }
+
+  // Ved's decision on one part of a note: approve, ask a question, or send back
+  decide(companyId, part, d) {
+    const w = this.state.work[companyId] || {};
+    const before = w[part];
+    if (!before || before.status !== 'submitted') return;
+    const author = (before.report || {}).analyst || 'Ram';
+    const who = (this.state.assignments[companyId] || {}).analyst || author;
+    const call = this.companies().some((c) => c.id === companyId) ? this.callName(companyId) : before.report.company;
+    const label = part === 'first' ? 'first take' : 'final view';
+    let patch;
+    let entry;
+    let update;
+    const extra = {};
+    if (d.kind === 'ask') {
+      patch = { status: 'question', question: d.text };
+      entry = { kind: 'question', text: d.text };
+      update = 'Ved asked ' + who + ' a question on the ' + label + ' for ' + call + '.';
+    } else if (d.kind === 'sendback') {
+      patch = { status: 'sentback', sendback: { label: d.label, screen: d.screen, reason: d.text } };
+      entry = { kind: 'sentback', text: 'Redo ' + d.label.toLowerCase() + ': ' + d.text };
+      const second = ['call', 'remarks', 'belief', 'view', 'lasting', 'conclusion'].indexOf(d.screen) !== -1;
+      extra.pos = Object.assign({}, w.pos || {}, { [second ? 'final' : 'first']: d.screen });
+      extra[second ? 'done2' : 'done1'] = false;
+      extra.note2 = null;
+      update = 'Ved sent the ' + label + ' on ' + call + ' back to ' + who + '.';
+    } else {
+      const ap = d.approval;
+      const parts = [];
+      if (ap.differs) parts.push('Ved’s view: ' + ap.differs.replace(/\.+$/, '') + ' (' + (ap.goes === 'My view' ? 'Ved’s view goes out' : author + '’s view goes out') + ').');
+      if (ap.openItem) parts.push('Open item for ' + ap.owner + ', ' + ap.due.toLowerCase() + ': ' + ap.openItem + '.');
+      if (ap.to.length) parts.push('Summary shared with ' + ap.to.join(', ') + '.');
+      patch = { status: 'approved', approval: ap };
+      entry = { kind: 'approved', text: parts.join(' ') };
+      update = 'Ved approved the ' + label + ' on ' + call + '.' + (ap.to.length ? ' Summary shared with ' + ap.to.join(', ') + '.' : '');
+    }
+    const log = (w.log || []).concat([Object.assign({ at: this.clockSeconds(), who: 'Ved', part: part }, entry)]);
+    const work = Object.assign({}, this.state.work);
+    work[companyId] = Object.assign({}, w, extra, { [part]: Object.assign({}, before, patch), log: log });
+    this.setState({ work: work, messages: this.posted([this.update('Ved', update)]) });
+  }
+
+  takeBack(companyId) {
+    const s = this.state;
+    const prev = s.assignments[companyId];
+    if (!prev) {
+      this.setState({ confirm: null });
+      return;
+    }
+    const assignments = Object.assign({}, s.assignments);
+    delete assignments[companyId];
+    const takenBack = Object.assign({}, s.takenBack);
+    takenBack[companyId] = prev.analyst;
+    const text = prev.status === 'accepted' ? 'Ved took ' + this.callName(companyId) + ' back from ' + prev.analyst + '. It is unassigned.' : 'Ved withdrew the request to ' + prev.analyst + ' for ' + this.callName(companyId) + '.';
+    this.setState({ assignments: assignments, takenBack: takenBack, confirm: null, messages: this.posted([this.update('Ved', text)]) });
+  }
+
+  sceneState(scene) {
+    const now = 1000000;
+    const base = Object.assign(this.blank(), { screen: 'app', now: now, clockStart: now, work: {} });
+    const row = (analyst, status, reason, secs) => ({ analyst: analyst, status: status, reason: reason, sentAt: now - secs * 1000, due: now });
+    const why = this.reasons()[0];
+    const answered = () => ({ marico: row('Ram', 'accepted', '', 300), asian: row('Shyam', 'rejected', why, 240), jsw: row('Sita', 'pending', '', 20), cipla: row('Geeta', 'accepted', '', 120) });
+    if (scene === 'login') base.screen = 'login';
+    if (scene === 'menu') base.openMenu = 'marico';
+    if (scene === 'confirm') base.confirm = { companyId: 'marico', name: 'Ram' };
+    if (scene === 'pending') {
+      base.assignments = { marico: row('Ram', 'pending', '', 40), jsw: row('Sita', 'pending', '', 5) };
+    }
+    if (scene === 'responses' || scene === 'change' || scene === 'takeback' || scene === 'notifications' || scene === 'team') {
+      base.assignments = answered();
+      base.notifications = [
+        { id: 'n3', companyId: 'cipla', analyst: 'Geeta', type: 'accepted', reason: '', at: now - 20000, read: false },
+        { id: 'n2', companyId: 'asian', analyst: 'Shyam', type: 'rejected', reason: why, at: now - 130000, read: false },
+        { id: 'n1', companyId: 'marico', analyst: 'Ram', type: 'accepted', reason: '', at: now - 260000, read: true }
+      ];
+    }
+    if (scene === 'search') {
+      base.assignments = answered();
+      base.query = 'it services';
+    }
+    if (scene === 'submitted') {
+      base.assignments = answered();
+      base.assignments.wipro = row('Ram', 'accepted', '', 600);
+      base.work = { wipro: { done1: true, done2: true, final: { status: 'submitted', round: 1, report: { part: 'final', company: 'Wipro', time: '15:30', verdict: 'Mixed', outcome: 'First read: View holds so far', confidence: 'Before the call', flags: [], rows: [], corrections: [], note: '' } } } };
+      base.notifications = [{ id: 'w1', companyId: 'wipro', analyst: 'Ram', type: 'submitted', part: 'final', reason: '', at: now - 15000, read: false }];
+      base.notifOpen = true;
+    }
+    if (scene === 'change') base.openMenu = 'marico';
+    if (scene === 'takeback') base.confirm = { companyId: 'marico', takeback: true };
+    if (scene === 'notifications') base.notifOpen = true;
+    if (scene === 'ai') base.ai = this.planFor(base);
+    if (scene === 'clash') {
+      base.assignments = { marico: row('Ram', 'accepted', '', 120) };
+      base.confirm = { companyId: 'asian', name: 'Ram' };
+    }
+    if (scene === 'team') {
+      base.tab = 'team';
+      base.assignments.dixon = row('Ram', 'pending', '', 15);
+      base.assignments.wipro = row('Sita', 'accepted', '', 200);
+    }
+    return base;
+  }
+
+  ago(now, then) {
+    const secs = Math.max(0, Math.floor((now - then) / 1000));
+    if (secs < 5) return 'just now';
+    if (secs < 60) return secs + 's ago';
+    return Math.floor(secs / 60) + ' min ago';
+  }
+
+  modalFor(s, load) {
+    const q = s.confirm;
+    if (!q) return null;
+    const c = this.companies().filter((x) => x.id === q.companyId)[0];
+    const a = s.assignments[q.companyId];
+    if (q.takeback && !a) return null;
+    const name = q.takeback ? a.analyst : q.name;
+    const n = load[name] || 0;
+    const loadText = n === 0 ? 'No calls yet today' : n + (n === 1 ? ' call' : ' calls') + ' today';
+    const m = { person: name, avatar: this.person(name).avatar, company: c.name, time: c.time, isSend: !q.takeback, isTakeBack: !!q.takeback, hasWarning: false, warning: '', hasClash: false, clash: '' };
+    if (q.takeback) {
+      const accepted = a.status === 'accepted';
+      m.title = 'Take ' + c.name + ' back from ' + name + '?';
+      m.personNote = accepted ? 'Accepted this call' : 'Has not responded yet';
+      m.body = accepted ? name + ' already accepted. The call is removed from their list and goes back to Unassigned.' : 'The request is withdrawn and the call goes back to Unassigned.';
+      m.cta = 'Take back call';
+      return m;
+    }
+    const moving = !!a && a.status !== 'rejected';
+    const backup = q.backup !== undefined ? q.backup : (a || {}).backup || '';
+    m.covers = this.staff(s).filter((p) => p.name !== name).map((p) => p.name).concat(['']).map((v) => {
+      const on = (backup === name ? '' : backup) === v;
+      return { label: v || 'None', on: on, disabled: false, fade: '1', border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => this.setState({ confirm: Object.assign({}, this.state.confirm, { backup: v }) }) };
+    });
+    m.personNote = loadText;
+    if (moving) {
+      m.title = 'Move ' + c.name + ' from ' + a.analyst + ' to ' + name + '?';
+      m.body = a.status === 'accepted' ? a.analyst + ' already accepted. The call is removed from their list, and ' + name + ' gets a new request.' : 'The pending request to ' + a.analyst + ' is withdrawn, and ' + name + ' gets a new request.';
+      m.cta = 'Confirm reassignment';
+    } else {
+      m.title = 'Assign ' + c.name + ' to ' + name + '?';
+      m.body = name + ' gets your request and can accept or reject it. You can take it back at any time, Ved.';
+      m.cta = 'Confirm assignment';
+    }
+    const declined = (s.declined[q.companyId] || []).indexOf(name) !== -1 || (!!a && a.status === 'rejected' && a.analyst === name);
+    if (declined) {
+      m.hasWarning = true;
+      m.warning = name + ' rejected this call earlier today.';
+    }
+    m.clash = this.clashText(s, name, c);
+    if (m.clash) {
+      m.hasClash = true;
+      m.cta = moving ? 'Reassign anyway' : 'Assign anyway';
+    }
+    return m;
+  }
+
+  renderVals() {
+    const s = this.props.scene ? this.sceneState(this.props.scene) : this.state;
+    const companies = this.companies();
+    const counts = { unassigned: 0, pending: 0, accepted: 0, rejected: 0 };
+    const buckets = { unassigned: 0, pending: 0, accepted: 0, rejected: 0, review: 0, approved: 0 };
+    const analystOf = (id) => { const w = (this.state.work || {})[String(id).split(':')[0]] || {}; return ((w.first || w.final || {}).report || {}).analyst || 'Ram'; };
+    const openReview = (id) => () => this.setState({ tab: 'review', reviewId: id, reviewWho: analystOf(id), notifOpen: false, openMenu: null, profileOpen: false, notifications: this.state.notifications.map((x) => Object.assign({}, x, { read: true })) });
+    const noteFor = (id) => {
+      const a = s.assignments[id];
+      const w = (s.work || {})[id];
+      const part = ((w || {}).final || {}).status ? 'final' : 'first';
+      if (!a || a.status === 'rejected' || !w || !(w[part] || {}).status) return null;
+      return { part: part, status: w[part].status, label: part === 'first' ? 'First take: ' : 'Final view: ', anySubmitted: w[part].status === 'submitted', author: (w[part].report || {}).analyst || 'Ram', owner: a.analyst };
+    };
+    const query = (s.query || '').trim().toLowerCase();
+    const filter = s.filter || 'all';
+    let visible = 0;
+
+    const load = {};
+    Object.keys(s.assignments).forEach((id) => {
+      const a = s.assignments[id];
+      if (a.status !== 'rejected') load[a.analyst] = (load[a.analyst] || 0) + 1;
+    });
+
+    const allRows = companies.map((c) => {
+      const a = s.assignments[c.id];
+      const status = a ? a.status : 'unassigned';
+      counts[status] += 1;
+      const w = noteFor(c.id);
+      const bucket = !w ? status : w.part === 'final' && w.status === 'approved' ? 'approved' : 'review';
+      buckets[bucket] += 1;
+      const text = [c.name, c.ticker, c.sector, c.time, a ? a.analyst : ''].join(' ').toLowerCase();
+      const shown = (filter === 'all' || filter === bucket) && (!query || text.indexOf(query) !== -1);
+            const canChange = (!w || (w.part === 'first' && w.status === 'approved')) && (status === 'pending' || status === 'accepted');
+      const before = s.declined[c.id] || [];
+      const options = this.people().map((p) => {
+        const current = !!a && a.analyst === p.name;
+        const holding = current && canChange;
+        const declined = (current && status === 'rejected') || before.indexOf(p.name) !== -1;
+        const away = !!(s.absent || {})[p.name];
+        const disabled = p.leave || away || holding;
+        const n = load[p.name] || 0;
+        let note = n === 0 ? 'Free' : n + (n === 1 ? ' call' : ' calls');
+        let noteColor = '#666666';
+        if (this.clashesFor(s, p.name, c).length) {
+          note = 'Time clash';
+          noteColor = '#8a4b00';
+        }
+        if (declined) {
+          note = 'Rejected this';
+          noteColor = '#c4161c';
+        }
+        if (holding) {
+          note = status === 'accepted' ? 'Accepted' : 'Asked';
+          noteColor = '#666666';
+        }
+        if (away) {
+          note = 'Absent today';
+          noteColor = '#c4161c';
+        }
+        if (p.leave) {
+          note = 'On planned leave';
+          noteColor = '#8a4b00';
+        }
+        return { name: p.name, avatar: p.avatar, note: note, noteColor: noteColor, disabled: disabled, ink: p.leave || away ? '#8f8f8f' : '#171717', fade: p.leave || away ? '0.45' : '1', cursor: disabled ? 'default' : 'pointer', pick: () => this.setState({ openMenu: null, confirm: { companyId: c.id, name: p.name } }) };
+      });
+      const clockNow = 8 * 60 + (s.now - s.clockStart) / 60000;
+      const startsAt = this.minutes(c.time);
+      const looks = {
+        submitted: ['needs your review', '#ffdd99', '#3d2200', (w ? w.author : '') + ' sent it', 'Review'],
+        question: ['question sent to ' + (w ? w.owner : ''), '#cfe1ff', '#0a2f6b', 'Waiting for the answer', 'View'],
+        sentback: ['sent back to ' + (w ? w.owner : ''), '#cfe1ff', '#0a2f6b', 'Being redone', 'View'],
+        approved: ['approved', '#cdeed5', '#0b3d1a', 'Logged in History', 'View']
+      };
+      let look = w ? looks[w.status].slice() : ['', '', '', '', ''];
+      if (w) look[0] = w.label + look[0];
+      if (w && w.part === 'first' && w.status === 'approved') { look[3] = 'In today’s final view · call part to come'; }
+      const urgent = !!w && w.anySubmitted;
+      if (urgent) { look[4] = 'Review'; look[1] = '#ffdd99'; look[2] = '#3d2200'; }
+      const sig = this.signalFor(c.id, clockNow, s.work);
+      const rank = (s.priority || {})[c.id] || 0;
+      return {
+        id: c.id,
+        score: sig.score,
+        signals: sig.chips,
+        signalNote: sig.note,
+        rank: rank,
+        hasPriority: rank > 0,
+        priority: rank,
+        hasCover: !!(a && a.backup),
+        cover: a ? a.backup || '' : '',
+        status: status,
+        shown: shown,
+        inReview: !!w,
+        reviewLabel: look[0],
+        reviewFill: look[1],
+        reviewInk: look[2],
+        reviewNote: look[3],
+        reviewCta: look[4],
+        reviewBg: urgent ? '#171717' : '#ffffff',
+        reviewText: urgent ? '#ffffff' : '#171717',
+        reviewBorder: urgent ? '#171717' : '#eaeaea',
+        review: openReview(c.id),
+        isLive: clockNow >= startsAt && clockNow < startsAt + 60,
+        time: c.time,
+        name: c.name,
+        ticker: c.ticker,
+        sector: c.sector,
+        analyst: a ? a.analyst : '',
+        avatar: a ? this.person(a.analyst).avatar : '',
+        hasAnalyst: !!a,
+        reason: a ? a.reason : '',
+        ago: a ? this.ago(s.now, a.sentAt) : '',
+        isUnassigned: status === 'unassigned',
+        showAssign: status === 'unassigned',
+        isPending: status === 'pending',
+        isAccepted: status === 'accepted' && !w,
+        isRejected: status === 'rejected',
+        showChange: canChange,
+        wasTakenBack: !a && !!s.takenBack[c.id],
+        takenFrom: s.takenBack[c.id] || '',
+        menuTitle: status === 'unassigned' ? 'Assign to' : 'Reassign to',
+        menuOpen: s.openMenu === c.id,
+                options: options,
+        askTakeBack: () => this.setState({ openMenu: null, confirm: { companyId: c.id, takeback: true } }),
+        toggle: () => this.setState({ openMenu: this.state.openMenu === c.id ? null : c.id, notifOpen: false, profileOpen: false })
+      };
+    });
+
+    const byTime = (a, b) => this.minutes(a.time) - this.minutes(b.time);
+    const byWeight = (a, b) => (a.rank || 99) - (b.rank || 99) || b.score - a.score || byTime(a, b);
+    const ordered = allRows.slice().sort(s.order === 'time' ? byTime : byWeight);
+    const rows = ordered.filter((r) => r.shown).map((r) => Object.assign({}, r));
+    rows.forEach((r, i) => {
+      const up = i >= 4;
+      r.menuTop = up ? 'auto' : '44px';
+      r.menuBottom = up ? '44px' : 'auto';
+    });
+    const toReview = Object.keys(s.work || {}).reduce((n, id) => n + ['first', 'final'].filter((k) => ((s.work[id] || {})[k] || {}).status === 'submitted').length, 0);
+
+    const members = this.people().map((p) => {
+      const cards = [];
+      const t = { pending: 0, accepted: 0, rejected: 0 };
+      companies.forEach((c) => {
+        const a = s.assignments[c.id];
+        if (!a || a.analyst !== p.name) return;
+        t[a.status] += 1;
+        const w = a.status !== 'rejected' ? (s.work || {})[c.id] : null;
+        let stage = '';
+        const named = { submitted: 'waiting for your review', question: 'you asked a question', sentback: 'sent back for redo', approved: 'approved' };
+        const sent = (w && (w.final || w.first)) || {};
+        const sentName = w && w.final ? 'Final view' : 'First take';
+        if (sent.status) stage = sentName + ' · ' + named[sent.status];
+        const mine = (s.work || {})[c.id] || {};
+        const partChip = (n, done) => ({ label: 'Part ' + n + (done ? ' ✓ done' : ' not done'), bg: done ? '#cdeed5' : '#f2f2f2', ink: done ? '#0b3d1a' : '#666666' });
+        const handed = !!(w && w.final && w.final.status && w.final.status !== 'sentback');
+        const progress = a.status === 'accepted' ? [Object.assign(partChip(1, !!mine.done1 || handed), { label: 'First take' + (mine.done1 || handed ? ' ✓' : ' not done') }), Object.assign(partChip(2, !!mine.done2 || handed), { label: 'Final view' + (mine.done2 || handed ? ' ✓' : ' not done') })] : [];
+        const rank = (s.priority || {})[c.id] || 0;
+        const chip = (label, on, pick) => ({ label: label, on: on, disabled: false, fade: '1', pick: pick, border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717' });
+        cards.push({
+          rank: rank,
+          editing: s.cardEdit === c.id,
+          edit: () => this.setState({ cardEdit: this.state.cardEdit === c.id ? null : c.id }),
+          editLabel: (rank ? 'Priority ' + rank : 'Set priority') + ' · Cover: ' + (a.backup || 'none'),
+          priorities: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => chip(String(n), rank === n, () => this.setPriority(c.id, n))).concat([chip('None', !rank, () => this.setPriority(c.id, 0))]),
+          covers: this.staff(s).filter((x) => x.name !== a.analyst).map((x) => x.name).concat(['']).map((v) => chip(v || 'None', (a.backup || '') === v, () => this.setCover(c.id, v))),
+          hasFrom: !!a.from,
+          from: a.from || '',
+          progress: progress,
+          hasStage: !!stage,
+          stage: stage,
+          time: c.time,
+          company: c.name,
+          reason: a.reason,
+          isPending: a.status === 'pending',
+          isAccepted: a.status === 'accepted',
+          isRejected: a.status === 'rejected',
+          canRevert: a.status !== 'rejected' && !(w && ((w.final || {}).status || (w.first || {}).status === 'submitted')),
+          canReview: !!w && ((w.final || {}).status === 'submitted' || (w.first || {}).status === 'submitted'),
+          review: openReview(c.id),
+          change: () => this.setState({ tab: 'overview', openMenu: c.id }),
+          takeBack: () => this.setState({ confirm: { companyId: c.id, takeback: true } })
+        });
+      });
+      cards.sort((a, b) => (a.rank || 99) - (b.rank || 99));
+      const total = cards.length;
+      const away = !!(s.absent || {})[p.name];
+      const active = t.pending + t.accepted;
+      let progress = 'No calls yet';
+      if (total > 0) progress = t.accepted + ' of ' + active + ' accepted';
+      if (total > 0 && active === 0) progress = 'No active calls';
+      if (t.rejected > 0) progress += ' · ' + t.rejected + ' rejected';
+      const pct = (n) => (total ? (n / total) * 100 : 0) + '%';
+      return {
+        name: p.name,
+        avatar: p.avatar,
+        present: !p.leave && !away,
+        onLeave: p.leave,
+        absent: away,
+        hasMenu: !p.leave,
+        menuOpen: s.staffMenu === p.name,
+        toggleMenu: () => this.setState({ staffMenu: this.state.staffMenu === p.name ? null : p.name, cardEdit: null }),
+        menuLabel: away ? 'Mark as present' : 'Mark as absent',
+        menuAction: () => (away ? this.markPresent(p.name) : this.startAbsence(p.name)),
+        idle: !p.leave && !away && total === 0,
+        fade: p.leave || away ? '0.45' : '1',
+        columnBg: p.leave || away ? '#f2f2f2' : '#ffffff',
+        progress: progress,
+        accW: pct(t.accepted),
+        pendW: pct(t.pending),
+        rejW: pct(t.rejected),
+        cards: cards
+      };
+    });
+
+    const notifications = s.notifications.map((n) => {
+      const c = companies.filter((x) => x.id === n.companyId)[0];
+      const a = s.assignments[n.companyId];
+      const isNote = ['submitted', 'resubmitted', 'answer'].indexOf(n.type) !== -1;
+      const x = ((s.work || {})[n.companyId] || {})[n.part || 'final'] || {};
+      const report = x.report || {};
+      const partLabel = n.part === 'first' ? 'first take' : 'final view';
+      return {
+        isNote: isNote,
+        detail: n.type === 'answer' ? 'Answer: ' + n.reason : isNote ? (report.verdict || '') + ' · ' + (report.outcome || '') + '. Waiting for your review.' : '',
+        canReview: isNote && x.status === 'submitted',
+        review: openReview(n.companyId + ':' + (n.part || 'final')),
+        analyst: n.analyst,
+        avatar: this.person(n.analyst).avatar,
+        company: c.name,
+        time: c.time,
+        verb: n.type === 'answer' ? 'answered your question on the ' + partLabel + ' for' : n.type === 'submitted' ? 'sent the ' + partLabel + ' on' : n.type === 'resubmitted' ? 'resent the ' + partLabel + ' on' : n.type,
+        accepted: n.type === 'accepted',
+        rejected: n.type === 'rejected',
+        reason: n.reason,
+        ago: this.ago(s.now, n.at),
+        bg: n.read ? '#ffffff' : '#f0f7ff',
+        canReassign: n.type === 'rejected' && !!a && a.status === 'rejected' && a.analyst === n.analyst,
+        reassign: () => this.setState({ notifOpen: false, tab: 'overview', openMenu: n.companyId, notifications: this.state.notifications.map((x) => Object.assign({}, x, { read: true })) })
+      };
+    });
+
+    const unread = s.notifications.filter((n) => !n.read).length;
+    const readAll = () => this.state.notifications.map((x) => Object.assign({}, x, { read: true }));
+    const modal = this.modalFor(s, load);
+    const tab = s.tab;
+    const team = tab === 'team';
+    const tabLook = (name) => ({ current: tab === name ? 'page' : 'false', line: tab === name ? '#171717' : 'transparent', ink: tab === name ? '#171717' : '#666666' });
+    const go = (name) => () => this.setState({ tab: name, openMenu: null, notifOpen: false, profileOpen: false });
+    const plan = this.planView(s);
+    const openCount = counts.unassigned + counts.rejected;
+    const working = !!s.ai && s.ai.stage === 'working';
+    const step = working ? Math.floor((s.now - s.ai.started) / 600) : 0;
+    const aiSteps = ['Checking call times and breaks', 'Reading past records in the HR database', 'Matching sector coverage', 'Balancing calls across the team'].map((label, i) => ({ label: label, done: step > i, waiting: step <= i, ink: step >= i ? '#171717' : '#8f8f8f' }));
+
+    return {
+      isLogin: s.screen === 'login',
+      isApp: s.screen === 'app',
+      isAnalyst: s.screen === 'analyst',
+      assignmentMap: s.assignments,
+      priorityMap: s.priority || {},
+      ramDesk: {
+        absent: !!(s.absent || {}).Ram,
+        priority: s.priority || {},
+        board: allRows.slice().sort(byWeight).map((r) => ({ id: r.id, time: r.time, name: r.name, analyst: r.analyst || 'No one yet', cover: r.cover, priority: r.rank, signals: r.signals, signalNote: r.signalNote, status: r.inReview ? r.reviewLabel : { unassigned: 'Unassigned', pending: 'Awaiting response', accepted: 'Accepted', rejected: 'Rejected' }[r.status] }))
+      },
+      sortOpen: !!s.sortOpen,
+      toggleSort: () => this.setState({ sortOpen: !this.state.sortOpen, openMenu: null, notifOpen: false, profileOpen: false }),
+      orders: [['priority', 'Priority, then surprise', 'Your numbered companies first, then the biggest news'], ['time', 'Call time', 'Earliest call first']].map((o) => {
+        const on = (s.order || 'priority') === o[0];
+        return { label: o[1], help: o[2], on: on, tick: on ? '✓' : '', pick: () => this.setState({ order: o[0], sortOpen: false }) };
+      }),
+      handOpen: !!s.handover,
+      guideOpen: s.tab === 'review' || s.tab === 'final',
+      guideStates: (s.tab === 'review' ? [['live', 'Live'], ['sent', 'Everyone has sent']] : [['live', 'Live'], ['one', 'One row'], ['all', 'Complete day']]).map((o) => {
+        const on = (s.demo || 'live') === o[0];
+        return { label: o[1], on: on, bg: on ? '#171717' : 'transparent', ink: on ? '#ffffff' : '#171717', pick: () => this.showDemo(o[0]) };
+      }),
+      absentText: this.people().filter((p) => (s.absent || {})[p.name]).map((p) => ' ' + p.name + ' is marked absent today.').join(''),
+      hand: this.handoverView(s) || { calls: [], all: [] },
+      presentText: this.staff(s).length + ' of your 5 analysts are in today.',
+      clockStart: s.clockStart,
+      vedLine: (counts.unassigned === 0 ? 'All of them are with someone.' : counts.unassigned + (counts.unassigned === 1 ? ' still needs an analyst.' : ' still need an analyst.')) + (toReview ? ' ' + toReview + (toReview === 1 ? ' note is' : ' notes are') + ' waiting for your review.' : ''),
+      workMap: s.work,
+      respond: (id, accepted, reason) => this.respond(id, accepted, reason),
+      saveWork: (id, patch) => this.saveWork(id, patch),
+      loginLead: () => this.setState({ screen: 'app', tab: 'overview' }),
+      goLogin: () => this.setState({ screen: 'login', openMenu: null, notifOpen: false, profileOpen: false, confirm: null, ai: null, chatOpen: false }),
+
+      chatOpen: s.chatOpen,
+      chatMe: s.screen === 'analyst' ? 'Ram' : 'Ved',
+      messages: s.messages,
+      seen: s.seen,
+      ramUnread: this.unreadFor(s, 'Ram'),
+      chatUnread: this.unreadFor(s, 'Ved'),
+      hasChatUnread: this.unreadFor(s, 'Ved') > 0,
+      chatLabel: this.unreadFor(s, 'Ved') > 0 ? 'Messages, ' + this.unreadFor(s, 'Ved') + ' unread' : 'Messages',
+      skipClock: (seconds) => this.setState({ clockStart: this.state.clockStart - seconds * 1000, now: Date.now() }),
+      openChat: () => this.setState({ chatOpen: true, openMenu: null, notifOpen: false, profileOpen: false }),
+      closeChat: () => this.setState({ chatOpen: false }),
+      sendMessage: (from, chat, text) => this.sendMessage(from, chat, text),
+      markSeen: (chats) => this.markSeen(this.state.screen === 'analyst' ? 'Ram' : 'Ved', chats),
+
+      aiDisabled: openCount === 0,
+      aiOpacity: openCount === 0 ? '0.4' : '1',
+      aiCursor: openCount === 0 ? 'default' : 'pointer',
+      startAi: () => {
+        const now = Date.now();
+        this.setState({ ai: { stage: 'working', started: now }, now: now, openMenu: null, notifOpen: false, profileOpen: false });
+      },
+      closeAi: () => this.setState({ ai: null }),
+      aiWorking: working,
+      aiSteps: aiSteps,
+      aiReview: !!s.ai && s.ai.stage === 'review',
+      planRows: plan.rows,
+      planPeople: plan.people,
+      sendDisabled: plan.count === 0,
+      sendLabel: plan.count === 0 ? 'Nothing to send' : 'Confirm and send ' + plan.count + (plan.count === 1 ? ' request' : ' requests'),
+      sendPlan: () => this.sendPlan(),
+      loginAnalyst: () => this.openAnalyst(),
+      logout: () => this.setState({ screen: 'login', openMenu: null, notifOpen: false, profileOpen: false, confirm: null, ai: null }),
+
+      isOverview: tab === 'overview',
+      isTeam: team,
+      isReview: tab === 'review',
+      isHistory: tab === 'history',
+      isFinal: tab === 'final',
+      isData: tab === 'data',
+      dataCurrent: tabLook('data').current,
+      dataLine: tabLook('data').line,
+      dataInk: tabLook('data').ink,
+      showData: go('data'),
+      finalCurrent: tabLook('final').current,
+      finalLine: tabLook('final').line,
+      finalInk: tabLook('final').ink,
+      showFinal: go('final'),
+      overviewCurrent: tabLook('overview').current,
+      teamCurrent: tabLook('team').current,
+      reviewCurrent: tabLook('review').current,
+      historyCurrent: tabLook('history').current,
+      overviewLine: tabLook('overview').line,
+      teamLine: tabLook('team').line,
+      reviewLine: tabLook('review').line,
+      historyLine: tabLook('history').line,
+      overviewInk: tabLook('overview').ink,
+      teamInk: tabLook('team').ink,
+      reviewInk: tabLook('review').ink,
+      historyInk: tabLook('history').ink,
+      showOverview: go('overview'),
+      showTeam: go('team'),
+      showReview: go('review'),
+      showHistory: () => { go('history')(); this.setState({ historyFocus: '' }); },
+      hasToReview: toReview > 0,
+      toReviewCount: toReview,
+      reviewId: s.reviewId,
+      reviewWho: s.reviewWho || 'Ram',
+      historyFocus: s.historyFocus || '',
+      viewInHistory: (id, part) => this.setState({ tab: 'history', historyFocus: 'today' + id + part }),
+      reviewTabs: this.people().map((p) => {
+        const on = (s.reviewWho || 'Ram') === p.name;
+        const n = Object.keys(s.work || {}).reduce((sum, id) => sum + ['first', 'final'].filter((k) => { const x = (s.work[id] || {})[k] || {}; return x.status === 'submitted' && ((x.report || {}).analyst || 'Ram') === p.name; }).length, 0);
+        return { name: p.name, avatar: p.avatar, count: n, hasCount: n > 0, current: on ? 'true' : 'false', border: on ? '#171717' : '#eaeaea', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => this.setState({ reviewWho: p.name, reviewId: null }) };
+      }),
+      selectReview: (id) => this.setState({ reviewId: id }),
+      openReview: (id) => openReview(id)(),
+      decide: (id, part, d) => this.decide(id, part, d),
+      query: s.query || '',
+      setQuery: (e) => this.setState({ query: e.target.value, openMenu: null }),
+      clearSearch: () => this.setState({ query: '', filter: 'all' }),
+      noRows: rows.length === 0,
+
+      rows: rows,
+      members: members,
+      hasUnassigned: counts.unassigned > 0,
+      unassignedText: counts.unassigned === 0 ? 'Every call has been sent to someone.' : counts.unassigned + (counts.unassigned === 1 ? ' call is' : ' calls are') + ' still unassigned.',
+      summary: [['all', 'All', companies.length], ['unassigned', 'Unassigned', buckets.unassigned], ['pending', 'Awaiting', buckets.pending], ['accepted', 'Accepted', buckets.accepted], ['rejected', 'Rejected', buckets.rejected], ['review', 'In review', buckets.review], ['approved', 'Approved', buckets.approved]].map((f) => {
+        const on = filter === f[0];
+        return { label: f[1], value: f[2], on: on, border: on ? '#171717' : '#eaeaea', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => this.setState({ filter: f[0], openMenu: null }) };
+      }),
+
+      modalOpen: !!modal,
+      modal: modal || {},
+      cancelConfirm: () => this.setState({ confirm: null }),
+      confirmAction: () => {
+        const q = this.state.confirm;
+        if (!q) return;
+        if (q.takeback) this.takeBack(q.companyId);
+        else this.assign(q.companyId, q.name);
+      },
+
+      notifications: notifications,
+      noNotifs: notifications.length === 0,
+      notifOpen: s.notifOpen,
+      unreadCount: unread,
+      hasUnread: unread > 0,
+      bellLabel: unread > 0 ? 'Notifications, ' + unread + ' unread' : 'Notifications',
+      toggleNotif: () => {
+        if (this.state.notifOpen) {
+          this.setState({ notifOpen: false, notifications: readAll() });
+        } else {
+          this.setState({ notifOpen: true, openMenu: null, profileOpen: false });
+        }
+      },
+      markAllRead: () => this.setState({ notifications: readAll() }),
+      profileOpen: s.profileOpen,
+      toggleProfile: () => this.setState({ profileOpen: !this.state.profileOpen, notifOpen: false, openMenu: null }),
+      overlayOpen: s.notifOpen || s.profileOpen || s.openMenu !== null || !!s.staffMenu || !!s.sortOpen,
+      closeAll: () => this.setState({ sortOpen: false, staffMenu: null, openMenu: null, profileOpen: false, notifOpen: false, notifications: this.state.notifOpen ? readAll() : this.state.notifications })
+    };
+  }
+}
+</script>
+</body>
+</html>

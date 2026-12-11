@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: today's final view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#fafafa}
+.fv a,.fv .src-demo{color:#0059d1;text-decoration:underline;text-underline-offset:2px}
+.fv .src-demo{display:block;width:fit-content;font-weight:400;cursor:default}
+.fv .v{display:block;width:fit-content;font-weight:500;color:#171717;text-decoration:underline;text-decoration-color:#9cc2ff;text-underline-offset:3px}
+.fv a.v:hover{color:#0059d1}
+.fv .d,.fv .s{display:block;font-size:12px}
+.fv .s{font-size:11px;font-weight:400;color:#8f8f8f}
+.fv .r:hover{background:#fafafa}
+.fv .ghost{height:32px;padding:0 12px;border:1px solid #eaeaea;border-radius:6px;background:#fff;color:#171717;font:500 13px Geist,Arial,sans-serif;cursor:pointer}
+.fv .ghost:hover{background:#f2f2f2}
+.fv .seg{height:30px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:#666;font:500 13px Geist,Arial,sans-serif;cursor:pointer}
+.fv .seg[aria-pressed="true"]{background:#fff;color:#171717;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fv .sel{height:32px;padding:0 8px;border:1px solid #eaeaea;border-radius:6px;background:#fff;color:#171717;font:500 13px Geist,Arial,sans-serif}
+.fv .key{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:middle}
+.fv .bar:hover{background:rgba(0,0,0,.04)}
+.fv button:focus-visible,.fv a:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+</style>
+</helmet>
+
+<div class="fv" style="box-sizing: border-box; width: 100%; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+  <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Today’s final view</h1>
+      <p style="margin: 0; color: #666666">What the whole team can rely on. A company appears once Ved approves its first take, and updates when the final view is approved. Ved’s priority first, then biggest surprise.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <span style="padding: 4px 12px; border-radius: 999px; background: #cdeed5; color: #0b3d1a; font-size: 13px; font-weight: 600">{{ approvedText }}</span>
+      <sc-if value="{{ hasWaiting }}" hint-placeholder-val="{{ false }}">
+        <span style="padding: 4px 12px; border-radius: 999px; background: #ffdd99; color: #3d2200; font-size: 13px; font-weight: 500">{{ waitingText }}</span>
+      </sc-if>
+    </div>
+
+    <div role="table" aria-label="Approved company views" style="overflow-x: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+      <div style="min-width: 1150px; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">
+        <div style="display: grid; grid-template-columns: 150px 104px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.2fr) 80px 104px 48px; padding-top: 12px; font-size: 12px; font-weight: 600">
+          <span></span><span></span><span style="grid-column: span 5; padding: 0 10px; border-left: 1px solid #eaeaea">Results</span><span style="grid-column: span 2; padding: 0 10px; border-left: 1px solid #eaeaea">Guidance</span><span style="grid-column: span 3; padding: 0 10px; border-left: 1px solid #eaeaea">Conclusion</span>
+        </div>
+        <div role="row" style="display: grid; grid-template-columns: 150px 104px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.2fr) 80px 104px 48px; font-size: 12px; font-weight: 500; color: #8f8f8f; border-bottom: 1px solid #eaeaea">
+          <span role="columnheader" style="padding: 4px 10px 8px 20px">Company</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Analyst</span>
+          <span role="columnheader" style="padding: 4px 10px 8px; border-left: 1px solid #eaeaea">Revenue</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Op. profit</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Op. margin</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Net profit</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Driver</span>
+          <span role="columnheader" style="padding: 4px 10px 8px; border-left: 1px solid #eaeaea">Growth</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">Margin / spend</span>
+          <span role="columnheader" style="padding: 4px 10px 8px; border-left: 1px solid #eaeaea">Verdict</span>
+          <span role="columnheader" style="padding: 4px 10px 8px">View</span>
+          <span></span>
+        </div>
+        <sc-for list="{{ records }}" as="r" hint-placeholder-count="3">
+          <div role="row" class="r" style="display: grid; grid-template-columns: 150px 104px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.2fr) 80px 104px 48px; border-top: 1px solid #f2f2f2">
+            <div role="cell" style="padding: 16px 10px 16px 20px">
+              <span style="display: block; font-size: 14px; font-weight: 600">{{ r.company }}</span>
+              <span class="s">{{ r.reported }}</span>
+              <sc-if value="{{ r.isFirstTake }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 4px; padding: 0 8px; border-radius: 999px; background: #cfe1ff; color: #0a2f6b; font-size: 11px; font-weight: 600">First take</span></sc-if>
+              <sc-if value="{{ r.hasPriority }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 8px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 11px; font-weight: 600">Priority {{ r.priority }}</span></sc-if>
+            </div>
+            <div role="cell" style="display: flex; align-items: flex-start; gap: 8px; padding: 16px 10px">
+              <sc-if value="{{ r.hasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ r.avatar }}" alt="" width="28" height="28" style="border-radius: 999px"></sc-if>
+              <span style="line-height: 28px">{{ r.analyst }}</span>
+            </div>
+            <sc-for list="{{ r.cells }}" as="m" hint-placeholder-count="7">
+              <div role="cell" tabindex="0" onMouseMove="{{ m.show }}" onMouseLeave="{{ hideTip }}" onFocus="{{ m.focus }}" onBlur="{{ hideTip }}" style="min-width: 0; padding: 16px 10px; border-left: 1px solid {{ m.edge }}; overflow-wrap: anywhere"><sc-if value="{{ m.has }}" hint-placeholder-val="{{ false }}"><a class="v" href="{{ m.href }}" target="_blank" rel="noopener noreferrer">{{ m.text }}</a></sc-if><sc-if value="{{ m.no }}" hint-placeholder-val="{{ true }}"><span class="v">{{ m.text }}</span></sc-if><span class="d" style="color: {{ m.ink }}">{{ m.delta }}</span><sc-if value="{{ m.hasSub }}" hint-placeholder-val="{{ false }}"><span class="s">{{ m.sub }}</span></sc-if></div>
+            </sc-for>
+            <div role="cell" tabindex="0" onMouseMove="{{ r.verdictShow }}" onMouseLeave="{{ hideTip }}" onFocus="{{ r.verdictFocus }}" onBlur="{{ hideTip }}" style="padding: 16px 10px; border-left: 1px solid #f2f2f2"><span style="padding: 2px 10px; border-radius: 999px; background: {{ r.fill }}; color: {{ r.ink }}; font-weight: 600; white-space: nowrap">{{ r.verdict }}</span></div>
+            <div role="cell" tabindex="0" onMouseMove="{{ r.viewShow }}" onMouseLeave="{{ hideTip }}" onFocus="{{ r.viewFocus }}" onBlur="{{ hideTip }}" style="padding: 16px 10px">
+              <span style="display: block">{{ r.view }}</span>
+              <sc-if value="{{ r.hasOpen }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 6px; background: #ffdd99; color: #3d2200; font-size: 11px">Open item</span></sc-if>
+            </div>
+            <div role="cell" style="padding: 14px 8px"><button type="button" onClick="{{ r.open }}" aria-label="Detailed view of {{ r.company }}" title="Details" style="width: 28px; height: 28px; border: 1px solid #eaeaea; border-radius: 6px; background: #ffffff; color: #171717; font-size: 16px; cursor: pointer">›</button></div>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 48px 24px; text-align: center; font-size: 14px; color: #666666">Nothing approved yet. Each company shows up here as soon as Ved approves it.</p>
+        </sc-if>
+      </div>
+    </div>
+    <p style="margin: 0; color: #666666; font-size: 12px">Hover a figure, verdict or view for more. * figures in the pop-up and Details are made up for this prototype.</p>
+  </main>
+</sc-if>
+
+<sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
+  <div role="tooltip" style="position: fixed; left: {{ tip.left }}; top: {{ tip.top }}; z-index: 50; width: 280px; box-sizing: border-box; padding: 12px; pointer-events: none; background: #ffffff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.1), 0 16px 24px -8px rgba(0,0,0,0.2); font-size: 12px; line-height: 17px">
+    <div style="font-weight: 600; font-size: 13px; margin-bottom: 6px">{{ tip.title }}</div>
+    <sc-for list="{{ tip.lines }}" as="l" hint-placeholder-count="3">
+      <div style="display: flex; gap: 8px; padding: 2px 0"><span style="flex: 0 0 72px; color: #8f8f8f">{{ l.k }}</span><span style="flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere">{{ l.v }}</span></div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+  <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div><button type="button" class="ghost" onClick="{{ back }}">← {{ backLabel }}</button></div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span aria-hidden="true" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #171717; color: #ffffff; font-size: 18px; font-weight: 600">{{ initials }}</span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.04em">{{ d.company }}</h1>
+            <span style="padding: 2px 10px; border-radius: 999px; background: {{ d.fill }}; color: {{ d.ink }}; font-size: 12px; font-weight: 600">{{ d.verdict }}</span>
+            <sc-if value="{{ d.hasPriority }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 10px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 12px; font-weight: 600">Priority {{ d.priority }}</span></sc-if>
+          </div>
+          <span style="color: #666666; font-size: 13px">{{ d.byline }}</span>
+        </div>
+      </div>
+      <div role="group" aria-label="Period" style="display: flex; gap: 2px; padding: 3px; background: #f2f2f2; border-radius: 8px">
+        <button type="button" class="seg" aria-pressed="{{ isTodayTab }}" onClick="{{ showToday }}">Today’s view</button>
+        <button type="button" class="seg" aria-pressed="{{ isLong }}" onClick="{{ showLong }}">Long-term view</button>
+      </div>
+    </div>
+    <sc-if value="{{ isLong }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="font-weight: 600; margin-right: 4px">Quarters</span>
+          <select aria-label="From quarter" class="sel" value="{{ from }}" onChange="{{ setFrom }}"><option value="0">Dec 2024</option><option value="1">Mar 2025</option><option value="2">Jun 2025</option><option value="3">Sep 2025</option><option value="4">Dec 2025</option><option value="5">Mar 2026</option><option value="6">Jun 2026</option><option value="7">Sep 2026</option></select>
+          <span style="color: #8f8f8f">to</span>
+          <select aria-label="To quarter" class="sel" value="{{ to }}" onChange="{{ setTo }}"><option value="0">Dec 2024</option><option value="1">Mar 2025</option><option value="2">Jun 2025</option><option value="3">Sep 2025</option><option value="4">Dec 2025</option><option value="5">Mar 2026</option><option value="6">Jun 2026</option><option value="7">Sep 2026</option></select>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: #666666; font-size: 12px">
+          <span><i class="key" style="background: #297a3a"></i>Beat</span><span><i class="key" style="background: #c4161c"></i>Miss</span><span><i class="key" style="background: #c9c9c9"></i>In line</span><span><i class="key" style="height: 2px; background: #171717"></i>Expected</span>
+          <span style="padding: 2px 8px; border-radius: 999px; background: #fff4d6; color: #8a4b00">{{ longNote }}</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px">
+        <sc-for list="{{ charts }}" as="c" hint-placeholder-count="3">
+          <section aria-label="{{ c.title }}" style="padding: 16px 20px 12px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+            <h2 style="margin: 0; font-size: 12px; font-weight: 500; color: #666666">{{ c.title }}</h2>
+            <div style="display: flex; align-items: baseline; gap: 10px; margin: 2px 0 14px">
+              <span style="font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em">{{ c.latest }}</span>
+              <span style="font-size: 12px; font-weight: 600; color: {{ c.changeInk }}">{{ c.change }}</span>
+            </div>
+            <div style="display: flex; gap: 6px; height: 120px; border-bottom: 1px solid #eaeaea; background: repeating-linear-gradient(to top, transparent 0 39px, #f2f2f2 39px 40px)">
+              <sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="8">
+                <div class="bar" tabindex="0" onMouseMove="{{ b.show }}" onMouseLeave="{{ hideTip }}" onFocus="{{ b.focus }}" onBlur="{{ hideTip }}" style="position: relative; flex: 1 1 0; height: 100%">
+                  <span style="position: absolute; bottom: 0; left: 22%; right: 22%; height: {{ b.height }}; background: {{ b.fill }}; border-radius: 3px 3px 0 0"></span>
+                  <span style="position: absolute; left: 10%; right: 10%; bottom: {{ b.mark }}; height: 2px; background: #171717"></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 6px; padding-top: 6px"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="8"><span style="flex: 1 1 0; text-align: center; font-size: 10px; color: #8f8f8f; white-space: nowrap">{{ b.q }}</span></sc-for></div>
+          </section>
+        </sc-for>
+        <section aria-label="Verdicts and views" style="overflow: hidden; grid-column: 1 / -1; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+          <div style="display: grid; grid-template-columns: 140px 140px 1fr; gap: 8px; padding: 10px 20px; background: #fafafa; border-bottom: 1px solid #eaeaea; font-size: 12px; font-weight: 500; color: #666666"><span>Quarter</span><span>Verdict</span><span>Our view</span></div>
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: 140px 140px 1fr; align-items: center; gap: 8px; padding: 6px 20px; border-bottom: 1px solid #f2f2f2; font-size: 13px"><span style="color: #666666">{{ h.q }}</span><span><span style="padding: 1px 8px; border-radius: 999px; background: {{ h.bg }}; color: {{ h.ink }}; font-size: 12px; font-weight: 600">{{ h.verdict }}</span></span><span>{{ h.view }}</span></div>
+          </sc-for>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noToday }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 48px 24px; text-align: center; color: #666666; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">Nothing approved for this company today. See the long-term view.</p></sc-if>
+    <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+      <sc-for list="{{ d.cards }}" as="c" hint-placeholder-count="4">
+        <div style="padding: 14px 16px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+          <div style="color: #666666; font-size: 12px">{{ c.label }}</div>
+          <div style="font-weight: 600">{{ c.value }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{ d.sections }}" as="s" hint-placeholder-count="4">
+      <section aria-label="{{ s.title }}" style="background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); overflow: hidden">
+        <h2 style="margin: 0; padding: 12px 20px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #eaeaea; background: #fafafa">{{ s.title }}</h2>
+        <sc-if value="{{ s.isTable }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 8px 20px; color: #666666; font-size: 12px; font-weight: 500; border-bottom: 1px solid #eaeaea"><sc-for list="{{ s.heads }}" as="h" hint-placeholder-count="5"><span>{{ h }}</span></sc-for></div>
+          <sc-for list="{{ s.lines }}" as="n" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 10px 20px; border-bottom: 1px solid #f2f2f2; font-variant-numeric: tabular-nums">
+              <sc-for list="{{ n.cells }}" as="c" hint-placeholder-count="5"><span style="min-width: 0; overflow-wrap: anywhere; font-weight: {{ c.weight }}">{{ c.text }}<sc-if value="{{ c.has }}" hint-placeholder-val="{{ false }}"><a href="{{ c.href }}" target="_blank" rel="noopener noreferrer" style="display: block; font-size: 12px; font-weight: 400">Source ↗</a></sc-if><sc-if value="{{ c.fake }}" hint-placeholder-val="{{ false }}"><span class="src-demo" style="display: block; font-size: 12px">Source</span></sc-if></span></sc-for>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-for list="{{ s.items }}" as="i" hint-placeholder-count="3">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 20px; border-bottom: 1px solid #f2f2f2">
+            <span style="flex: 0 0 200px; color: #666666; overflow-wrap: anywhere">{{ i.label }}</span>
+            <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="white-space: pre-wrap; overflow-wrap: anywhere">{{ i.text }}</span>
+              <sc-if value="{{ i.hasQuote }}" hint-placeholder-val="{{ false }}"><span style="padding-left: 10px; border-left: 3px solid #fef08a; color: #4d4d4d">{{ i.quote }}</span></sc-if>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px">
+                <sc-for list="{{ i.sources }}" as="x" hint-placeholder-count="1"><span><sc-if value="{{ x.has }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" target="_blank" rel="noopener noreferrer">{{ x.text }} ↗</a></sc-if><sc-if value="{{ x.no }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ x.fake }}" hint-placeholder-val="{{ false }}"><span class="src-demo">{{ x.text }} ↗</span></sc-if><sc-if value="{{ x.plain }}" hint-placeholder-val="{{ false }}"><span style="color: #666666">{{ x.text }}</span></sc-if></sc-if></span></sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+    </sc-if>
+  </main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"work":{"editor":null},"priority":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { openId: null, tip: null, period: 'today', from: '0', to: '7' };
+  }
+
+  clock(seconds) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return pad(Math.floor(seconds / 3600) % 24) + ':' + pad(Math.floor(seconds % 3600 / 60));
+  }
+
+  tone(word) {
+    if (word === 'Beat' || word === 'Raised') return ['#cdeed5', '#0b3d1a'];
+    if (word === 'Miss' || word === 'Cut' || word === 'Withdrawn') return ['#ffd6d8', '#7a0b10'];
+    if (word === 'Mixed' || word === 'Split') return ['#ffdd99', '#3d2200'];
+    return ['#f2f2f2', '#4d4d4d'];
+  }
+
+  // a value is linked only when a real document backs it
+  cite(text, url, source) {
+    const value = text || '—';
+    const made = value.indexOf('*') !== -1 || source === 'Demo data';
+    let href = made || value === '—' ? '' : url || '';
+    const page = /page (\d+)/i.exec(source || '');
+    if (href && page && /\.pdf$/i.test(href)) href += '#page=' + page[1];
+    const empty = ['—', 'No estimate', 'Not given', 'x '].indexOf(value) !== -1;
+    const note = href ? 'Source: ' + (source || 'document') : made ? 'Made up for the demo' : '';
+    return { text: value, href: href, has: !!href, no: !href, fake: !href && !empty, plain: !href && empty, note: note };
+  }
+
+  // the "Source: …" line used in the detailed view
+  ref(prefix, source, url, value) {
+    const c = this.cite(value === undefined ? 'x' : value, url, source);
+    return { text: c.has ? prefix + ': ' + (source || 'document') : c.fake ? prefix + ': source' : prefix + ': none', href: c.href, has: c.has, no: c.no, fake: c.fake, plain: c.plain };
+  }
+
+  // the final view wins once approved; until then an approved first take fills the row
+  stageOf(w) {
+    const ok = (y) => !!y && !!y.report && y.status === 'approved';
+    return ok(w.final) ? 'final' : ok(w.first) ? 'first' : '';
+  }
+
+  detail(id, rec) {
+    const w = (this.props.work || {})[id];
+    const x = w[this.stageOf(w)];
+    const rep = x.report;
+    const ap = x.approval || {};
+    const item = (label, text, sources, quote) => ({ label: label, text: text, sources: sources || [], quote: quote || '', hasQuote: !!quote });
+    const sections = [];
+    const add = (title, items) => { if (items.length) sections.push({ title: title, items: items }); };
+    const col = (text, c, weight) => ({ text: text, has: !!(c && c.has), href: c ? c.href : '', fake: !!(c && c.fake), weight: weight || '400' });
+    const grid = (title, heads, lines) => { if (lines.length) sections.push({ title: title, isTable: true, heads: heads, lines: lines.map((cells) => ({ cells: cells })), items: [] }); };
+    grid('Results: expected vs actual', ['Metric', 'Expected', 'Actual', 'Result', 'Analyst check'], (rep.rows || []).map((m) => [col(m.label), col(m.expected || '—', this.cite(m.expected, m.estimateUrl, m.estimateSource)), col(m.actual, this.cite(m.actual, m.url, m.source), '600'), col(m.call + (m.gap ? ' ' + m.gap : ''), null, '600'), col(m.fix || '—')]));
+    grid('Guidance', ['Item', 'Previous', 'New', 'Change', ''], (rep.guidance || []).map((g) => [col(g.item), col(g.before, this.cite(g.before, g.beforeUrl, 'Earlier document')), col(g.now, this.cite(g.now, g.url, g.source), '600'), col(g.change, null, '600'), col('')]));
+    add('What management said on the call', (rep.remarks || []).map((r) => item(r.topic + (r.who ? ' · ' + r.who : ''), r.text, [r.url ? this.ref('Source', r.source, r.url) : { text: r.source || 'Source', has: false, no: true, href: '', fake: !r.source, plain: !!r.source }], r.quote)));
+    add('Questions we took into the call', (rep.questions || []).map((q) => item(q.mark, q.q, [])));
+    add('Why we hold the view', (rep.pillars || []).map((p) => item(p.reason, 'Before the call: ' + p.first + ' → after: ' + p.now, [])).concat(
+      rep.counter ? [item('Best argument against us', rep.counter)] : [],
+      rep.estimates ? [item('Our estimates', rep.estimates)] : [],
+      rep.watch ? [item('Watch next', rep.watch)] : []));
+    add('Analyst’s note', rep.note ? [item(rep.analyst || 'Ram', rep.note)] : []);
+    add('Notepad (unchecked working notes)', w.pad && w.pad.trim() ? [item('Notes', w.pad)] : []);
+    const summaries = ap.summaries || {};
+    add('Summaries shared', Object.keys(summaries).map((k) => item(k, summaries[k])));
+    const heads = { submitted: 'sent the note', resubmitted: 'sent a new version', question: 'asked', answer: 'answered', sentback: 'sent it back', approved: 'approved' };
+    const events = (w.log || []).map((l) => ({ at: l.at, label: this.clock(l.at) + ' · ' + l.who, text: l.who + ' ' + heads[l.kind] + (l.text ? ': ' + l.text : '') }))
+      .concat((w.handoffs || []).map((h) => ({ at: h.at, label: this.clock(h.at) + ' · Ved', text: 'Handed over from ' + h.from + ' to ' + h.to })))
+      .sort((a, b) => a.at - b.at);
+    add('Who concluded what', events.length ? events.map((e) => item(e.label, e.text)) : [item(rep.analyst || 'Ram', 'Sample note carried over; no earlier log.')]);
+    return Object.assign({}, rec, {
+      byline: (rep.analyst || 'Ram') + ' · ' + rec.reported + ' · ' + rec.approved,
+      cards: [
+        { label: 'View before this quarter', value: rep.viewBefore || 'Not recorded (sample note)' },
+        { label: 'View now', value: rep.outcome + (rep.confidence ? ' · ' + rep.confidence : '') },
+        { label: 'Ved', value: ap.differs ? 'Disagrees: ' + ap.differs + (ap.goes === 'My view' ? ' (this one goes out)' : ' (analyst’s view goes out)') : 'Agrees with the analyst' },
+        { label: 'Open item', value: ap.openItem ? ap.openItem + ' · ' + ap.owner + ', ' + ap.due : 'None' }
+      ],
+      sections: sections
+    });
+  }
+
+  // handlers for one pop-up: follows the cursor, flips at the window edges
+  hover(title, pairs) {
+    const lines = pairs.filter((p) => p[1]).map((p) => ({ k: p[0], v: String(p[1]) }));
+    const place = (x, y) => {
+      const height = 40 + lines.length * 28;
+      const left = x + 296 > window.innerWidth ? x - 294 : x + 14;
+      const top = y + 14 + height > window.innerHeight ? y - height - 8 : y + 14;
+      this.setState({ tip: { title: title, lines: lines, left: Math.max(8, left) + 'px', top: Math.max(8, top) + 'px' } });
+    };
+    return {
+      show: (e) => place(e.clientX, e.clientY),
+      focus: (e) => { const b = e.target.getBoundingClientRect(); place(b.left, b.bottom - 14); }
+    };
+  }
+
+  // earlier quarters are sample data, generated the same way every time; today's approved figure replaces the last one
+  longTerm(name, rec) {
+    const base = { Marico: [3897, 550, 18.2], 'Asian Paints': [9954, 1068, 15.6], 'JSW Steel': [54486, 5359, 18.2], Cipla: [7420, 940, 19.0], 'Dixon Technologies': [21806, 293, 2.8], Wipro: [23500, 3200, 16.5], HCLTech: [33150, 4420, 17.6], Infosys: [49244, 7823, 21.0] }[name] || [10000, 1000, 15];
+    const q = ['Dec 24', 'Mar 25', 'Jun 25', 'Sep 25', 'Dec 25', 'Mar 26', 'Jun 26', 'Sep 26'];
+    const seed = name.length + name.charCodeAt(0);
+    const from = Math.min(Number(this.state.from), Number(this.state.to));
+    const to = Math.max(Number(this.state.from), Number(this.state.to));
+    const metric = (m, title, margin) => {
+      const all = q.map((label, i) => {
+        const value = base[m] * (margin ? 1 + (((seed + i * 3) % 7) - 3) / 100 : 0.82 + i * 0.025 + (((seed + i * 5 + m) % 5) - 2) / 100);
+        const gap = (((seed + i * 7 + m * 3) % 9) - 4) / 100;
+        const expected = value / (1 + gap);
+        const show = (v) => (margin ? v.toFixed(1) + '%' : '₹' + Math.round(v).toLocaleString('en-IN'));
+        const fill = gap > 0.01 ? '#297a3a' : gap < -0.01 ? '#c4161c' : '#c9c9c9';
+        // the latest quarter is today's reported figure, not a generated one
+        if (i === 7) {
+          const row = rec ? rec.rows.filter((r) => r.label === ['Revenue', 'Net profit', 'Operating margin'][m])[0] : null;
+          const now = show(base[m]);
+          const exp = row ? parseFloat((String(row.expected.text).replace(/,/g, '').match(/\d+(\.\d+)?/) || [])[0]) : NaN;
+          return { q: label, raw: base[m], expected: exp > base[m] * 0.5 && exp < base[m] * 1.5 ? exp : base[m], value: now, tip: label + ': actual ' + now + (row ? ', expected ' + row.expected.text + ', ' + row.call : ''), fill: !row ? '#c9c9c9' : row.call === 'Beat' ? '#297a3a' : row.call === 'Miss' ? '#c4161c' : '#c9c9c9' };
+        }
+        return { q: label, raw: value, expected: expected, value: show(value), tip: label + ': actual ' + show(value) + ', expected ' + show(expected), fill: fill };
+      });
+      const shown = all.slice(from, to + 1);
+      const max = Math.max.apply(null, shown.map((b) => Math.max(b.raw, b.expected)));
+      const first = shown[0].raw;
+      const last = shown[shown.length - 1].raw;
+      const diff = margin ? last - first : (last / first - 1) * 100;
+      const change = shown.length < 2 ? '' : (diff >= 0 ? '▲ ' : '▼ ') + Math.abs(diff).toFixed(1) + (margin ? ' pts' : '%') + ' since ' + shown[0].q;
+      return { title: title, latest: shown[shown.length - 1].value, change: change, changeInk: diff >= 0 ? '#1a6b2c' : '#c4161c', bars: shown.map((b) => {
+        const tip = this.hover(name + ' · ' + b.q, [['Detail', b.tip.replace(b.q + ': ', '')]]);
+        return Object.assign({}, b, { height: Math.round((b.raw / max) * 112) + 'px', mark: Math.round((b.expected / max) * 112) + 'px', show: tip.show, focus: tip.focus });
+      }) };
+    };
+    const verdicts = ['Beat', 'In line', 'Miss', 'Mixed'];
+    const views = ['View unchanged', 'View strengthened', 'Under review', 'View unchanged'];
+    const history = q.map((label, i) => {
+      const k = (seed + i * 3) % 4;
+      const now = i === 7 && rec;
+      const verdict = now ? rec.verdict : verdicts[k];
+      return { q: label, bg: verdict === 'Beat' ? '#cdeed5' : verdict === 'Miss' ? '#ffd6d8' : verdict === 'Mixed' ? '#ffdd99' : '#f2f2f2', verdict: verdict, view: now ? rec.view + ' (approved today)' : views[(k + i) % 4], ink: verdict === 'Beat' ? '#0b3d1a' : verdict === 'Miss' ? '#7a0b10' : verdict === 'Mixed' ? '#3d2200' : '#4d4d4d' };
+    }).slice(from, to + 1).reverse();
+    return { charts: [metric(0, 'Revenue (₹ crore)'), metric(1, 'Net profit (₹ crore)'), metric(2, 'Operating margin', true)], history: history };
+  }
+
+  renderVals() {
+    const work = this.props.work || {};
+    const priority = this.props.priority || {};
+    const records = [];
+    const waiting = [];
+    Object.keys(work).forEach((id) => {
+      const w = work[id] || {};
+      const stage = this.stageOf(w);
+      ['first', 'final'].forEach((k) => {
+        const y = w[k];
+        if (y && y.report && y.status && y.status !== 'approved') waiting.push(y.report.company + (k === 'first' ? ' (first take)' : ' (final view)'));
+      });
+      if (!stage) return;
+      const x = w[stage];
+      const rep = x.report;
+      const log = (w.log || []).filter((l) => l.kind === 'approved' && (l.part || 'final') === stage);
+      const last = log[log.length - 1];
+      const ap = x.approval || {};
+      const rows = (rep.rows || []).map((m) => ({ label: m.label, expected: this.cite(m.expected, m.estimateUrl, m.estimateSource), actual: this.cite(m.actual, m.url, m.source), call: m.call, gap: m.gap || '', fill: this.tone(m.call)[0], ink: this.tone(m.call)[1] }));
+      // surprise = largest percentage gap against expectations
+      const size = rows.reduce((n, m) => (m.gap.indexOf('%') === -1 ? n : Math.max(n, Math.abs(parseFloat(m.gap.replace('−', '-'))) || 0)), 0);
+      const changes = (rep.guidance || []).map((g) => g.change);
+      const score = (rep.outcome === 'View changed' ? 4 : rep.outcome === 'Under review' ? 2 : 0)
+        + (changes.indexOf('Cut') !== -1 || changes.indexOf('Withdrawn') !== -1 ? 4 : changes.indexOf('Raised') !== -1 ? 2 : 0)
+        + (rep.verdict === 'Miss' ? 3 : rep.verdict === 'Beat' || rep.verdict === 'Mixed' ? 1 : 0)
+        + rows.filter((m) => m.call === 'Miss').length * 0.5 + Math.min(size / 5, 3);
+      const clean = (v) => String(v || '—').replace(/\*/g, '');
+      const colour = (w) => (w === 'Beat' || w === 'Raised' ? ['▲ ', '#1a6b2c'] : w === 'Miss' || w === 'Cut' || w === 'Withdrawn' ? ['▼ ', '#c4161c'] : ['', '#8f8f8f']);
+      const figure = (c, value, word, shown, tip, sub, edge) => ({ text: clean(value), href: c.href, has: c.has, no: !c.has, tip: tip, delta: word ? colour(word)[0] + shown : '', ink: colour(word)[1], sub: sub, hasSub: !!sub, edge: edge ? '#f2f2f2' : 'transparent' });
+      const blank = (edge) => figure({ href: '', has: false }, '—', '', '', '', '', edge);
+      const fixed = ['Revenue', 'Operating profit', 'Operating margin', 'Net profit'];
+      const slots = fixed.map((name) => (rep.rows || []).filter((m) => m.label === name)[0]).concat([(rep.rows || []).filter((m) => fixed.indexOf(m.label) === -1)[0]]);
+      const cells = slots.map((m, i) => (m ? figure(this.cite(m.actual, m.url, m.source), m.actual, m.call, m.gap ? m.gap.replace(' points', ' pts') : m.call, 'Expected ' + clean(m.expected), i === 4 ? m.label : '', i === 0) : blank(i === 0)))
+        .concat([0, 1].map((i) => {
+          const g = (rep.guidance || [])[i];
+          return g ? figure(this.cite(g.now, g.url, g.source), g.now, g.change, g.change, g.item + '. Was ' + clean(g.before), /capex/i.test(g.item) ? 'Capex' : '', i === 0) : blank(i === 0);
+        }));
+      const source = (v, url, name) => (this.cite(v, url, name).has ? name || 'Company document' : String(v || '').indexOf('*') !== -1 || /^Demo/.test(name || '') ? 'Made-up demo figure' : '');
+      slots.forEach((m, i) => {
+        if (!m) return;
+        Object.assign(cells[i], this.hover(rep.company + ' · ' + m.label, [['Actual', m.actual], ['Expected', m.expected], ['Result', m.call + (m.gap ? ' ' + m.gap : '')], ['Actual from', source(m.actual, m.url, m.source)], ['Expected from', source(m.expected, m.estimateUrl, m.estimateSource)], ['Check', m.fix]]));
+      });
+      [0, 1].forEach((i) => {
+        const g = (rep.guidance || [])[i];
+        if (g) Object.assign(cells[5 + i], this.hover(rep.company + ' · ' + g.item, [['New', g.now], ['Previous', g.before], ['Change', g.change], ['Source', source(g.now, g.url, g.source)]]));
+      });
+      const calls = ['Beat', 'In line', 'Miss', 'Split'].map((w) => [w, (rep.rows || []).filter((m) => m.call === w).map((m) => m.label).join(', ')]);
+      const verdictTip = this.hover(rep.company + ' · Verdict: ' + rep.verdict, calls);
+      const viewTip = this.hover(rep.company + ' · Our view', [['Before', rep.viewBefore], ['Now', rep.outcome], ['How sure', rep.confidence], ['Ved', ap.differs], ['Open item', ap.openItem], ['Watch', rep.watch]]);
+      const faces = { Ram: '8764eec63e41b602a9571936e6eb4dc3', Shyam: '597f21c5b4f67306e6c7f819a49b2362', Sita: '14fd3bb186479b9003f3c5fdd422f125', Geeta: '388392775c0dbd2cb4228f7baf3be7b1' };
+      const face = faces[rep.analyst || 'Ram'];
+      records.push({
+        verdictShow: verdictTip.show,
+        verdictFocus: verdictTip.focus,
+        viewShow: viewTip.show,
+        viewFocus: viewTip.focus,
+        cells: cells,
+        hasAvatar: !!face,
+        avatar: face ? 'avatars/' + face + '.svg' : '',
+        id: id,
+        isFirstTake: stage === 'first',
+        score: score,
+        rank: priority[id] || 99,
+        hasPriority: !!priority[id],
+        priority: priority[id] || 0,
+        company: rep.company,
+        analyst: rep.analyst || 'Ram',
+        reported: rep.time === 'yesterday' ? 'Reported yesterday' : 'Call ' + rep.time,
+        approved: last ? 'Approved ' + this.clock(last.at) : 'Approved',
+        rows: rows,
+        guidance: (rep.guidance || []).map((g) => ({ item: g.item, before: this.cite(g.before, g.beforeUrl, 'Earlier document'), now: this.cite(g.now, g.url, g.source), change: g.change, fill: this.tone(g.change)[0], ink: this.tone(g.change)[1] })),
+        noGuidance: !(rep.guidance || []).length,
+        verdict: rep.verdict,
+        fill: this.tone(rep.verdict)[0],
+        ink: this.tone(rep.verdict)[1],
+        view: ap.differs && ap.goes === 'My view' ? ap.differs : rep.outcome,
+        hasOpen: !!ap.openItem,
+        open: () => { this.setState({ openId: id, tip: null }); window.scrollTo(0, 0); }
+      });
+    });
+    records.sort((a, b) => a.rank - b.rank || b.score - a.score || a.company.localeCompare(b.company));
+    const fixed = this.props.company || '';
+    const open = records.filter((r) => (fixed ? r.company === fixed : r.id === this.state.openId))[0];
+    const name = fixed || (open ? open.company : '');
+    const long = this.state.period === 'long';
+    const lt = name && long ? this.longTerm(name, open) : { charts: [], history: [] };
+    return {
+      isList: !name,
+      isDetail: !!name,
+      backLabel: fixed ? 'All companies' : 'Back to final view',
+      isToday: !long && !!open,
+      isLong: long,
+      noToday: !long && !!name && !open,
+      showToday: () => this.setState({ period: 'today', tip: null }),
+      showLong: () => this.setState({ period: 'long', tip: null }),
+      todayBg: long ? '#ffffff' : '#171717', todayInk: long ? '#171717' : '#ffffff',
+      longBg: long ? '#171717' : '#ffffff', longInk: long ? '#ffffff' : '#171717',
+      from: this.state.from,
+      to: this.state.to,
+      setFrom: (e) => this.setState({ from: e.target.value }),
+      setTo: (e) => this.setState({ to: e.target.value }),
+      longNote: 'Earlier quarters are sample data',
+      isTodayTab: !long,
+      initials: String(name).split(' ').map((w) => w[0]).join('').slice(0, 2),
+      charts: lt.charts,
+      history: lt.history,
+      hasTip: !!this.state.tip,
+      tip: this.state.tip || { lines: [] },
+      hideTip: () => this.setState({ tip: null }),
+      d: open ? this.detail(open.id, open) : { company: name, verdict: 'Not approved today', fill: '#f2f2f2', ink: '#4d4d4d', byline: '', cards: [], sections: [] },
+      back: () => { if (fixed && this.props.onBack) this.props.onBack(); else this.setState({ openId: null, period: 'today' }); },
+      records: records,
+      none: records.length === 0,
+      approvedText: records.length + (records.length === 1 ? ' company approved' : ' companies approved'),
+      hasWaiting: waiting.length > 0,
+      waitingText: 'Not approved yet: ' + waiting.join(', ')
+    };
+  }
+}
+</script>
+</body>
+</html>

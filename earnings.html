@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Season Desk: AI reads fast, a person decides · Divyansh Srivastava</title>
+<meta name="description" content="An academic case study received while applying to D. E. Shaw: a desk for a research team on earnings day. The lead assigns, AI reads the results, the analyst checks every number at its source, and only an approved view reaches the firm.">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="sandbox.css">
+
+<style>
+/* ==========================================================================
+   EARNINGS SEASON DESK — case-specific devices
+   --------------------------------------------------------------------------
+   This story is about judgement under time pressure, so the page argues in
+   decisions: a stakeholder table, a timeline, the analyst's decision tree,
+   and the screens each decision became. Three muted colours carry the
+   product's own meaning and nothing else: green for checked, terracotta for
+   wrong or stopped, amber for "look twice".
+   ========================================================================== */
+.esd { --ok: #205a48; --ok-bg: #d8e8df; --bad: #b4472b; --bad-bg: #f3dcd4; --amb: #8a5a12; --amb-bg: #f3e4c4; }
+
+/* ---------- pill links under the brief ---------- */
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(16px, 1.8vw, 22px); }
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: clamp(12.5px, 0.6vw, 15px);
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.lnk:hover, .lnk:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lnk.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lnk.solid:hover { background: transparent; color: var(--ink); }
+.lnk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* ---------- people: today vs. what the desk gives ---------- */
+.ppl { margin-top: clamp(18px, 2.2vw, 28px); border-top: 1px solid var(--line); }
+.ppl .ph, .ppl .p {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.8vw, 28px);
+  padding: clamp(13px, 1.6vw, 20px) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.ppl .ph span { font-size: clamp(10.5px, 0.48vw, 12.5px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.ppl .who { display: flex; gap: 12px; align-items: flex-start; }
+.ppl .who img { width: 38px; height: 38px; border-radius: 50%; flex: none; background: var(--bg-2); }
+.ppl .who b { display: block; font-weight: 500; font-size: clamp(14px, 0.72vw, 17.5px); }
+.ppl .who small { display: block; margin-top: 3px; color: var(--mute); font-size: clamp(12px, 0.58vw, 14.5px); line-height: 1.4; }
+.ppl .now { font-size: clamp(13.5px, 0.66vw, 16.5px); line-height: 1.45; color: var(--bad); }
+.ppl .gain { font-size: clamp(13.5px, 0.66vw, 16.5px); line-height: 1.45; color: var(--ink); }
+@media (max-width: 700px) {
+  .ppl .ph { display: none; }
+  .ppl .p { grid-template-columns: 1fr; gap: 8px; }
+  .ppl .now::before { content: 'Today  '; color: var(--mute); font-size: 0.8em; }
+  .ppl .gain::before { content: 'The desk  '; color: var(--mute); font-size: 0.8em; }
+}
+
+/* ---------- the decision tree, rebuilt ----------
+   The full tree is a 160 KB diagram with every branch. This is its spine:
+   three gates that can stop the work, three questions that form the view,
+   and the four things that happen once it is formed. */
+.tree {
+  margin-top: clamp(22px, 2.8vw, 38px);
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-2);
+}
+.tree .tk {
+  font-size: clamp(10.5px, 0.48vw, 12.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+.tree .tk + .tk, .tree .gates + .tk, .tree .qs + .tk { margin-top: clamp(18px, 2.2vw, 28px); }
+.gates, .qs, .after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.after { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.node {
+  position: relative;
+  padding: clamp(11px, 1.2vw, 15px) clamp(12px, 1.3vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: clamp(13px, 0.64vw, 16px);
+  line-height: 1.35;
+}
+.node small { display: block; margin-top: 4px; font-size: 0.86em; color: var(--bad); }
+.q-col { display: grid; gap: 8px; align-content: start; }
+.q-col .head {
+  padding: clamp(11px, 1.2vw, 14px) clamp(12px, 1.3vw, 16px);
+  border-radius: 10px;
+  background: var(--dark);
+  color: var(--bg);
+  font-size: clamp(13.5px, 0.68vw, 17px);
+  font-weight: 500;
+}
+.q-col .node small { color: var(--mute); }
+.outs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.out {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: clamp(11.5px, 0.54vw, 13.5px);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.out.g { background: var(--ok-bg); color: var(--ok); box-shadow: none; }
+.out.r { background: var(--bad-bg); color: var(--bad); box-shadow: none; }
+.out.a { background: var(--amb-bg); color: var(--amb); box-shadow: none; }
+.after .node { text-align: center; border-radius: 999px; }
+.tree-cap { margin-top: 12px; font-size: clamp(11.5px, 0.52vw, 14px); color: var(--mute); line-height: 1.5; }
+@media (max-width: 760px) {
+  .gates, .qs { grid-template-columns: 1fr; }
+  .after { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- question to screen map ---------- */
+.map { margin-top: clamp(18px, 2.2vw, 28px); border-top: 1px solid var(--line); }
+.map .m {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: clamp(10px, 1.6vw, 24px);
+  padding: clamp(12px, 1.5vw, 18px) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.map .n { font-size: clamp(11.5px, 0.52vw, 14px); color: var(--faint); font-variant-numeric: tabular-nums; }
+.map b { font-weight: 500; font-size: clamp(14px, 0.7vw, 17.5px); }
+.map .to { font-size: clamp(13.5px, 0.66vw, 16.5px); color: var(--ink-2); line-height: 1.45; }
+.map a { font-size: clamp(11.5px, 0.52vw, 14px); color: var(--mute); padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; transition: color .3s var(--ease), border-color .3s var(--ease); }
+.map a::before { content: '\2193  '; }
+.map a:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 620px) { .map .m { grid-template-columns: 2.2em 1fr auto; } .map .to { grid-column: 2 / -1; } }
+.fnote { margin-top: 10px; font-size: clamp(11.5px, 0.52vw, 14px); color: var(--mute); }
+
+.sec > div:not(.rail) > .fig-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.fig-row .frame { background: #fff; }
+@media (max-width: 520px) {
+  .sec > div:not(.rail) > .fig-row.two { grid-template-columns: 1fr; }
+}
+.fig .frame.white { background: #fff; }
+
+/* ---------- the nine-step strip ---------- */
+.strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: clamp(16px, 2vw, 24px); }
+.strip span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: clamp(12px, 0.58vw, 14.5px);
+  color: var(--ink-2);
+}
+.strip span i { font-style: normal; color: var(--faint); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.strip span.on { background: var(--dark); color: var(--bg); border-color: var(--dark); }
+.strip span.on i { color: var(--mute); }
+
+/* ---------- decisions under a screen ---------- */
+.dec { margin-top: clamp(18px, 2.2vw, 28px); border-top: 1px solid var(--line); }
+.dec .d {
+  display: grid;
+  grid-template-columns: minmax(0, 14px) minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(10px, 1.6vw, 24px);
+  padding: clamp(12px, 1.5vw, 18px) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.dec .d i { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); align-self: center; }
+.dec .d i.g { background: var(--ok); }
+.dec .d i.r { background: var(--bad); }
+.dec .d i.a { background: #d99b2b; }
+.dec .d b { font-weight: 500; font-size: clamp(14px, 0.7vw, 17.5px); line-height: 1.35; }
+.dec .d span { font-size: clamp(13.5px, 0.66vw, 16.5px); line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 620px) {
+  .dec .d { grid-template-columns: 14px 1fr; row-gap: 4px; }
+  .dec .d span { grid-column: 2; }
+}
+
+/* ---------- what changed after research ---------- */
+.shift {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(18px, 2.2vw, 28px);
+}
+.shift .nb { padding: clamp(14px, 1.6vw, 20px); border: 1px solid var(--line); border-radius: 12px; }
+.shift .nb.was { border-color: color-mix(in srgb, var(--bad) 34%, transparent); background: color-mix(in srgb, var(--bad) 5%, transparent); }
+.shift .nb.now { border-color: color-mix(in srgb, var(--ok) 30%, transparent); background: color-mix(in srgb, var(--ok-bg) 45%, transparent); }
+.shift .k { display: block; font-size: clamp(10.5px, 0.48vw, 12.5px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
+.shift .was .k { color: var(--bad); }
+.shift .now .k { color: var(--ok); }
+.shift p { font-size: clamp(13.5px, 0.66vw, 16.5px); line-height: 1.5; }
+@media (max-width: 620px) { .shift { grid-template-columns: 1fr; } }
+
+/* ---------- everything built ---------- */
+.built {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(18px, 2.2vw, 28px);
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.built div { background: var(--bg); padding: clamp(16px, 1.8vw, 24px); }
+.built h3 { font-size: clamp(14.5px, 0.76vw, 18.5px); font-weight: 500; margin-bottom: 10px; }
+.built ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.built li { font-size: clamp(12.5px, 0.6vw, 15px); line-height: 1.4; color: var(--ink-2); padding-left: 13px; position: relative; }
+.built li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+@media (max-width: 860px) { .built { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .built { grid-template-columns: 1fr; } }
+/* ---------- live screens ----------
+   Every product figure is the prototype itself, opened at the screen the
+   section talks about. The poster is a capture of that same screen, so
+   nothing shifts when it goes live. These boot on a click, not on scroll:
+   ten copies of the app mounting as you read would be a lot to ask. */
+.sec > div:not(.rail) > figure.live {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(var(--case-max, 1180px), 100%);
+  margin-top: clamp(22px, 3vw, 38px);
+}
+.esd .sb-stage.sb-screen { height: auto; aspect-ratio: 1440 / 900; }
+.sb-screen .sb-poster { filter: none; }
+.sb-screen .sb-launch {
+  place-items: end center;
+  padding-bottom: clamp(16px, 2vw, 26px);
+  background: transparent;
+  transition: background .4s var(--ease), opacity .45s var(--ease);
+}
+.sb-screen .sb-launch:hover { background: rgba(244, 244, 244, 0.28); }
+figure.live > figcaption {
+  width: min(var(--prose, 760px), 100%);
+  margin: 12px auto 0;
+  font-size: clamp(11.5px, 0.52vw, 14px);
+  color: var(--mute);
+  line-height: 1.5;
+}
+figure.live > figcaption b { color: var(--ink); font-weight: 500; }
+/* ---------- the laptop hero ----------
+   A three.js laptop that rises, opens and wakes up on the desk's overview
+   (assets/laptop/, credits in NOTICE.md there). The still image underneath
+   is what shows until the first frame is drawn, and stays if WebGL is not
+   available. */
+.chero-media.lt {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: radial-gradient(120% 90% at 50% 30%, #fbfbfa 0%, #ecebe8 62%, #e2e1dd 100%);
+}
+.chero-media.lt > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity .6s var(--ease);
+}
+.chero-media.lt .lt-canvas {
+  position: absolute; inset: 0;
+  width: 100% !important; height: 100% !important;
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+.chero-media.lt.lt-live .lt-canvas { opacity: 1; }
+.chero-media.lt.lt-on > img { opacity: 0; }
+.lt-tip {
+  position: absolute; left: 50%; bottom: 14px;
+  transform: translate(-50%, 6px);
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.86); border: 1px solid var(--line);
+  font-size: 11.5px; color: var(--mute); white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.chero-media.lt.lt-live:hover .lt-tip { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .lt-tip { display: none; } }
+</style>
+</head>
+
+<body class="esd">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-pill">
+    <a href="index.html">Home</a>
+    <a href="work.html" class="on">Work</a>
+    <a href="process.html">Process</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="topbar wrap">
+    <p class="brand">
+      <b>Divyansh Srivastava</b>
+      <span>Roorkee, India</span>
+    </p>
+    <a class="resume" data-resume href="assets/resume.pdf">
+      Resume
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+    </a>
+  </div>
+
+  <main id="main">
+
+    <header class="chero wrap">
+      <div class="chero-media lt" data-laptop data-model="assets/laptop/mac.glb" data-screen="assets/laptop/esd-screen.jpg" role="img" aria-label="Earnings Season Desk: the team lead's overview of today's earnings calls, on a laptop that opens as the page loads">
+        <img src="assets/images/work/earnings.jpg?v=3d" alt="">
+        <span class="lt-tip" aria-hidden="true">Click the laptop to close it</span>
+      </div>
+      <div class="chero-text">
+        <p class="label">Academic case study &middot; 2026 &middot; Product design &amp; AI workflow</p>
+        <h1 data-words>AI reads the results fast. A person decides what they mean.</h1>
+        <div class="chero-brief">
+          <p class="label">In brief</p>
+          <p class="body">
+            An academic case study I received while applying to
+            D.&nbsp;E.&nbsp;Shaw: design a desk for an equity research team on earnings day, when many companies report at once
+            and a view has to be ready before the market opens. I spent most of
+            the time on one question, how an analyst actually thinks about a
+            quarter, and turned each step of that thinking into a screen. AI
+            reads the release; the analyst checks every headline number at its
+            source; the lead approves; only then does the firm see it.
+          </p>
+          <div class="links">
+            <a class="lnk solid" href="https://earnings-season-desk.vercel.app/" target="_blank" rel="noopener">
+              Open the live prototype
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="lnk" href="https://analysts-thought-process.vercel.app" target="_blank" rel="noopener">
+              The full decision tree
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="facts wrap">
+      <div><span class="k">Context</span><span class="v">Academic case study, received while applying to D.&nbsp;E.&nbsp;Shaw</span></div>
+      <div><span class="k">Output</span><span class="v">Working prototype &middot; 33 screens &middot; 2 roles</span></div>
+      <div><span class="k">When</span><span class="v">November 2026 &middot; M.Des, IIT Roorkee</span></div>
+      <div><span class="k">Role</span><span class="v">Solo &mdash; research, flows, interface, build</span></div>
+    </div>
+
+    <!-- ============ 01 THE PROBLEM ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">01 &mdash; The problem</p></div>
+      <div>
+        <h2>Many companies, one morning, <em>and a view everyone can trust</em></h2>
+        <p class="body" data-r>
+          In earnings season a research team can have eight companies
+          reporting on the same day. A lead decides who covers what. Each
+          analyst reads the results, compares them with what was expected,
+          listens to management on the call and decides whether the team's
+          view of the company changes. The rest of the firm then acts on that
+          view.
+        </p>
+        <p class="body" data-r>
+          AI can read a results release in seconds. That is the opportunity
+          and the risk: <b>a model that misreads one table produces a confident
+          wrong number</b>, and on earnings day nobody has time to notice. The
+          assignment was to design the desk where that speed is used without
+          that risk reaching anyone.
+        </p>
+
+        <div class="olist" style="margin-top:clamp(18px,2.2vw,28px)" data-r>
+          <div class="o"><span class="n">01</span><span class="x"><b>Time.</b> Results land early in the morning and the first view is needed before the market opens at 09:15.</span></div>
+          <div class="o"><span class="n">02</span><span class="x"><b>Trust.</b> Readers across the firm cannot tell a checked number from an AI guess, or an opinion from a fact.</span></div>
+          <div class="o"><span class="n">03</span><span class="x"><b>Ownership.</b> Status lives in chats. Two people end up on one company, or nobody is on another.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 PEOPLE ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">02 &mdash; Who is racing the clock</p></div>
+      <div>
+        <h2>Four people, <em>four different needs</em></h2>
+        <p class="body" data-r>
+          The roles come from the assignment and from desk research, not from
+          interviews, and I named them so the flows could be written as one
+          person handing work to another.
+        </p>
+
+        <div class="ppl" data-r>
+          <div class="ph"><span>Who</span><span>Today</span><span>What the desk gives</span></div>
+          <div class="p">
+            <div class="who"><img src="assets/images/case/esd-av-lead.png" alt=""><div><b>Ved, team lead</b><small>Every call covered in time</small></div></div>
+            <p class="now">Chases status across chats; two people end up on one company.</p>
+            <p class="gain">One board to assign, track and approve.</p>
+          </div>
+          <div class="p">
+            <div class="who"><img src="assets/images/case/esd-av-analyst.png" alt=""><div><b>Ram, analyst</b><small>A view I can defend, fast</small></div></div>
+            <p class="now">Numbers are scattered across documents; AI can misread a table.</p>
+            <p class="gain">Each key number checked at its source.</p>
+          </div>
+          <div class="p">
+            <div class="who"><img src="assets/images/case/esd-av-cover.png" alt=""><div><b>Geeta, covering colleague</b><small>Step in without a long handover</small></div></div>
+            <p class="now">No record of what was already done.</p>
+            <p class="gain">Notes and progress move with the company.</p>
+          </div>
+          <div class="p">
+            <div class="who"><img src="assets/images/case/esd-av-firm.png" alt=""><div><b>The wider firm, reader</b><small>Know what to rely on</small></div></div>
+            <p class="now">Cannot tell opinion from checked fact.</p>
+            <p class="gain">Only approved views, with who concluded and when.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 EARNINGS DAY ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">03 &mdash; How earnings day runs</p></div>
+      <div>
+        <h2>The results are not announced on the call. <em>They come first.</em></h2>
+        <p class="body" data-r>
+          My first model of the day was wrong in a way that mattered. I assumed
+          the analyst does everything after the call. Desk research said the
+          work is staged, and each stage produces something different: a
+          written release comes first, a short first take follows within about
+          half an hour, and the call can be an hour to a day later.
+        </p>
+
+        <div class="tl" data-r>
+          <div class="t"><p class="when">Days before</p><p class="what">Lead assigns companies. Analyst writes down what they expect and what would change their mind.</p></div>
+          <div class="t"><p class="when">Release</p><p class="what">The company publishes results. In India, within 30 minutes of the board meeting ending.</p></div>
+          <div class="t warn"><p class="when">About 30 minutes later</p><p class="what">First take: actual against expected, beat or miss, guidance. This has to reach the lead before 09:15.</p></div>
+          <div class="t"><p class="when">An hour to a day later</p><p class="what">Earnings call. Was our question answered, or side-stepped?</p></div>
+          <div class="t"><p class="when">After the call</p><p class="what">Final view: does this change what we believe about the company? The lead reviews and approves.</p></div>
+          <div class="t"><p class="when">Up to five working days</p><p class="what">The official transcript arrives. Quotes are checked against it.</p></div>
+        </div>
+
+        <div class="shift" data-r>
+          <div class="nb was"><span class="k">First version</span><p>One long submission after the call. The first take stayed with the analyst, sometimes until 18:00, so no view reached the lead before market open.</p></div>
+          <div class="nb now"><span class="k">After research</span><p>Two outputs. A nine-step first take goes to the lead straight away, marked unreviewed. The final view updates the same record after the call.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 HOW AN ANALYST THINKS ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">04 &mdash; How an analyst thinks</p></div>
+      <div>
+        <h2>Most of the effort went into <em>one decision tree</em></h2>
+        <p class="body" data-r>
+          Before drawing a screen I wrote out the analyst's reasoning as a
+          tree that had to hold for any company, whether it gives guidance or
+          not, whether brokers agree or not, whether there is a call or not.
+          It went through four versions. Its shape is simple: three gates that
+          can stop the work, three questions that form the view, and what
+          happens once the view exists.
+        </p>
+
+        <div class="tree" data-r>
+          <p class="tk">Gates &mdash; any &ldquo;no&rdquo; stops or redirects the work</p>
+          <div class="gates">
+            <div class="node">Can I cover this company?<small>No: hand it back to the lead</small></div>
+            <div class="node">What do I believe today?<small>No view yet: write it first</small></div>
+            <div class="node">Can I trust each number?<small>No: correct it, or flag it</small></div>
+          </div>
+
+          <p class="tk">Questions &mdash; each has a test before it has an answer</p>
+          <div class="qs">
+            <div class="q-col">
+              <div class="head">Beat or miss?</div>
+              <div class="node">Same basis as the estimate?<small>No: no verdict</small></div>
+              <div class="node">Is there an estimate at all?<small>No: use the company's guidance</small></div>
+              <div class="node">Is the gap big enough?<small>No: in line</small></div>
+              <div class="outs"><span class="out g">Beat</span><span class="out r">Miss</span><span class="out a">Why?</span></div>
+            </div>
+            <div class="q-col">
+              <div class="head">What is management saying?</div>
+              <div class="node">Did they say anything ahead?<small>No: ask why not</small></div>
+              <div class="node">Do I have their exact words?<small>No: do not rely on it</small></div>
+              <div class="node">Comparable with last time?<small>No: a new baseline</small></div>
+              <div class="outs"><span class="out g">Raised</span><span class="out">Held</span><span class="out r">Cut</span></div>
+            </div>
+            <div class="q-col">
+              <div class="head">Does it change our view?</div>
+              <div class="node">Does it touch our reasons?<small>No: unchanged</small></div>
+              <div class="node">Does it go against them?<small>No: stronger</small></div>
+              <div class="node">Sure it will last?<small>No: under review</small></div>
+              <div class="outs"><span class="out a">Weaker</span><span class="out r">Changed</span><span class="out">Tell the lead</span></div>
+            </div>
+          </div>
+
+          <p class="tk">Then</p>
+          <div class="after">
+            <div class="node">Write it with sources</div>
+            <div class="node">Lead approves</div>
+            <div class="node">Share with the firm</div>
+            <div class="node">New news reopens it</div>
+          </div>
+        </div>
+        <p class="tree-cap" data-r>
+          The spine of the tree. The <a href="https://analysts-thought-process.vercel.app" target="_blank" rel="noopener"><b>full version</b></a>
+          has every branch, including absence, conflicts of interest, late
+          releases and restated results.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 05 THINKING TO SCREENS ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">05 &mdash; From thinking to screens</p></div>
+      <div>
+        <h2>Each question became a step. <em>Each step, one screen.</em></h2>
+        <p class="body" data-r>
+          I took one flow all the way down instead of sketching ten shallowly:
+          an analyst receives a company, verifies what the AI read, decides
+          beat or miss, listens to the call, and the lead approves. Every
+          screen in that flow answers exactly one question from the tree.
+        </p>
+
+        <div class="map" data-r>
+          <div class="m"><span class="n">01</span><b>Can I take this on?</b><span class="to">Accept or reject, with clashes shown</span><a href="#assign">06</a></div>
+          <div class="m"><span class="n">02</span><b>What do I believe today?</b><span class="to">Starting point, written before results</span><a href="#verdict">08</a></div>
+          <div class="m"><span class="n">03</span><b>Can I trust each number?</b><span class="to">AI reads, the analyst checks the source</span><a href="#verify">07</a></div>
+          <div class="m"><span class="n">04</span><b>Beat or miss, and why?</b><span class="to">AI suggests; overruling needs a reason</span><a href="#verdict">08</a></div>
+          <div class="m"><span class="n">05</span><b>What is management saying?</b><span class="to">Each question answered or side-stepped</span><a href="#call">09</a></div>
+          <div class="m"><span class="n">06</span><b>Does it change our view?</b><span class="to">Confidence, and the case against me</span><a href="#call">09</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 ASSIGN ============ -->
+    <section class="sec wrap spine" id="assign">
+      <div class="rail"><p class="label">06 &mdash; Assign</p></div>
+      <div>
+        <h2>The lead assigns. <em>The analyst can say no.</em></h2>
+        <p class="body" data-r>
+          The flow starts with an owner for every company. AI proposes a
+          plan, but it is a proposal: each pick shows why it was made, and
+          nothing is sent until the lead confirms.
+        </p>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ved · Overview</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/Responses.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-overview.jpg" alt="Lead's overview: eight earnings calls today, four still need an analyst" loading="lazy">
+              <iframe title="Lead's overview: eight earnings calls today, four still need an analyst (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Assign, change or open a call: it is the real screen.</span>
+            </div>
+          </div>
+          <figcaption>The lead's morning. Eight calls, four without an analyst, one rejected with its reason, and the AI's first reading of a release marked &ldquo;AI read, not checked&rdquo; until a person has looked.</figcaption>
+        </figure>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ved · AI assign</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/AiPlan.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-plan.jpg" alt="AI assignment plan with reasons for each pick" loading="lazy">
+              <iframe title="AI assignment plan with reasons for each pick (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Click a face to change a pick.</span>
+            </div>
+          </div>
+          <figcaption><b>AI plan.</b> Past quarters on the company, accuracy and notes on time sit beside every pick. Any face can be clicked to change it.</figcaption>
+        </figure>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Overview</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/Analyst.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-accept.jpg" alt="Requests arrive with a countdown and clash warnings" loading="lazy">
+              <iframe title="Requests arrive with a countdown and clash warnings (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Accept or reject a request.</span>
+            </div>
+          </div>
+          <figcaption><b>Analyst&rsquo;s side.</b> Requests arrive with a countdown to the call and any time clash already marked.</figcaption>
+        </figure>
+
+        <div class="dec" data-r>
+          <div class="d"><i></i><b>Nothing is sent until the lead confirms</b><span>AI does the tedious matching; the lead keeps the decision.</span></div>
+          <div class="d"><i class="r"></i><b>Rejecting needs a reason</b><span>A time clash or a conflict of interest. The lead sees it at once and reassigns.</span></div>
+          <div class="d"><i class="g"></i><b>A covering colleague is named up front</b><span>So an absence later in the day never leaves a company without an owner.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 VERIFY ============ -->
+    <section class="sec wrap spine" id="verify">
+      <div class="rail"><p class="label">07 &mdash; Verify</p></div>
+      <div>
+        <h2>Every headline number is <em>checked at its source</em></h2>
+        <p class="body" data-r>
+          This is the heart of the desk. The AI has already read the release
+          and run its own checks on unit, sign and arithmetic. The analyst
+          still decides, row by row, and the decision has four honest answers,
+          not two.
+        </p>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Infosys · First take</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/AVerify.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-numbers.jpg" alt="Key numbers step: revenue confirmed, operating profit being corrected with a reason, net profit highlighted to look twice" loading="lazy">
+              <iframe title="Key numbers step: revenue confirmed, operating profit being corrected with a reason, net profit highlighted to look twice (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Confirm, correct or mark a number you can&rsquo;t verify.</span>
+            </div>
+          </div>
+          <figcaption>Step 3 of the first take. Revenue confirmed; operating profit being corrected, with the reason picked from a fixed list; net profit highlighted because it sits close to the expected range.</figcaption>
+        </figure>
+
+        <div class="dec" data-r>
+          <div class="d"><i class="g"></i><b>Matches source</b><span>The row turns green. The source document is one click away.</span></div>
+          <div class="d"><i class="r"></i><b>Correct it, and say why</b><span>Wrong document, statement, row, unit, footnote, maths, or sources disagree. The reason travels with the number to the lead.</span></div>
+          <div class="d"><i class="a"></i><b>Look twice here</b><span>A number close to the expected range decides beat or miss, so the desk highlights it and says why.</span></div>
+          <div class="d"><i></i><b>Can&rsquo;t verify</b><span>A valid answer. Pretending to have checked is the failure the desk is designed against.</span></div>
+        </div>
+
+        <div class="strip" data-r>
+          <span><i>1</i>Starting point</span><span><i>2</i>What arrived</span><span class="on"><i>3</i>Key numbers</span><span><i>4</i>Beat or miss</span><span><i>5</i>Verdict</span><span><i>6</i>Why the gap</span><span><i>7</i>Guidance</span><span><i>8</i>Our view</span><span><i>9</i>Send to lead</span>
+        </div>
+        <p class="fnote" data-r>
+          The first take in nine short steps. &ldquo;Why the gap&rdquo; is skipped when everything is in line.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 08 VERDICT ============ -->
+    <section class="sec wrap spine" id="verdict">
+      <div class="rail"><p class="label">08 &mdash; Beat or miss</p></div>
+      <div>
+        <h2>The AI suggests a verdict. <em>Disagreeing costs one sentence.</em></h2>
+        <p class="body" data-r>
+          Beat or miss is only meaningful against something. Before the
+          results, the analyst writes down the expected range, where it came
+          from, and what would change their mind. After, each number is set
+          against that range, last quarter and a year ago. The suggested
+          verdict follows from the numbers; choosing a different one asks for
+          a reason, so the lead can see the judgement, not just the label.
+        </p>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Infosys · First take</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/APrepare.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-preview.jpg" alt="Starting point: view, expected numbers and questions for the call" loading="lazy">
+              <iframe title="Starting point: view, expected numbers and questions for the call (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Step through the first take with Continue.</span>
+            </div>
+          </div>
+          <figcaption><b>Before.</b> Our view, expected numbers with their source, what would change my mind, and questions to carry into the call.</figcaption>
+        </figure>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Infosys · First take</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/AVerdict.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-verdict.jpg" alt="Verdict: each number set against expectation, with a suggested overall verdict" loading="lazy">
+              <iframe title="Verdict: each number set against expectation, with a suggested overall verdict (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Pick a verdict, then Continue.</span>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Net profit misses, large deal wins beat. The desk suggests &ldquo;Mixed&rdquo; and the analyst agrees.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 09 THE CALL ============ -->
+    <section class="sec wrap spine" id="call">
+      <div class="rail"><p class="label">09 &mdash; After the call</p></div>
+      <div>
+        <h2>The first take is provisional. <em>The call can change it.</em></h2>
+        <p class="body" data-r>
+          The questions written before the results come back during the call,
+          so the analyst walks in knowing what to listen for, and marks each
+          one answered or side-stepped. AI drafts remarks from the transcript,
+          and the analyst checks each against it before relying on it.
+        </p>
+        <p class="body" data-r>
+          The conclusion asks for two things most forms leave out: <b>how sure
+          am I, and what is the best argument that I am wrong</b>. And it
+          allows the answer &ldquo;under review&rdquo;. The desk does not force
+          a yes or no before the evidence is there.
+        </p>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Infosys · Final view</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/AView.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-call.jpg" alt="During the call: each prepared question marked answered, side-stepped or not asked" loading="lazy">
+              <iframe title="During the call: each prepared question marked answered, side-stepped or not asked (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Mark each question as the call goes.</span>
+            </div>
+          </div>
+          <figcaption><b>During the call.</b> Pricing was side-stepped; that is itself information.</figcaption>
+        </figure>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ram · Infosys · Final view</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/AShare.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-conclusion.jpg" alt="Conclusion: confidence, estimates, best argument against, and under review" loading="lazy">
+              <iframe title="Conclusion: confidence, estimates, best argument against, and under review (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Set confidence and estimates.</span>
+            </div>
+          </div>
+          <figcaption><b>Conclusion.</b> Fairly sure, estimates unchanged, and the outcome left under review.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 10 REVIEW ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">10 &mdash; Review and share</p></div>
+      <div>
+        <h2>The lead approves. <em>The firm reads one view.</em></h2>
+        <p class="body" data-r>
+          The lead sees the analyst's work as a decision, not a document: the
+          verdict, the view, the confidence, what to look at closely, and
+          every number that was corrected and why. From there it is approve,
+          ask a question, or send back to a named step, which returns as a new
+          version.
+        </p>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ved · Review queue</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/Review.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-review.jpg" alt="Lead's review of Infosys: verdict, view, a highlighted surprise and the results table" loading="lazy">
+              <iframe title="Lead's review of Infosys: verdict, view, a highlighted surprise and the results table (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Approve, ask a question or send it back.</span>
+            </div>
+          </div>
+          <figcaption>Review of one company. The surprise is called out first, and the corrected number is listed with its reason under the results.</figcaption>
+        </figure>
+
+        <figure class="live" data-r>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-desk &rsaquo; Ved · Today&rsquo;s final view</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage sb-screen" data-app="assets/sandbox/earnings/FullDay.dc.html" data-w="1440" data-boot="click">
+              <img class="sb-poster" src="assets/images/posters/esd-final.jpg" alt="Today's final view: one row per approved company with results, guidance and conclusion" loading="lazy">
+              <iframe title="Today's final view: one row per approved company with results, guidance and conclusion (live screen)" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Try this screen</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Open a row, or switch the presenter guide.</span>
+            </div>
+          </div>
+          <figcaption>Today&rsquo;s final view. One page the firm can treat as the truth for the day. A company appears only once approved, ordered by the lead&rsquo;s priority and then by the size of the surprise.</figcaption>
+        </figure>
+
+        <div class="dec" data-r>
+          <div class="d"><i></i><b>Disagreement is kept</b><span>If the lead holds a different view, both are recorded rather than one overwriting the other.</span></div>
+          <div class="d"><i></i><b>Shared with the right people</b><span>A summary for each audience: head of research, portfolio managers, the covering colleague.</span></div>
+          <div class="d"><i></i><b>Traceable</b><span>Who concluded, who approved, and when, on every row.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 BUILT ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">11 &mdash; What got built</p></div>
+      <div>
+        <h2>The main flow, and <em>everything around it</em></h2>
+        <p class="body" data-r>
+          The prototype runs in the browser with both roles. Log in as the
+          lead, assign, log out, log in as the analyst and the request is
+          waiting. Everything below works on sample data.
+        </p>
+
+        <div class="sandbox sandbox--wide" data-r>
+          <div class="sb-head">
+            <span class="sb-title">Earnings Season Desk</span>
+            <span class="sb-sub">Both roles, 33 screens, eight companies on one earnings day.</span>
+          </div>
+          <div class="sb-win">
+            <div class="sb-bar">
+              <div class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="sb-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/></svg>earnings-season-desk.vercel.app</span>
+              <div class="sb-tools">
+                <span class="sb-live"><i></i>Live</span>
+                <button class="sb-tool" type="button" data-sb-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg><span class="sb-label">Reset</span></button>
+                <a class="sb-tool sb-tool--go" data-sb-open target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 19V7.8A1.8 1.8 0 0 1 5 6h5"/></svg><span class="sb-label">Open full screen</span></a>
+              </div>
+            </div>
+            <div class="sb-stage" data-app="assets/sandbox/earnings/Main.dc.html" data-w="1440">
+              <img class="sb-poster" src="assets/images/posters/esd-login.jpg" alt="Earnings Season Desk login: log in as Ved, team lead, or Ram, analyst" loading="lazy">
+              <iframe title="Earnings Season Desk, live build" loading="lazy"></iframe>
+              <button class="sb-launch" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z"/></svg>Launch the live build</span></button>
+              <span class="sb-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M9.2 10.4V4.3a1.6 1.6 0 0 1 3.2 0v6"/><path d="M12.4 10.6V6.2a1.6 1.6 0 0 1 3.2 0v5.4"/><path d="M15.6 11.6V9a1.6 1.6 0 0 1 3.2 0v5.6c0 3.5-2.5 6.4-6.2 6.4-3.4 0-4.9-1.6-6.6-4.6l-2-3.5a1.6 1.6 0 0 1 2.7-1.7l1.3 2"/></svg>Log in as Ved, assign a call, then log out and log in as Ram.</span>
+            </div>
+          </div>
+          <p class="sb-foot">
+            <span>The whole prototype, running from this page. Reset starts the day again.</span>
+            <span class="sb-mobile">Built for a desktop screen &mdash; open it full screen on a phone.</span>
+          </p>
+        </div>
+
+        <div class="built" data-r>
+          <div>
+            <h3>Plan and assign</h3>
+            <ul><li>Login by role</li><li>Today&rsquo;s calls, search and filters</li><li>Sort by priority and surprise</li><li>AI assignment plan with reasons</li><li>Assign, change or take back</li><li>Covering colleague per call</li><li>Time clash warnings</li><li>Team board with progress</li><li>Mark absent and hand over</li></ul>
+          </div>
+          <div>
+            <h3>Analyse</h3>
+            <ul><li>Accept or reject with a reason</li><li>My tasks with countdowns</li><li>Nine-step first take</li><li>AI numbers linked to sources</li><li>Confirm, correct or can&rsquo;t verify</li><li>Beat or miss and verdict</li><li>Guidance change check</li><li>Call remarks from transcript</li><li>Final view after the call</li></ul>
+          </div>
+          <div>
+            <h3>Review and share</h3>
+            <ul><li>Review queue by analyst</li><li>Approve, ask or send back</li><li>Versions and activity log</li><li>Both views kept if they differ</li><li>Open items with owner and due date</li><li>A summary for each audience</li><li>Today&rsquo;s final view</li><li>Company record and past quarters</li><li>Searchable history</li></ul>
+          </div>
+          <div>
+            <h3>Work together</h3>
+            <ul><li>Team and one-to-one chat</li><li>Automatic updates in chat</li><li>Notifications</li><li>Notepad per company</li><li>Notes move with a handover</li><li>AI assistant</li><li>Planned leave respected</li><li>Company data search</li></ul>
+          </div>
+        </div>
+
+        <div class="metrics" style="margin-top:clamp(26px,3vw,42px)" data-r>
+          <div><p class="n">33</p><p class="l">Screens in the prototype</p></div>
+          <div><p class="n">9</p><p class="l">Steps in the first take</p></div>
+          <div><p class="n">4</p><p class="l">Answers per number, not two</p></div>
+          <div><p class="n">1</p><p class="l">Shared view for the firm</p></div>
+        </div>
+
+        <div class="links" data-r>
+          <a class="lnk solid" href="https://earnings-season-desk.vercel.app/" target="_blank" rel="noopener">
+            Try it: log in as Ved, then as Ram
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 TAKEAWAY ============ -->
+    <section class="sec wrap spine">
+      <div class="rail"><p class="label">12 &mdash; Takeaway</p></div>
+      <div>
+        <h2>Design the judgement <em>before the interface</em></h2>
+        <p class="body" data-r>
+          The screens came quickly once the tree existed, because every field
+          had a reason to be there: it was a question the analyst already asks.
+          The research changed the product more than any layout decision did.
+          Learning that the first take has to stand on its own before the
+          market opens split one long form into two outputs, and that is the
+          structure everything else hangs on.
+        </p>
+        <p class="body" data-r>
+          The other thing I would carry forward is how the AI is placed. It
+          never decides; it reads, suggests and drafts, and every place it
+          does so is marked until a person has looked. The cost of disagreeing
+          with it is kept deliberately small, one click and one sentence, so
+          that people actually do.
+        </p>
+
+        <div class="note-box" style="margin-top:clamp(20px,2.4vw,32px)" data-r>
+          <p class="body">
+            <b>Scope, honestly.</b> This was a time-boxed academic case study, set as part of applying to D.&nbsp;E.&nbsp;Shaw and
+            done alone. The roles and the earnings-day process come from desk
+            research, not interviews with analysts. The prototype is front end
+            only: there is no server, the AI responses are scripted, and the
+            company figures are sample data for the demo. Refreshing the page
+            resets it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT ============ -->
+    <nav class="next wrap" aria-label="Next case study">
+      <a href="arth.html">
+        <span>
+          <span class="k">Next case study</span><br>
+          <span class="v">Arth &mdash; e-commerce analytics</span>
+        </span>
+        <span class="go">&rarr;</span>
+      </a>
+    </nav>
+
+  </main>
+</div><!-- /.page -->
+
+<footer class="foot">
+  <div class="foot-meta">
+    <span>Portfolio 2025 &mdash; 2026</span>
+    <span>Divyansh Srivastava</span>
+    <span>29.8543&deg; N, 77.8880&deg; E</span>
+  </div>
+  <div class="foot-mid">
+    <p class="label">Have a nice project?</p>
+    <a href="mailto:divyanshbittu2002@gmail.com">Get in touch</a>
+  </div>
+  <div class="foot-end">
+    <p class="c1">&copy; 2026 Divyansh Srivastava<br>Roorkee, Uttarakhand</p>
+    <div class="c2">
+      <a class="pill-dark" href="mailto:divyanshbittu2002@gmail.com">Email</a>
+      <a class="pill-dark" data-resume href="assets/resume.pdf">R&eacute;sum&eacute;</a>
+    </div>
+    <p class="c3"><a href="index.html">Home</a><br><a href="work.html">Work</a><br><a href="contact.html">Contact</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="sandbox.js"></script>
+<script src="assets/laptop/esd-laptop.js" defer></script>
+</body>
+</html>

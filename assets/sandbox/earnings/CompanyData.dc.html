@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Company data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>body{margin:0;background:#fafafa}.cd-row:hover{background:#fafafa !important}.cd-row:focus-visible,.cd-in:focus-visible{outline:2px solid #006bff;outline-offset:-2px}</style></helmet>
+<div style="width: 100%; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #171717">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+  <main style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">Company data</h1>
+        <p style="margin: 0; color: #666666">Open a company for today’s record or its long-term history.</p>
+      </div>
+      <input type="search" class="cd-in" aria-label="Search companies" placeholder="Search company, ticker or sector" value="{{ query }}" onChange="{{ setQuery }}" style="flex: 0 1 340px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; background: #ffffff; font-family: inherit; font-size: 14px; color: #171717">
+    </div>
+    <div style="overflow-x: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+      <div style="min-width: 520px">
+        <div style="display: grid; grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr) 24px; align-items: center; gap: 12px; padding: 10px 20px; background: #fafafa; border-bottom: 1px solid #eaeaea; font-size: 12px; font-weight: 500; color: #666666"><span>Company</span><span>Sector</span><span></span></div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <button type="button" class="cd-row" onClick="{{ r.open }}" style="display: grid; grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr) 24px; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 20px; border: 0; border-bottom: 1px solid #f2f2f2; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+            <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #f2f2f2; font-size: 13px; font-weight: 600">{{ r.initials }}</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ r.name }}</span><span style="font-size: 12px; color: #8f8f8f">{{ r.ticker }}</span></span></span>
+            <span style="color: #4d4d4d">{{ r.sector }}</span>
+            <span aria-hidden="true" style="color: #8f8f8f; font-size: 18px">›</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 24px; text-align: center; color: #666666">No company matches.</p></sc-if>
+      </div>
+    </div>
+  </main>
+</sc-if>
+<sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="FinalView" company="{{ picked }}" on-back="{{ back }}" work="{{ work }}" priority="{{ priority }}" hint-size="100%,760px"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"work":{"editor":null},"priority":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: '', picked: '' };
+  }
+
+  renderVals() {
+    const work = this.props.work || {};
+    const all = [['Asian Paints', 'ASIANPAINT', 'Paints'], ['Cipla', 'CIPLA', 'Pharma'], ['Dixon Technologies', 'DIXON', 'Electronics manufacturing'], ['HCLTech', 'HCLTECH', 'IT services'], ['Infosys', 'INFY', 'IT services'], ['JSW Steel', 'JSWSTEEL', 'Metals'], ['Marico', 'MARICO', 'Consumer goods'], ['Wipro', 'WIPRO', 'IT services']];
+    const q = this.state.query.trim().toLowerCase();
+    const done = {};
+    Object.keys(work).forEach((k) => { const x = (work[k] || {}).final; if (x && x.status === 'approved' && x.report) done[x.report.company] = x.report; });
+    const faces = { Ram: '8764eec63e41b602a9571936e6eb4dc3', Shyam: '597f21c5b4f67306e6c7f819a49b2362', Sita: '14fd3bb186479b9003f3c5fdd422f125', Geeta: '388392775c0dbd2cb4228f7baf3be7b1' };
+    const tones = { Beat: ['#cdeed5', '#0b3d1a'], Miss: ['#ffd6d8', '#7a0b10'], Mixed: ['#ffdd99', '#3d2200'] };
+    const rows = all.filter((c) => !q || c.join(' ').toLowerCase().indexOf(q) !== -1).map((c) => {
+      const r = done[c[0]];
+      const who = r ? r.analyst || 'Ram' : '';
+      const tone = (r && tones[r.verdict]) || ['#f2f2f2', '#666666'];
+      return { name: c[0], ticker: c[1], sector: c[2], initials: c[0].split(' ').map((w) => w[0]).join('').slice(0, 2), hasFace: !!faces[who], face: faces[who] ? 'avatars/' + faces[who] + '.svg' : '', analyst: who || '—', analystInk: who ? '#171717' : '#8f8f8f', verdict: r ? r.verdict : 'Pending', fill: tone[0], ink: tone[1], view: r ? r.outcome : 'Not approved yet', open: () => this.setState({ picked: c[0] }) };
+    });
+    return {
+      isList: !this.state.picked,
+      isCompany: !!this.state.picked,
+      picked: this.state.picked,
+      back: () => this.setState({ picked: '' }),
+      work: work,
+      priority: this.props.priority || {},
+      query: this.state.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      rows: rows,
+      none: rows.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

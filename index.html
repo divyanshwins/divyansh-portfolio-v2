@@ -125,6 +125,30 @@
 
 /* .shot-tbd (awaiting-artwork field) now lives in core.css */
 
+/* ---------- featured case study ----------
+   One project gets pitched before the rest: its card at the size of a duo
+   card, with the reason to open it set beside it rather than under it. */
+.feat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+.feat .shot { aspect-ratio: 4 / 3; }
+.feat-text { max-width: 52ch; }
+.feat-t {
+  margin: 12px 0 14px;
+  font-size: clamp(26px, 2.2vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.feat-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: clamp(18px, 2vw, 26px); }
+.feat-try { font-size: clamp(13px, 0.6vw, 15.5px); color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .3s var(--ease), color .3s var(--ease); }
+.feat-try:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 760px) { .feat { grid-template-columns: minmax(0, 1fr); } }
+
+
 /* ---------- work groups ----------
    Two kinds of work, and the distinction is worth making before the reader
    starts judging: paid client work and self-directed projects are not the
@@ -242,7 +266,36 @@
     <section class="work wrap" aria-labelledby="work-h">
       <div class="work-lead">
         <h2 class="label" id="work-h">Selected work</h2>
-        <span class="label">Eight projects &mdash; 2025 to 2026</span>
+        <span class="label">Nine projects &mdash; 2025 to 2026</span>
+      </div>
+
+      <!-- ---- featured: the case study to open first ---- -->
+      <div class="work-group">
+        <div class="group-head">
+          <h3 class="label">Featured case study</h3>
+          <span class="label">Academic &middot; D.&nbsp;E.&nbsp;Shaw</span>
+        </div>
+
+        <div class="feat">
+          <a class="card" href="earnings.html" data-peek="View Earnings Season Desk ↗" data-r>
+            <div class="shot"><img src="assets/images/work/earnings.jpg?v=3d" alt="Earnings Season Desk: the team lead's overview of today's earnings calls, on a laptop"></div>
+          </a>
+          <div class="feat-text" data-r>
+            <p class="label">Product design &middot; AI workflow &middot; 2026</p>
+            <h4 class="feat-t">Earnings Season Desk</h4>
+            <p class="body">
+              An academic case study I received while applying to
+              D.&nbsp;E.&nbsp;Shaw. A desk for an equity research team on
+              earnings day: AI reads the results fast, analysts check every
+              number at its source, and the lead approves before the firm sees
+              a view. Every screen in the case study is the live prototype.
+            </p>
+            <div class="feat-links">
+              <a class="pill" href="earnings.html">Read the case study</a>
+              <a class="feat-try" href="https://earnings-season-desk.vercel.app/" target="_blank" rel="noopener">Try the prototype &nearr;</a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- ---- group 01: internship & work ----

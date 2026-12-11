@@ -105,7 +105,11 @@
 
     if (launch) launch.addEventListener('click', boot);
 
-    if (!thrifty && 'IntersectionObserver' in window) {
+    /* data-boot="click" waits for the launch button. For a page with many
+       windows, where booting each one as it scrolls past would mount the
+       app over and over for a reader who only wanted to read. */
+    var lazy = stage.dataset.boot === 'click';
+    if (!lazy && !thrifty && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); boot(); } });
       }, { rootMargin: '300px 0px' });

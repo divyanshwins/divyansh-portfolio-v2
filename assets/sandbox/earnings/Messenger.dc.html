@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: messages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.btn-secondary:hover{background:#f2f2f2 !important}
+.btn-chat:hover{background:#ebebeb !important}
+button:focus-visible,input:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+</style>
+</helmet>
+
+<div style="height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+  <header style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: #ffffff; border-bottom: 1px solid #eaeaea">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button type="button" class="btn-secondary" aria-label="Back to the desk" title="Back to the desk" onClick="{{ back }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #eaeaea; border-radius: 999px; background: #ffffff; color: #171717; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      </button>
+      <h1 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em">Messages</h1>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <img src="{{ meAvatar }}" alt="" width="30" height="30" style="display: block; border-radius: 999px">
+      <span>{{ meName }}</span>
+    </div>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <nav aria-label="Chats" style="flex: 0 0 300px; max-width: 40%; overflow-y: auto; padding: 12px; background: #ffffff; border-right: 1px solid #eaeaea; display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{ chats }}" as="c" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <sc-if value="{{ c.hasHeading }}" hint-placeholder-val="{{ false }}">
+            <span style="padding: 8px 8px 2px; color: #666666; font-size: 12px; font-weight: 500">{{ c.heading }}</span>
+          </sc-if>
+          <button type="button" class="btn-chat" aria-current="{{ c.current }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px; border: 0; border-radius: 8px; background: {{ c.bg }}; color: #171717; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+            <sc-if value="{{ c.isGroup }}" hint-placeholder-val="{{ false }}">
+              <span style="flex: 0 0 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #171717; color: #ffffff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"></path></svg></span>
+            </sc-if>
+            <sc-if value="{{ c.isPerson }}" hint-placeholder-val="{{ true }}">
+              <img src="{{ c.avatar }}" alt="" width="36" height="36" style="flex: 0 0 36px; display: block; border-radius: 999px">
+            </sc-if>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+              <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">{{ c.name }}</span><span style="color: #666666; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 11px">{{ c.time }}</span></span>
+              <span style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #666666; font-size: 12px">{{ c.preview }}</span>
+            </span>
+            <sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ false }}">
+              <span style="flex: 0 0 auto; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #006bff; color: #ffffff; font-size: 11px; line-height: 18px; font-weight: 600; text-align: center">{{ c.unread }}</span>
+            </sc-if>
+          </button>
+        </div>
+      </sc-for>
+    </nav>
+
+    <section aria-label="{{ title }}" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+      <div style="flex: 0 0 auto; padding: 12px 24px; background: #ffffff; border-bottom: 1px solid #eaeaea">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">{{ title }}</h2>
+        <p style="margin: 0; color: #666666; font-size: 12px">{{ subtitle }}</p>
+      </div>
+
+      <!-- newest first in the list, drawn bottom up, so the view stays on the latest message -->
+      <div role="log" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; gap: 12px; padding: 20px 24px">
+        <sc-for list="{{ thread }}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column">
+            <sc-if value="{{ m.isAuto }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: center; max-width: 520px; display: flex; gap: 10px; padding: 8px 14px; border: 1px solid #eaeaea; border-radius: 8px; background: #ffffff">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 14px; margin-top: 3px"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <span>{{ m.text }}</span>
+                  <sc-for list="{{ m.lines }}" as="l" hint-placeholder-count="0"><span style="color: #4d4d4d; font-size: 13px">{{ l }}</span></sc-for>
+                  <span style="color: #666666; font-size: 11px">Automatic update · {{ m.time }}</span>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ m.isOther }}" hint-placeholder-val="{{ true }}">
+              <div style="align-self: flex-start; max-width: 480px; display: flex; gap: 10px">
+                <img src="{{ m.avatar }}" alt="" width="28" height="28" style="flex: 0 0 28px; display: block; border-radius: 999px">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px">
+                  <span style="color: #666666; font-size: 12px">{{ m.name }} · {{ m.time }}</span>
+                  <span style="padding: 8px 12px; border: 1px solid #eaeaea; border-radius: 12px; background: #ffffff; overflow-wrap: anywhere">{{ m.text }}</span>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ m.isMine }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-end; max-width: 480px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+                <span style="color: #666666; font-size: 12px">You · {{ m.time }}</span>
+                <span style="padding: 8px 12px; border-radius: 12px; background: #171717; color: #ffffff; overflow-wrap: anywhere">{{ m.text }}</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ emptyThread }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: auto; color: #666666">No messages yet.</p>
+        </sc-if>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 12px 24px 16px; background: #ffffff; border-top: 1px solid #eaeaea">
+        <sc-if value="{{ hasAway }}" hint-placeholder-val="{{ false }}">
+          <span style="color: #8a4b00; font-size: 12px">{{ away }}</span>
+        </sc-if>
+        <div style="display: flex; gap: 8px">
+          <input type="text" aria-label="{{ placeholder }}" placeholder="{{ placeholder }}" value="{{ draft }}" onChange="{{ setDraft }}" onKeyDown="{{ keyDown }}" style="flex: 1 1 auto; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; color: #171717">
+          <button type="button" disabled="{{ sendDisabled }}" onClick="{{ send }}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; opacity: {{ sendOpacity }}; cursor: pointer">Send</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"me":{"editor":"enum","options":["Ved","Ram"],"default":"Ved","tsType":"string"},"start":{"editor":null},"messages":{"editor":null},"seen":{"editor":null},"onSend":{"editor":null},"onSeen":{"editor":null},"onBack":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: null, drafts: {}, messages: this.sample() };
+  }
+
+  componentDidMount() {
+    if (this.props.onSeen) this.props.onSeen([this.active()]);
+  }
+
+  people() {
+    return [
+      { name: 'Ved', role: 'Team Lead', avatar: 'avatars/4c2221962f5bda25c4b3c678b9831c0b.svg' },
+      { name: 'Ram', role: 'Analyst', avatar: 'avatars/8764eec63e41b602a9571936e6eb4dc3.svg' },
+      { name: 'Shyam', role: 'Analyst', avatar: 'avatars/597f21c5b4f67306e6c7f819a49b2362.svg' },
+      { name: 'Sita', role: 'Analyst', avatar: 'avatars/14fd3bb186479b9003f3c5fdd422f125.svg' },
+      { name: 'Geeta', role: 'Analyst', avatar: 'avatars/388392775c0dbd2cb4228f7baf3be7b1.svg' },
+      { name: 'Abhishek', role: 'Analyst', avatar: 'avatars/a19db0db4a40ad2edf691254f0c895e4.svg', leave: true }
+    ];
+  }
+
+  // used only when the screen is opened on its own, outside the prototype
+  sample() {
+    const m = (seq, chat, from, time, text) => ({ seq: seq, chat: chat, from: from, at: time, text: text });
+    return [
+      m(1, 'group', 'auto', 32400, 'Abhishek is on planned leave today.'),
+      m(2, 'group', 'Ved', 32700, 'Morning, team. Eight calls today. Requests and replies will show up here on their own.'),
+      m(3, 'Ram|Ved', 'Ved', 33600, 'Ram, tell me early if anything in a release looks off.'),
+      m(4, 'group', 'auto', 35100, 'Ved asked Ram to cover Infosys (18:00).'),
+      m(5, 'group', 'auto', 35160, 'Ram accepted Infosys (18:00).'),
+      m(6, 'Ram|Ved', 'Ram', 35220, 'Will do. Starting on Infosys now.')
+    ];
+  }
+
+  me() {
+    return this.props.me || 'Ved';
+  }
+
+  keyFor(name) {
+    return [this.me(), name].sort().join('|');
+  }
+
+  active() {
+    return this.state.active || this.props.start || 'group';
+  }
+
+  clock(seconds) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return pad(Math.floor(seconds / 3600) % 24) + ':' + pad(Math.floor(seconds % 3600 / 60));
+  }
+
+  send() {
+    const key = this.active();
+    const text = (this.state.drafts[key] || '').trim();
+    if (!text) return;
+    if (this.props.onSend) {
+      this.props.onSend(this.me(), key, text);
+    } else {
+      const list = this.state.messages;
+      const last = list.length ? list[list.length - 1].at : 35100;
+      this.setState({ messages: list.concat([{ seq: list.length + 1, chat: key, from: this.me(), at: last + 60, text: text }]) });
+    }
+    this.setState({ drafts: Object.assign({}, this.state.drafts, { [key]: '' }) });
+  }
+
+  renderVals() {
+    const me = this.me();
+    const people = this.people();
+    const find = (name) => people.filter((p) => p.name === name)[0];
+    const messages = this.props.messages || this.state.messages;
+    const seen = (this.props.seen || {})[me] || {};
+    const active = this.active();
+    const inChat = (key) => messages.filter((m) => m.chat === key);
+    const unreadIn = (key) => (!this.props.messages || key === active ? 0 : inChat(key).filter((m) => m.seq > (seen[key] || 0) && m.from !== me && m.actor !== me).length);
+
+    const row = (key, name, avatar, heading) => {
+      const list = inChat(key);
+      const last = list[list.length - 1];
+      let preview = 'No messages yet';
+      if (last) preview = (last.from === me ? 'You: ' : key === 'group' && last.from !== 'auto' ? last.from + ': ' : '') + last.text;
+      const unread = unreadIn(key);
+      return {
+        name: name,
+        avatar: avatar,
+        isGroup: key === 'group',
+        isPerson: key !== 'group',
+        heading: heading,
+        hasHeading: !!heading,
+        preview: preview,
+        time: last ? this.clock(last.at) : '',
+        unread: unread,
+        hasUnread: unread > 0,
+        current: key === active ? 'true' : 'false',
+        bg: key === active ? '#f2f2f2' : 'transparent',
+        pick: () => {
+          if (this.props.onSeen) this.props.onSeen([active, key]);
+          this.setState({ active: key });
+        }
+      };
+    };
+
+    const others = people.filter((p) => p.name !== me);
+    const chats = [row('group', 'Earnings desk', '', 'Group')].concat(others.map((p, i) => row(this.keyFor(p.name), p.name, p.avatar, i === 0 ? 'Direct messages' : '')));
+
+    const other = active === 'group' ? null : find(active.split('|').filter((n) => n !== me)[0]);
+    const thread = inChat(active).slice().reverse().map((m) => {
+      const auto = m.from === 'auto';
+      const person = auto ? null : find(m.from);
+      return {
+        isAuto: auto,
+        isMine: m.from === me,
+        isOther: !auto && m.from !== me,
+        name: auto ? '' : m.from,
+        avatar: person ? person.avatar : '',
+        text: m.text,
+        lines: m.lines || [],
+        time: this.clock(m.at)
+      };
+    });
+    const draft = this.state.drafts[active] || '';
+    const ready = !!draft.trim();
+
+    return {
+      meName: me,
+      meAvatar: find(me).avatar,
+      chats: chats,
+      title: other ? other.name : 'Earnings desk',
+      subtitle: other ? other.role + (other.leave ? ', on planned leave' : '') + ' · only the two of you' : 'Whole team, ' + people.length + ' members · updates post automatically',
+      thread: thread,
+      emptyThread: thread.length === 0,
+      hasAway: !!other && !!other.leave,
+      away: other && other.leave ? other.name + ' is on planned leave and may not reply today.' : '',
+      placeholder: other ? 'Message ' + other.name : 'Message the team',
+      draft: draft,
+      setDraft: (e) => this.setState({ drafts: Object.assign({}, this.state.drafts, { [active]: e.target.value }) }),
+      keyDown: (e) => { if (e.key === 'Enter') this.send(); },
+      send: () => this.send(),
+      sendDisabled: !ready,
+      sendOpacity: ready ? '1' : '0.4',
+      back: () => {
+        if (this.props.onSeen) this.props.onSeen([active]);
+        if (this.props.onBack) this.props.onBack();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

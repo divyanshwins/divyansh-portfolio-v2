@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Season Desk: review queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#fafafa}
+.btn-secondary:hover{background:#f2f2f2 !important}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+</style>
+</helmet>
+
+<div style="box-sizing: border-box; min-height: 100%; background: #fafafa; color: #171717; font-family: Geist, Arial, sans-serif; font-size: 14px; line-height: 20px">
+  <main style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em">{{ title }}</h1>
+      <p style="margin: 0; color: #666666">{{ headline }}</p>
+    </div>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; padding: 48px 24px; border: 1px dashed #c9c9c9; border-radius: 12px; color: #666666; text-align: center">{{ emptyText }}</p>
+    </sc-if>
+
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+        <nav aria-label="Submissions" style="flex: 1 1 260px; max-width: 320px; display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="color: #666666; font-size: 12px; font-weight: 600">{{ g.label }}</span>
+              <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="1">
+                <button type="button" aria-current="{{ i.current }}" onClick="{{ i.pick }}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid {{ i.border }}; border-radius: 10px; background: #ffffff; color: #171717; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer">
+                  <img src="{{ i.avatar }}" alt="" width="32" height="32" style="display: block; border-radius: 999px">
+                  <span style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font-weight: 600">{{ i.company }}</span><span style="color: #666666; font-size: 12px">{{ i.sub }}</span></span>
+                  <span style="padding: 2px 8px; border-radius: 999px; background: {{ i.fill }}; color: {{ i.ink }}; font-size: 11px; font-weight: 600">{{ i.tag }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-for>
+        </nav>
+
+        <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+          <section aria-label="Completed" style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; box-sizing: border-box; padding: 56px 24px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); text-align: center">
+            <span style="padding: 4px 14px; border-radius: 999px; background: #cdeed5; color: #0b3d1a; font-size: 13px; font-weight: 600">Completed</span>
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">{{ d.company }}</h2>
+            <p style="margin: 0; color: #666666">Approved and logged.</p>
+            <button type="button" onClick="{{ viewHistory }}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">View in History</button>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ isOpenItem }}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Submission" style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; padding: 24px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08)">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <img src="{{ d.avatar }}" alt="" width="40" height="40" style="display: block; border-radius: 999px">
+              <div style="display: flex; flex-direction: column">
+                <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">{{ d.company }}</h2>
+                <span style="color: #666666; font-size: 12px">{{ d.byline }}</span>
+              </div>
+            </div>
+            <span style="padding: 4px 12px; border-radius: 999px; background: {{ d.fill }}; color: {{ d.ink }}; font-size: 12px; font-weight: 600">{{ d.status }}</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+            <sc-for list="{{ d.headline }}" as="h" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-right: 1px solid #eaeaea"><span style="color: #666666; font-size: 12px">{{ h.label }}</span><span style="font-size: 16px; font-weight: 600">{{ h.value }}</span></div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ d.hasFlags }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 10px 14px; border-radius: 8px; background: #ffdd99; color: #3d2200; font-weight: 500">Look closely: {{ d.flags }}</div>
+          </sc-if>
+          <sc-if value="{{ d.hasAnswer }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 8px; background: #cfe1ff; color: #0a2f6b"><span>You asked: {{ d.asked }}</span><span style="font-weight: 600">{{ d.analyst }}: {{ d.answer }}</span></div>
+          </sc-if>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 14px; font-weight: 600">Results</h3><sc-if value="{{ d.hasSource }}" hint-placeholder-val="{{ true }}"><a href="{{ d.sourceUrl }}" target="_blank" rel="noopener noreferrer" style="color: #0059d1; font-size: 12px">{{ d.sourceLabel }} ↗</a><span style="color: #8a4b00; font-size: 12px">{{ d.quality }}</span></sc-if><span style="margin-left: auto; color: #666666; font-size: 12px">{{ d.checks }}</span></div>
+            <div role="table" aria-label="Results" style="border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+              <div role="row" style="display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1fr) 150px; gap: 12px; align-items: center; padding: 9px 14px; background: #fafafa; color: #666666; font-size: 12px; font-weight: 500; border-bottom: 1px solid #eaeaea"><span role="columnheader">Metric</span><span role="columnheader">Expected</span><span role="columnheader">Actual</span><span role="columnheader">Result</span></div>
+              <sc-for list="{{ d.rows }}" as="x" hint-placeholder-count="3"><div role="row" style="display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1fr) 150px; gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #f2f2f2; font-variant-numeric: tabular-nums"><span role="cell" style="min-width: 0; overflow-wrap: anywhere; ">{{ x.label }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; color: #4d4d4d; font-size: 13px">{{ x.expected }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; font-weight: 600">{{ x.actual }}</span><span role="cell"><span style="padding: 2px 10px; border-radius: 999px; background: {{ x.fill }}; color: {{ x.ink }}; font-size: 12px; font-weight: 600">{{ x.call }} {{ x.gap }}</span></span></div></sc-for>
+            </div>
+          </div>
+          <sc-for list="{{ d.corrections }}" as="c" hint-placeholder-count="0"><span style="margin-top: -12px; color: #0a2f6b; font-size: 12px">Corrected: {{ c }}</span></sc-for>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 14px; font-weight: 600">Guidance</h3></div>
+            <div role="table" aria-label="Guidance" style="border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+              <div role="row" style="display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1.2fr) 100px; gap: 12px; align-items: center; padding: 9px 14px; background: #fafafa; color: #666666; font-size: 12px; font-weight: 500; border-bottom: 1px solid #eaeaea"><span role="columnheader">Item</span><span role="columnheader">Previous</span><span role="columnheader">New</span><span role="columnheader">Change</span></div>
+              <sc-for list="{{ d.guidance }}" as="x" hint-placeholder-count="3"><div role="row" style="display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1.2fr) 100px; gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #f2f2f2; font-variant-numeric: tabular-nums"><span role="cell" style="min-width: 0; overflow-wrap: anywhere; ">{{ x.item }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; color: #4d4d4d; font-size: 13px">{{ x.before }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; font-weight: 600">{{ x.now }}</span><span role="cell"><span style="padding: 2px 10px; border-radius: 999px; background: {{ x.fill }}; color: {{ x.ink }}; font-size: 12px; font-weight: 600">{{ x.change }}</span></span></div></sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ d.hasRemarks }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 14px; font-weight: 600">On the call</h3><span style="color: #8a4b00; font-size: 12px">{{ d.remarksNote }}</span></div>
+            <div role="table" aria-label="On the call" style="border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+              <div role="row" style="display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 12px; align-items: center; padding: 9px 14px; background: #fafafa; color: #666666; font-size: 12px; font-weight: 500; border-bottom: 1px solid #eaeaea"><span role="columnheader">Topic</span><span role="columnheader">What management said</span></div>
+              <sc-for list="{{ d.remarks }}" as="x" hint-placeholder-count="3"><div role="row" style="display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #f2f2f2; font-variant-numeric: tabular-nums"><span role="cell" style="min-width: 0; overflow-wrap: anywhere; color: #666666">{{ x.topic }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; ">{{ x.text }}</span></div></sc-for>
+            </div>
+          </div>
+          </sc-if>
+          <sc-if value="{{ d.noRemarks }}" hint-placeholder-val="{{ false }}"><span style="color: #666666; font-size: 13px">{{ d.remarksNote }}</span></sc-if>
+
+          <details style="border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+            <summary style="padding: 10px 14px; font-weight: 600; cursor: pointer; background: #fafafa">{{ d.analyst }}’s written note</summary>
+            <p style="margin: 0; padding: 12px 14px; white-space: pre-wrap; font-size: 13px; line-height: 20px">{{ d.note }}</p>
+          </details>
+
+          <sc-if value="{{ canDecide }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 1px solid #eaeaea">
+              <span style="font-weight: 600">Your decision</span>
+              <div role="group" aria-label="Decision" style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{ modes }}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 36px; padding: 0 16px; border: 1px solid {{ k.border }}; border-radius: 6px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ k.label }}</button></sc-for>
+              </div>
+
+              <sc-for list="{{ chipRows }}" as="row" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                  <span style="flex: 0 0 170px; color: #4d4d4d">{{ row.label }}</span>
+                  <div role="group" aria-label="{{ row.label }}" style="flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ row.chips }}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="min-height: 32px; padding: 4px 12px; border: 1px solid {{ k.border }}; border-radius: 999px; background: {{ k.bg }}; color: {{ k.ink }}; font-family: inherit; font-size: 13px; cursor: pointer">{{ k.label }}</button></sc-for></div>
+                </div>
+              </sc-for>
+
+              <sc-for list="{{ fields }}" as="f" hint-placeholder-count="1">
+                <label style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="color: #4d4d4d">{{ f.label }}</span>
+                  <textarea rows="2" value="{{ f.value }}" onChange="{{ f.set }}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 14px; line-height: 20px; color: #171717; resize: vertical"></textarea>
+                </label>
+              </sc-for>
+
+              <sc-if value="{{ hasSummary }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <sc-for list="{{ summaries }}" as="m" hint-placeholder-count="1">
+                    <label style="display: flex; flex-direction: column; gap: 4px">
+                      <span style="font-weight: 600; font-size: 13px">Summary for {{ m.to }} <span style="font-weight: 400; color: #666666">(edit before sending)</span></span>
+                      <textarea rows="4" value="{{ m.text }}" onChange="{{ m.set }}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 6px; font-family: inherit; font-size: 13px; line-height: 20px; color: #171717; resize: vertical"></textarea>
+                    </label>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px">
+                <span style="color: #666666; font-size: 13px">{{ missing }}</span>
+                <button type="button" disabled="{{ submitDisabled }}" onClick="{{ submit }}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: #171717; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; opacity: {{ submitOpacity }}; cursor: pointer">{{ submitLabel }}</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 14px; font-weight: 600">Log</h3></div>
+            <div role="table" aria-label="Log" style="border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden">
+              <div role="row" style="display: grid; grid-template-columns: 60px minmax(0,1fr); gap: 12px; align-items: center; padding: 9px 14px; background: #fafafa; color: #666666; font-size: 12px; font-weight: 500; border-bottom: 1px solid #eaeaea"><span role="columnheader">Time</span><span role="columnheader">What happened</span></div>
+              <sc-for list="{{ d.log }}" as="x" hint-placeholder-count="3"><div role="row" style="display: grid; grid-template-columns: 60px minmax(0,1fr); gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #f2f2f2; font-variant-numeric: tabular-nums"><span role="cell" style="min-width: 0; overflow-wrap: anywhere; color: #666666">{{ x.time }}</span><span role="cell" style="min-width: 0; overflow-wrap: anywhere; "><strong style="font-weight: 600">{{ x.head }}</strong> {{ x.text }}</span></div></sc-for>
+            </div>
+          </div>
+        </section>
+        </sc-if>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"work":{"editor":null},"openId":{"editor":null},"onOpen":{"editor":null},"onDecide":{"editor":null},"analyst":{"editor":null},"onHistory":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { openId: null, drafts: {}, work: this.sample() };
+  }
+
+  // used only when the screen is opened on its own, outside the prototype
+  sample() {
+    const row = (label, actual, expected, call, gap) => ({ label: label, actual: actual, expected: expected, call: call, gap: gap });
+    return {
+      infy: {
+        final: {
+          status: 'submitted',
+          round: 1,
+          report: {
+            part: 'final',
+            company: 'Infosys',
+            time: '18:00',
+            verdict: 'Mixed',
+            outcome: 'View may strengthen',
+            confidence: 'Before the call',
+            flags: ['big surprise in large deal wins'],
+            rows: [row('Revenue', '₹49,244 cr', '₹48,900 to 49,300 cr', 'In line', ''), row('Operating profit', '₹10,330 cr', 'No estimate', 'No estimate', ''), row('Operating margin', '21.0%', '20.9% to 21.3%', 'In line', ''), row('Net profit', '₹7,823 cr', '₹7,950 to 8,070 cr', 'Miss', '-1.6%'), row('Large deal wins', 'US$5.2 bn', 'US$2.5 to 3 bn', 'Beat', '+73.3%')],
+            guidance: [{ item: 'FY27 revenue growth, constant currency', before: '1.5% to 3.0%', now: '1% to 2%', change: 'Cut' }, { item: 'FY27 operating margin', before: '20% to 22%', now: '20% to 22%', change: 'Held' }],
+            remarks: [],
+            remarksNote: '',
+            sourceLabel: 'Upstox preview, 23 October',
+            sourceUrl: 'https://upstox.com/news/market-news/earnings/infosys-q2-results-revenue-and-net-profit-likely-to-remain-flat-key-focus-on-fy-27-guidance-and-deal-wins/article-202263/',
+            quality: 'News, brokers not named',
+            verified: 8,
+            corrections: ['Utilisation including trainees 85.4% → 81.9% (Sources disagree)'],
+            note: 'Infosys, before the call. Verdict: Mixed.\n\nNumbers: net profit missed the expected range; large deal wins were well ahead.\nGuidance: FY27 revenue growth cut; margin held.\nFor the call: How fast do large deals become revenue?',
+            watch: 'How fast do large deals become revenue? Where is pricing heading?'
+          }
+        },
+        log: [{ at: 36000, who: 'Ram', kind: 'submitted', part: 'final', text: '' }]
+      }
+    };
+  }
+
+  clock(seconds) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return pad(Math.floor(seconds / 3600) % 24) + ':' + pad(Math.floor(seconds % 3600 / 60));
+  }
+
+  // where Ved can send each part back to
+  redoScreens(part) {
+    return [['Key numbers', 'numbers'], ['Beat or miss', 'basis'], ['Guidance', 'guidance'], ['First read', 'pillars'], ['Call notes', 'call'], ['What management said', 'remarks'], ['Our view', 'view'], ['Conclusion', 'conclusion']];
+  }
+
+  draftFor(key) {
+    const who = this.props.analyst || 'Ram';
+    return Object.assign({ sum: {}, mode: 'approve', agree: 'Yes', myView: '', goes: who + '’s view', to: [], item: '', owner: who, due: 'Today', question: '', part: '', reason: '' }, this.state.drafts[key] || {});
+  }
+
+  patchDraft(key, patch) {
+    this.setState({ drafts: Object.assign({}, this.state.drafts, { [key]: Object.assign(this.draftFor(key), patch) }) });
+  }
+
+  decide(item, decision) {
+    if (this.props.onDecide) {
+      this.props.onDecide(item.id, item.part, decision);
+    } else {
+      const work = Object.assign({}, this.state.work);
+      const w = Object.assign({}, work[item.id]);
+      const kind = { ask: 'question', sendback: 'sentback', approve: 'approved' }[decision.kind];
+      w[item.part] = Object.assign({}, w[item.part], { status: kind, question: decision.text || '', sendback: decision.kind === 'sendback' ? { label: decision.label, screen: decision.screen, reason: decision.text } : null });
+      w.log = (w.log || []).concat([{ at: 36120, who: 'Ved', kind: kind, part: item.part, text: decision.text || '' }]);
+      work[item.id] = w;
+      this.setState({ work: work });
+    }
+    const drafts = Object.assign({}, this.state.drafts);
+    delete drafts[item.key];
+    this.setState({ drafts: drafts });
+  }
+
+  chips(list, isOn, pick) {
+    return list.map((label) => {
+      const on = isOn(label);
+      return { label: label, on: on, border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => pick(label) };
+    });
+  }
+
+  renderVals() {
+    const work = this.props.work || this.state.work;
+    const partName = { first: 'First take', final: 'Final view' };
+    const who = this.props.analyst || 'Ram';
+    const avatars = { Ram: '8764eec63e41b602a9571936e6eb4dc3', Shyam: '597f21c5b4f67306e6c7f819a49b2362', Sita: '14fd3bb186479b9003f3c5fdd422f125', Geeta: '388392775c0dbd2cb4228f7baf3be7b1', Abhishek: 'a19db0db4a40ad2edf691254f0c895e4' };
+    const avatar = 'avatars/' + avatars[who] + '.svg';
+    const items = [];
+    Object.keys(work).forEach((id) => {
+      ['first', 'final'].forEach((part) => {
+        const x = (work[id] || {})[part];
+        if (x && x.report && x.status && (!this.props.analyst || (x.report.analyst || 'Ram') === this.props.analyst)) items.push({ key: id + ':' + part, id: id, part: part, x: x, log: ((work[id] || {}).log || []).filter((l) => (l.part || 'first') === part) });
+      });
+    });
+    const tags = {
+      submitted: { tag: 'To review', status: 'Waiting for your review', fill: '#ffdd99', ink: '#3d2200' },
+      question: { tag: 'Asked', status: 'Waiting for ' + who + '’s answer', fill: '#cfe1ff', ink: '#0a2f6b' },
+      sentback: { tag: 'Sent back', status: 'With ' + who + ' for redo', fill: '#cfe1ff', ink: '#0a2f6b' },
+      approved: { tag: 'Approved', status: 'Approved and logged', fill: '#cdeed5', ink: '#0b3d1a' }
+    };
+    const rank = this.props.priority || {};
+    items.sort((a, b) => (rank[a.id] || 99) - (rank[b.id] || 99));
+    const toReview = items.filter((i) => i.x.status === 'submitted');
+    let wanted = this.props.onOpen ? this.props.openId : this.state.openId;
+    if (wanted && wanted.indexOf(':') === -1) {
+      const pick = items.filter((i) => i.id === wanted);
+      wanted = (pick.filter((i) => i.x.status === 'submitted')[0] || pick[pick.length - 1] || {}).key;
+    }
+    const open = items.filter((i) => i.key === wanted)[0] || toReview[0] || items[0] || null;
+    const select = (key) => () => {
+      if (this.props.onOpen) this.props.onOpen(key);
+      else this.setState({ openId: key });
+    };
+    const groups = [['Needs your review', ['submitted']], ['Waiting on ' + who, ['question', 'sentback']], ['Completed', ['approved']]].map((g) => ({
+      label: g[0],
+      items: items.filter((i) => g[1].indexOf(i.x.status) !== -1).map((i) => {
+        const tg = tags[i.x.status];
+        const on = !!open && i.key === open.key;
+        return { avatar: avatar, company: i.x.report.company, sub: partName[i.part] + ' · ' + i.x.report.verdict + (i.x.round > 1 ? ' · version ' + i.x.round : ''), tag: tg.tag, fill: tg.fill, ink: tg.ink, current: on ? 'true' : 'false', border: on ? '#171717' : '#eaeaea', pick: select(i.key) };
+      })
+    })).filter((g) => g.items.length);
+
+    const base = {
+      title: this.props.analyst ? who + '’s review queue' : 'Review queue',
+      emptyText: who === 'Abhishek' ? 'Abhishek is on planned leave. Nothing to review.' : 'Nothing from ' + who + ' yet. A note appears here as soon as it is sent.',
+      isDone: false,
+      isOpenItem: true,
+      viewHistory: () => {},
+      headline: (toReview.length ? toReview.length + (toReview.length === 1 ? ' submission is' : ' submissions are') + ' waiting for you.' : 'Nothing is waiting for you.') + ' A company arrives twice: the first take, then the final view.',
+      isEmpty: items.length === 0,
+      hasItems: items.length > 0,
+      groups: groups,
+      canDecide: false,
+      d: {},
+      modes: [],
+      chipRows: [],
+      fields: []
+    };
+    if (!open) return base;
+
+    const x = open.x;
+    const r = x.report;
+    const log = open.log;
+    const lastOf = (kind) => log.filter((l) => l.kind === kind).slice(-1)[0];
+    const answer = lastOf('answer');
+    const asked = lastOf('question');
+    const heads = { submitted: who + ' sent it.', resubmitted: who + ' sent a new version.', question: 'Ved asked:', answer: who + ' answered:', sentback: 'Ved sent it back.', approved: 'Ved approved.' };
+    const callFill = { 'Beat': '#cdeed5', 'Miss': '#ffd6d8', 'Split': '#ffdd99', 'In line': '#f2f2f2' };
+    const callInk = { 'Beat': '#0b3d1a', 'Miss': '#8f0e13', 'Split': '#3d2200', 'In line': '#171717' };
+
+    base.d = {
+      company: r.company,
+      avatar: avatar,
+      analyst: who,
+      byline: partName[open.part] + ' · ' + who + (r.time === 'yesterday' ? ' · carried over from yesterday' : ' · call at ' + r.time) + ' · version ' + (x.round || 1),
+      status: tags[x.status].status,
+      fill: tags[x.status].fill,
+      ink: tags[x.status].ink,
+      headline: [{ label: 'Verdict', value: r.verdict }, { label: 'Our view', value: String(r.outcome).replace('First read: ', '') }, { label: 'Confidence', value: r.confidence }],
+      hasFlags: r.flags.length > 0,
+      flags: r.flags.join(', '),
+      hasAnswer: !!answer && x.status === 'submitted' && log[log.length - 1].kind === 'answer',
+      asked: asked ? asked.text : '',
+      answer: answer ? answer.text : '',
+      hasSource: !!r.sourceUrl,
+      sourceUrl: r.sourceUrl,
+      sourceLabel: r.sourceLabel,
+      quality: r.quality,
+      rows: r.rows.map((y) => Object.assign({}, y, { fill: callFill[y.call] || '#f2f2f2', ink: callInk[y.call] || '#171717' })),
+      checks: r.verified + ' numbers confirmed against their source.',
+      guidance: (r.guidance || []).map((g) => Object.assign({}, g, { fill: g.change === 'Cut' || g.change === 'Withdrawn' ? '#ffd6d8' : g.change === 'Raised' ? '#cdeed5' : '#f2f2f2', ink: g.change === 'Cut' || g.change === 'Withdrawn' ? '#7a0b10' : g.change === 'Raised' ? '#0b3d1a' : '#4d4d4d' })),
+      hasRemarks: !!(r.remarks || []).length,
+      noRemarks: !(r.remarks || []).length && !!r.remarksNote,
+      remarks: r.remarks || [],
+      remarksNote: r.remarksNote || '',
+      corrections: r.corrections,
+      note: r.note,
+      log: log.map((l) => ({ time: this.clock(l.at), head: heads[l.kind], text: l.text }))
+    };
+    if (x.status === 'approved') {
+      return Object.assign(base, { isDone: true, isOpenItem: false, viewHistory: () => { if (this.props.onHistory) this.props.onHistory(open.id, open.part); } });
+    }
+    if (x.status !== 'submitted') return base;
+
+    const assignment = (this.props.assignments || {})[open.id] || {};
+    const owner = assignment.analyst || who;
+    const draft = this.draftFor(open.key);
+    const set = (patch) => this.patchDraft(open.key, patch);
+    const textField = (k, label) => ({ label: label, value: draft[k], set: (e) => set({ [k]: e.target.value }) });
+    const one = (k, label, list) => ({ label: label, chips: this.chips(list, (v) => draft[k] === v, (v) => set({ [k]: v })) });
+    const firstScreens = ['numbers', 'basis', 'guidance', 'pillars'];
+    const screens = this.redoScreens(open.part).filter((y) => (firstScreens.indexOf(y[1]) !== -1) === (open.part === 'first'));
+    const differs = draft.agree === 'No';
+    const differsText = draft.myView.trim();
+    let chipRows = [];
+    let fields = [];
+    let missing = '';
+    let submitLabel = '';
+    let decision = null;
+    let summaries = [];
+
+    if (draft.mode === 'approve') {
+      chipRows = [one('agree', 'Do you agree?', ['Yes', 'No'])];
+      if (differs) {
+        chipRows.push(one('goes', 'Which view goes out?', [who + '’s view', 'My view']));
+        fields.push(textField('myView', 'Your view (both views are recorded)'));
+      }
+      chipRows.push({ label: 'Share a summary with', chips: this.chips(['Head of research', 'Portfolio managers', 'Covering colleague'], (v) => draft.to.indexOf(v) !== -1, (v) => set({ to: draft.to.indexOf(v) === -1 ? draft.to.concat([v]) : draft.to.filter((y) => y !== v) })) });
+      fields.push(textField('item', 'Open item, if any (approves with the item marked)'));
+      if (draft.item.trim()) {
+        chipRows.push(one('owner', 'Item owner', [who, 'Ved']));
+        chipRows.push(one('due', 'Item due', ['Today', 'Tomorrow', 'Before next call']));
+      }
+      if (differs && !differsText) missing = 'Write your view first';
+      submitLabel = draft.to.length ? 'Approve, log and share' : 'Approve and log';
+      const view = String(differs && draft.goes === 'My view' ? differsText || '(your view)' : r.outcome).replace(/\.+$/, '');
+      const open1 = draft.item.trim() ? draft.item.trim() + ' (' + draft.owner + ', ' + draft.due.toLowerCase() + ')' : '';
+      const numbers = r.rows.map((y) => y.label + ' ' + y.call.toLowerCase() + (y.gap ? ' ' + y.gap : '')).join('; ');
+      const guide = (r.guidance || []).map((g) => g.item + ' ' + g.change.toLowerCase() + ' (' + g.before + ' → ' + g.now + ')').join('; ');
+      const pad = ((this.props.work || this.state.work)[open.id] || {}).pad || '';
+      const lines = (list) => list.filter((v) => v).join('\n');
+      const templates = {
+        'Head of research': lines([r.company + ': ' + r.verdict + '. ' + view + '.', r.confidence ? 'How sure: ' + r.confidence + '.' : '', r.flags.length ? 'Look closely: ' + r.flags.join(', ') + '.' : '', open1 ? 'Still open: ' + open1 : '']),
+        'Portfolio managers': lines([r.company + ': ' + view + '.', 'Numbers: ' + numbers + '.', guide ? 'Guidance: ' + guide + '.' : '', r.viewBefore ? 'View before: ' + r.viewBefore : '', r.counter ? 'Main risk to this: ' + r.counter : '']),
+        'Covering colleague': lines(['Cover note for ' + r.company + (assignment.backup ? ', for ' + assignment.backup : '') + ' (owner: ' + owner + ').', 'Where it stands: ' + r.verdict + ', ' + view + '.', open1 ? 'Open: ' + open1 : 'Nothing open.', r.watch ? 'Watch next: ' + r.watch : '', pad.trim() ? 'Notepad: ' + pad.trim() : ''])
+      };
+      summaries = draft.to.map((to) => ({ to: to === 'Covering colleague' && assignment.backup ? to + ' (' + assignment.backup + ')' : to, key: to, text: draft.sum[to] !== undefined ? draft.sum[to] : templates[to], set: (e) => set({ sum: Object.assign({}, this.draftFor(open.key).sum, { [to]: e.target.value }) }) }));
+      if (summaries.some((m) => !m.text.trim())) missing = 'A summary is empty';
+      decision = { kind: 'approve', approval: { summaries: summaries.reduce((o, m) => Object.assign(o, { [m.to]: m.text }), {}), to: draft.to, openItem: draft.item.trim(), owner: draft.owner, due: draft.due, differs: differs ? differsText : '', goes: differs ? draft.goes : '' } };
+    } else if (draft.mode === 'ask') {
+      chipRows = [{ label: 'Quick questions', chips: this.chips(['What drives the surprise?', 'Is it like for like with the estimate?', 'What would change your view?', 'Why do you believe management?'], (v) => draft.question === v, (v) => set({ question: v })) }];
+      fields = [textField('question', 'Your question to ' + owner)];
+      if (!draft.question.trim()) missing = 'Write a question';
+      submitLabel = 'Send question to ' + owner;
+      decision = { kind: 'ask', text: draft.question.trim() };
+    } else {
+      chipRows = [one('part', 'Redo from', screens.map((y) => y[0]))];
+      fields = [textField('reason', 'What needs fixing')];
+      if (!draft.part) missing = 'Choose what to redo';
+      else if (!draft.reason.trim()) missing = 'Say what needs fixing';
+      submitLabel = 'Send back to ' + owner;
+      const hit = screens.filter((y) => y[0] === draft.part)[0];
+      decision = { kind: 'sendback', label: draft.part, screen: hit ? hit[1] : '', text: draft.reason.trim() };
+    }
+
+    return Object.assign(base, {
+      canDecide: true,
+      modes: [['approve', 'Approve'], ['ask', 'Ask a question'], ['sendback', 'Send back']].map((m) => {
+        const on = draft.mode === m[0];
+        return { label: m[1], on: on, border: on ? '#171717' : '#c9c9c9', bg: on ? '#171717' : '#ffffff', ink: on ? '#ffffff' : '#171717', pick: () => set({ mode: m[0] }) };
+      }),
+      chipRows: chipRows,
+      fields: fields,
+      hasSummary: summaries.length > 0,
+      summaries: summaries,
+      missing: missing,
+      submitLabel: submitLabel,
+      submitDisabled: !!missing,
+      submitOpacity: missing ? '0.4' : '1',
+      submit: () => { if (!missing) this.decide(open, decision); }
+    });
+  }
+}
+</script>
+</body>
+</html>

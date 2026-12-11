@@ -27,3 +27,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Rebuilding
+
+`laptop.src.js` is the readable source of `esd-laptop.js`. To rebuild it:
+
+    npm i three@0.170.0 esbuild
+    npx esbuild assets/laptop/laptop.src.js --bundle --minify --format=iife \
+      --target=es2019 --legal-comments=eof --outfile=assets/laptop/esd-laptop.js
